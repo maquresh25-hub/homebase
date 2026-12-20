@@ -1,0 +1,9 @@
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lughah icon" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 24H34V56H8Z" />
+  <path d="M12 32H30M12 38H30M12 44H30" opacity="0.55" />
+  <path d="M14 35H18M22 35H26M14 41H24" opacity="0.8" />
+  <path d="M40 50H56L58 58H38Z" />
+  <path d="M42 50C42 45 45 43 45 43H51C51 43 54 45 54 50" opacity="0.8" />
+  <path d="M46 43L58 8" opacity="0.9" />
+  <path d="M46 43L44 47L49 44.5Z" />
+</svg>

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" role="img" aria-label="Celebration with mihrab, lanterns and stars" xmlns="http://www.w3.org/2000/svg">
+<g id="ak-mihrab" opacity=".55">
+<path d="M310 460V240Q310 130 400 70Q490 130 490 240V460" />
+<path d="M334 460V246Q334 150 400 100Q466 150 466 246V460" opacity=".7" stroke-width="1.2" />
+<path d="M310 460H290M490 460H510" opacity=".7" />
+<path d="M290 460V252Q290 120 400 50Q510 120 510 252V460" opacity=".35" stroke-width="1" />
+<g stroke-width="1" opacity=".6">
+<circle cx="400" cy="46" r="3" fill="currentColor" fill-opacity=".5" />
+<path d="M400 49V70" />
+</g>
+</g>
+<g id="ak-domes" opacity=".35" stroke-width="1.3">
+<path d="M40 460V380H110V460M50 380Q75 340 100 380M75 340V324" />
+<circle cx="75" cy="320" r="3" />
+<path d="M690 460V380H760V460M700 380Q725 340 750 380M725 340V324" />
+<circle cx="725" cy="320" r="3" />
+<path d="M30 460H770" stroke-width="1" />
+</g>
+<g id="ak-lanterns">
+<g class="ak-float" opacity=".7">
+<path d="M170 0V70" /><circle cx="170" cy="72" r="3" />
+<path d="M158 78H182L188 88H152Z" /><path d="M152 88L160 150H180L188 88" /><path d="M170 88V150M162 112H178M161 132H179" opacity=".5" stroke-width="1" /><path d="M160 150H180L176 158H164Z" />
+</g>
+<g class="ak-float" opacity=".7">
+<path d="M630 0V70" /><circle cx="630" cy="72" r="3" />
+<path d="M618 78H642L648 88H612Z" /><path d="M612 88L620 150H640L648 88" /><path d="M630 88V150M622 112H638M621 132H639" opacity=".5" stroke-width="1" /><path d="M620 150H640L636 158H624Z" />
+</g>
+<g class="ak-float" opacity=".5">
+<path d="M80 0V30" /><path d="M72 34H88L90 40H70Z" /><path d="M70 40L74 80H86L90 40" /><path d="M80 40V80" opacity=".5" stroke-width="1" />
+</g>
+<g class="ak-float" opacity=".5">
+<path d="M720 0V30" /><path d="M712 34H728L730 40H710Z" /><path d="M710 40L714 80H726L730 40" /><path d="M720 40V80" opacity=".5" stroke-width="1" />
+</g>
+</g>
+<g id="ak-burst">
+<g class="ak-twinkle"><path d="M400 20L405 33L418 38L405 43L400 56L395 43L382 38L395 33Z" fill="currentColor" fill-opacity=".45" /></g>
+<g class="ak-twinkle"><path d="M248 120L252 130L262 134L252 138L248 148L244 138L234 134L244 130Z" fill="currentColor" fill-opacity=".4" /></g>
+<g class="ak-twinkle"><path d="M552 120L556 130L566 134L556 138L552 148L548 138L538 134L548 130Z" fill="currentColor" fill-opacity=".4" /></g>
+<g class="ak-twinkle"><path d="M240 250L243 257L250 260L243 263L240 270L237 263L230 260L237 257Z" fill="currentColor" fill-opacity=".35" /></g>
+<g class="ak-twinkle"><path d="M560 250L563 257L570 260L563 263L560 270L557 263L550 260L557 257Z" fill="currentColor" fill-opacity=".35" /></g>
+<g class="ak-twinkle"><path d="M300 60L304 70L314 74L304 78L300 88L296 78L286 74L296 70Z" fill="currentColor" fill-opacity=".35" /></g>
+<g class="ak-twinkle"><path d="M500 60L504 70L514 74L504 78L500 88L496 78L486 74L496 70Z" fill="currentColor" fill-opacity=".35" /></g>
+<g opacity=".4" stroke-width="1"><path d="M400 62V76M334 96L344 106M466 96L456 106M260 172L274 172M540 172L526 172" /></g>
+<g opacity=".45"><circle cx="210" cy="200" r="2.2" fill="currentColor" /><circle cx="590" cy="200" r="2.2" fill="currentColor" /><circle cx="270" cy="60" r="2" fill="currentColor" /><circle cx="530" cy="60" r="2" fill="currentColor" /></g>
+</g>
+<g id="ak-ground" opacity=".3" stroke-width="1">
+<path d="M290 470H510" /><path d="M400 464L406 470L400 476L394 470Z" fill="currentColor" fill-opacity=".4" />
+</g>
+</svg>

@@ -155,10 +155,34 @@ function saveKits(items) {
   save(fb.setDoc(kitsRef(), { links: state.kitLinks, items: state.kits, updatedAt: Date.now() }));
 }
 function pendingKits() { try { return (JSON.parse(sessionStorage.getItem("hb-kit-import") || "[]") || []).map(cleanKit).filter(Boolean); } catch (e) { return []; } }
+function renderBuiltinAalim(host) {
+  const h = document.createElement("h3");
+  h.className = "list-head";
+  h.textContent = "ʿAlim class";
+  const ul = document.createElement("ul");
+  ul.className = "kit-rows";
+  const li = document.createElement("li");
+  li.className = "kit-builtin";
+  const main = document.createElement("div");
+  main.className = "kit-main";
+  const label = document.createElement("p");
+  label.className = "kit-course";
+  label.textContent = "Aalim";
+  const a = document.createElement("a");
+  a.className = "kit-title-link";
+  a.href = "#kit/aalim";
+  a.textContent = "ʿAlim exam kit";
+  a.setAttribute("data-ak", "open-builtin");
+  main.append(label, a);
+  li.appendChild(main);
+  ul.appendChild(li);
+  host.append(h, ul);
+}
 function renderKits() {
   const host = $("kit-list"), pick = $("kit-course");
   if (!host) return;
   host.textContent = "";
+  renderBuiltinAalim(host);
   const keep = pick.value;
   pick.textContent = "";
   [["", "No subject"], ...state.courses.map((c) => [c, c])].forEach(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; pick.appendChild(o); });

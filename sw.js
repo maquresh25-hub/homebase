@@ -1,12 +1,22 @@
 // Homebase service worker: lets the app open instantly and work offline.
 // Change VERSION whenever app files change so phones pick up the update.
-const VERSION = "homebase-v32";
+const VERSION = "homebase-v44";
 const FILES = [
   "./", "index.html", "app.css", "features.css", "app.js", "theme.js", "vault.js", "art.js", "skylines.js", "manifest.webmanifest",
   "fonts/cormorant-garamond-latin-wght-normal.woff2", "fonts/cormorant-garamond-latin-wght-italic.woff2", "fonts/jost-latin-wght-normal.woff2",
   "icon-192.png", "icon-512.png", "apple-touch-icon.png",
   // app modules (app.js is the entry; it imports these)
   "js/auth.js", "js/calendar-tab.js", "js/calendar.js", "js/courses.js", "js/discover-ideas.js", "js/discover.js", "js/draw.js", "js/events.js", "js/firebase.js", "js/growth.js", "js/ics.js", "js/journal.js", "js/kits.js", "js/location.js", "js/look.js", "js/nav.js", "js/places.js", "js/protected.js", "js/screentime.js", "js/settings.js", "js/sound.js", "js/state.js", "js/study.js", "js/sync.js", "js/tasks.js", "js/timer.js", "js/toast.js", "js/today.js", "js/todo.js", "js/util.js",
+  "kit-aalim.html", "kit-aalim.css", "kit-aalim-lux.css", "js/kit-aalim.js", "js/kit-aalim-data.js", "art/aalim-girih.svg", "art/aalim-girih-tile.svg", "art/aalim-mihrab.svg", "art/aalim-divider.svg", "art/aalim-corners.svg", "art/aalim-corner.svg", "art/aalim-corner-tl.svg", "art/aalim-corner-tr.svg", "art/aalim-corner-bl.svg", "art/aalim-corner-br.svg", "art/aalim-motif-aqida.svg", "art/aalim-motif-zad.svg", "art/aalim-motif-lughah.svg", "art/aalim-motif-sarf.svg", "art/aalim-motif-fiqh.svg",
+  "js/kit-aalim-art.js",
+  "art/aalim-hero-composition.svg", "art/aalim-hero-mosque.svg", "art/aalim-hero-minaret.svg", "art/aalim-hero-lanterns.svg", "art/aalim-hero-starry-night.svg", "art/aalim-hero-kitab.svg",
+  "art/aalim-banner-aqida.svg", "art/aalim-banner-zad.svg", "art/aalim-banner-lughah.svg", "art/aalim-banner-sarf.svg", "art/aalim-banner-fiqh.svg",
+  "art/aalim-icon-aqida.svg", "art/aalim-icon-zad.svg", "art/aalim-icon-lughah.svg", "art/aalim-icon-sarf.svg", "art/aalim-icon-fiqh.svg",
+  "art/aalim-tile-girih-8.svg", "art/aalim-tile-girih-12.svg", "art/aalim-tile-arabesque.svg", "art/aalim-tile-star-cross.svg", "art/aalim-tile-hex.svg",
+  "art/aalim-frame-calligraphy.svg", "art/aalim-frame-card.svg", "art/aalim-frame-roundel.svg",
+  "art/aalim-progress-rosette.svg", "art/aalim-progress-stars.svg",
+  "art/aalim-card-back.svg", "art/aalim-empty-state.svg", "art/aalim-session-complete.svg", "art/aalim-complete-lantern.svg",
+  "art/aalim-bg-outline.svg", "art/aalim-bg-plan.svg",
 ];
 
 self.addEventListener("install", (e) => {

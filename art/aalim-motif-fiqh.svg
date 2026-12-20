@@ -1,0 +1,10 @@
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fiqh icon" xmlns="http://www.w3.org/2000/svg">
+  <path d="M8 60V30C8 16 18 6 32 6C46 6 56 16 56 30V60" opacity="0.45" />
+  <path d="M22 22H38L42 28V40C42 45 38 48 34 48H26C22 48 18 45 18 40V28Z" />
+  <path d="M22 22C22 18 26 16 30 16C34 16 38 18 38 22" opacity="0.8" />
+  <path d="M18 28H42" opacity="0.5" />
+  <path d="M18 31H13V22L18 25" opacity="0.8" />
+  <path d="M42 28L50 25L53 27L45 34" />
+  <path d="M50 38L54 44L50 50L46 44Z" />
+  <path d="M14 58H50" opacity="0.7" />
+</svg>

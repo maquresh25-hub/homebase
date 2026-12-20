@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 330" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+
+  <!-- outer arch -->
+  <path d="M40 308 V 168 C 40 88 96 36 200 20 C 304 36 360 88 360 168 V 308"/>
+  <!-- inner arch -->
+  <path d="M64 308 V 170 C 64 104 114 56 200 44 C 286 56 336 104 336 170 V 308"/>
+  <!-- springing ornaments -->
+  <path d="M64 170 H 40"/>
+  <path d="M336 170 H 360"/>
+  <!-- apex girih star -->
+  <g class="ak-apex-star" transform="translate(200 44)">
+    <polygon points="0,-22 6,-6 22,0 6,6 0,22 -6,6 -22,0 -6,-6"/>
+    <polygon points="0,-12 12,0 0,12 -12,0"/>
+  </g>
+  <!-- spandrel stars -->
+  <g transform="translate(70 48)" opacity="0.85">
+    <polygon points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/>
+  </g>
+  <g transform="translate(330 48)" opacity="0.85">
+    <polygon points="0,-10 3,-3 10,0 3,3 0,10 -3,3 -10,0 -3,-3"/>
+  </g>
+
+</svg>

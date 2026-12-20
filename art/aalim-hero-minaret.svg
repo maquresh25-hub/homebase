@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 480" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Tall minaret with balcony, finial and hanging lantern" xmlns="http://www.w3.org/2000/svg">
+  
+  <path d="M100 14V40" />
+  <path d="M100 14a4 4 0 1 0 .01 0" />
+  <path d="M92 30H108M95 36H105" opacity=".6" stroke-width="1.4" />
+  
+  <path d="M100 40Q84 62 78 96H122Q116 62 100 40Z" />
+  <g fill="currentColor" opacity=".1" stroke="none"><path d="M100 40Q84 62 78 96H122Q116 62 100 40Z" /></g>
+  <path d="M100 44V96" opacity=".35" stroke-width="1.2" />
+  
+  <path d="M76 96H124V124H76Z" />
+  <path d="M72 124H128" stroke-width="2.5" />
+  <g opacity=".6" stroke-width="1.3">
+    <path d="M86 124V108Q86 102 92 102 98 102 98 108V124" />
+    <path d="M102 124V108Q102 102 108 102 114 102 114 108V124" />
+  </g>
+  
+  <path d="M60 126H140" />
+  <path d="M56 134H144" stroke-width="2.5" />
+  <path d="M60 126L56 134M140 126L144 134" />
+  <g opacity=".55" stroke-width="1.3">
+    <path d="M66 134V142M80 134V142M94 134V142M108 134V142M122 134V142M136 134V142" />
+    <path d="M58 142H142" />
+  </g>
+  
+  <path d="M74 142V236M126 142V236" />
+  <g fill="currentColor" opacity=".07" stroke="none"><path d="M74 142V236H126V142Z" /></g>
+  <path d="M100 146V232" opacity=".18" stroke-width="1.2" />
+  
+  <path d="M92 190V170Q92 160 100 156 108 160 108 170V190Z" opacity=".6" stroke-width="1.3" />
+  
+  <path d="M52 236H148" />
+  <path d="M46 246H154" stroke-width="2.5" />
+  <path d="M52 236L46 246M148 236L154 246" />
+  <g opacity=".55" stroke-width="1.3">
+    <path d="M52 246Q60 254 68 246Q76 254 84 246Q92 254 100 246Q108 254 116 246Q124 254 132 246Q140 254 148 246" />
+  </g>
+  
+  <g class="ak-float">
+    <path d="M100 252V268" stroke-width="1.4" />
+    <path d="M94 268H106L110 276H90Z" stroke-width="1.4" />
+    <path d="M90 276H110V292Q110 298 100 302 90 298 90 292Z" stroke-width="1.4" />
+    <path d="M100 280l3 3-3 3-3-3z" fill="currentColor" stroke="none" opacity=".7" />
+    <path d="M100 302V306" stroke-width="1.4" />
+  </g>
+  
+  <path d="M68 246V420M132 246V420" />
+  <g fill="currentColor" opacity=".06" stroke="none"><path d="M68 246V420H132V246Z" /></g>
+  
+  <path d="M68 318H132M68 372H132" stroke-width="1.6" opacity=".8" />
+  <path d="M68 322H132M68 368H132" stroke-width="1" opacity=".4" />
+  
+  <g stroke-width="1.2" opacity=".75">
+    <path id="mn-star" d="M100 330L103 337 110 336 108 343 114 347 108 351 110 358 103 357 100 364 97 357 90 358 92 351 86 347 92 343 90 336 97 337Z" />
+    <path d="M68 347l10-10 10 10-10 10z" opacity=".6" />
+    <path d="M132 347l-10-10-10 10 10 10z" opacity=".6" />
+    <circle cx="100" cy="347" r="4" opacity=".6" />
+  </g>
+  
+  <g opacity=".4" stroke-width="1.2">
+    <path d="M68 290L84 280 100 290 116 280 132 290" />
+    <path d="M68 304L84 294 100 304 116 294 132 304" />
+    <path d="M68 392L84 382 100 392 116 382 132 392" />
+    <path d="M68 406L84 396 100 406 116 396 132 406" />
+  </g>
+  
+  <path d="M56 420H144V440H56Z" />
+  <path d="M48 440H152V454H48Z" stroke-width="2.5" />
+  <path d="M40 454H160V466H40Z" />
+  <g opacity=".45" stroke-width="1.2">
+    <path d="M70 428H130M70 434H130" />
+  </g>
+  <path d="M20 474H180" opacity=".5" />
+</svg>

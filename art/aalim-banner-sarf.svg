@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Sarf banner: lattice of stars and diamonds within a cartouche" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.3">
+    <path d="M24 176H436" />
+    <path d="M24 24H436" />
+    <path d="M24 24V176" />
+  </g>
+  <g opacity="0.55">
+    <path d="M28 28H64M28 28V64" />
+    <path d="M28 172H64M28 172V136" />
+  </g>
+  <g opacity="0.35">
+    <path d="M440 20V180" />
+  </g>
+  <g transform="translate(470 30)">
+    <path d="M12 0H288L300 12V128L288 140H12L0 128V12Z" opacity="0.9" />
+    <path d="M20 8H280L292 20V120L280 132H20L8 120V20Z" opacity="0.4" />
+    <g opacity="0.5">
+      <path d="M100 12V128M200 12V128" />
+      <path d="M12 70H288" />
+    </g>
+    <g class="ak-twinkle">
+      <g transform="translate(50 40)">
+        <path d="M0 -20L4.2 -10L14.1 -14.1L10 -4.2L20 0L10 4.2L14.1 14.1L4.2 10L0 20L-4.2 10L-14.1 14.1L-10 4.2L-20 0L-10 -4.2L-14.1 -14.1L-4.2 -10Z" />
+        <circle r="2" fill="currentColor" />
+      </g>
+      <g transform="translate(150 40)">
+        <path d="M0 -20L4.2 -10L14.1 -14.1L10 -4.2L20 0L10 4.2L14.1 14.1L4.2 10L0 20L-4.2 10L-14.1 14.1L-10 4.2L-20 0L-10 -4.2L-14.1 -14.1L-4.2 -10Z" />
+        <circle r="2" fill="currentColor" />
+      </g>
+      <g transform="translate(250 40)">
+        <path d="M0 -20L4.2 -10L14.1 -14.1L10 -4.2L20 0L10 4.2L14.1 14.1L4.2 10L0 20L-4.2 10L-14.1 14.1L-10 4.2L-20 0L-10 -4.2L-14.1 -14.1L-4.2 -10Z" />
+        <circle r="2" fill="currentColor" />
+      </g>
+    </g>
+    <g opacity="0.8">
+      <g transform="translate(50 100)">
+        <path d="M0 -20L20 0L0 20L-20 0Z" />
+        <path d="M0 -11L11 0L0 11L-11 0Z" opacity="0.6" />
+        <circle r="2" fill="currentColor" />
+      </g>
+      <g transform="translate(150 100)">
+        <path d="M0 -20L20 0L0 20L-20 0Z" />
+        <path d="M0 -11L11 0L0 11L-11 0Z" opacity="0.6" />
+        <circle r="2" fill="currentColor" />
+      </g>
+      <g transform="translate(250 100)">
+        <path d="M0 -20L20 0L0 20L-20 0Z" />
+        <path d="M0 -11L11 0L0 11L-11 0Z" opacity="0.6" />
+        <circle r="2" fill="currentColor" />
+      </g>
+    </g>
+  </g>
+  <g opacity="0.5">
+    <path d="M470 176H770" opacity="0" />
+    <path d="M500 14L500 22M600 14L600 22M700 14L700 22" />
+    <path d="M500 178L500 186M600 178L600 186M700 178L700 186" />
+  </g>
+</svg>

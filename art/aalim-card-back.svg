@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4" role="img" aria-label="Open book and lantern ornament" xmlns="http://www.w3.org/2000/svg">
+<g opacity=".5">
+<path d="M80 188Q140 176 200 186Q260 176 320 188" stroke-width="1" />
+<path d="M92 184L92 150Q146 140 200 152Q254 140 308 150L308 184Q254 174 200 186Q146 174 92 184Z" />
+<path d="M200 152L200 186" />
+<g stroke-width=".9" opacity=".8">
+<path d="M106 156Q150 150 190 158M106 164Q150 158 190 166M106 172Q150 166 190 174" />
+<path d="M210 158Q250 150 294 156M210 166Q250 158 294 164M210 174Q250 166 294 172" />
+</g>
+<path d="M92 150L92 184" stroke-width="2" /><path d="M308 150L308 184" stroke-width="2" />
+</g>
+<g class="ak-float" opacity=".55">
+<path d="M342 120V146" />
+<path d="M334 146H350L352 152H332Z" />
+<path d="M332 152L335 174H349L352 152" />
+<path d="M338 160H346M339 166H345" stroke-width="1" />
+<path d="M335 174H349L347 178H337Z" />
+<circle cx="342" cy="118" r="2.5" />
+</g>
+<g class="ak-twinkle" opacity=".5">
+<path d="M52 140L55 147L62 150L55 153L52 160L49 153L42 150L49 147Z" fill="currentColor" fill-opacity=".5" />
+</g>
+<g opacity=".3" stroke-width="1">
+<path d="M20 192H60M340 192H380" />
+<circle cx="66" cy="192" r="1.6" fill="currentColor" /><circle cx="334" cy="192" r="1.6" fill="currentColor" />
+</g>
+</svg>

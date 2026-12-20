@@ -1,0 +1,30 @@
+<svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<path id="g8s" d="M0 -40 L9.5 -23 L28.3 -28.3 L23 -9.5 L40 0 L23 9.5 L28.3 28.3 L9.5 23 L0 40 L-9.5 23 L-28.3 28.3 L-23 9.5 L-40 0 L-23 -9.5 L-28.3 -28.3 L-9.5 -23 Z" />
+<path id="g8k" d="M0 -9 L9 0 L0 9 L-9 0 Z" />
+</defs>
+<g stroke-width="1.4">
+<g transform="translate(0,0)"><use href="#g8s" /><circle r="17" stroke-width="0.8" opacity="0.6" /></g>
+<g transform="translate(200,0)"><use href="#g8s" /><circle r="17" stroke-width="0.8" opacity="0.6" /></g>
+<g transform="translate(0,200)"><use href="#g8s" /><circle r="17" stroke-width="0.8" opacity="0.6" /></g>
+<g transform="translate(200,200)"><use href="#g8s" /><circle r="17" stroke-width="0.8" opacity="0.6" /></g>
+<g transform="translate(100,100)"><use href="#g8s" /><circle r="17" stroke-width="0.8" opacity="0.6" /></g>
+</g>
+<g stroke-width="1.1">
+<path d="M0 100 L20 100 M180 100 L200 100 M100 0 L100 20 M100 180 L100 200" />
+<path d="M60 100 L72 100 M128 100 L140 100 M100 60 L100 72 M100 128 L100 140" opacity="0.7" />
+<g transform="translate(100,0)"><use href="#g8k" /></g>
+<g transform="translate(100,200)"><use href="#g8k" /></g>
+<g transform="translate(0,100)"><use href="#g8k" /></g>
+<g transform="translate(200,100)"><use href="#g8k" /></g>
+</g>
+<g stroke-width="0.9" opacity="0.75">
+<path d="M28.3 28.3 L71.7 71.7 M171.7 28.3 L128.3 71.7 M28.3 171.7 L71.7 128.3 M171.7 171.7 L128.3 128.3" />
+<path d="M0 0 L12 12 M200 0 L188 12 M0 200 L12 188 M200 200 L188 188" />
+<path d="M60 60 L100 40 L140 60 L160 100 L140 140 L100 160 L60 140 L40 100 Z" />
+</g>
+<g stroke-width="0.8" opacity="0.5">
+<path d="M60 60 L60 60 M140 60 L140 60 M60 140 L60 140 M140 140 L140 140" />
+<path d="M100 40 L100 60 M100 140 L100 160 M40 100 L60 100 M140 100 L160 100" />
+</g>
+</svg>

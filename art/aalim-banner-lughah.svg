@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lughah banner: reed pen, inkwell and ruled practice sheet" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.3">
+    <path d="M24 176H436" />
+    <path d="M24 24H436" />
+    <path d="M24 24V176" />
+  </g>
+  <g opacity="0.55">
+    <path d="M28 28H64M28 28V64" />
+    <path d="M28 172H64M28 172V136" />
+  </g>
+  <g opacity="0.35">
+    <path d="M440 20V180" />
+  </g>
+  <g transform="translate(520 0)">
+    <path d="M0 34H120V166H0Z" opacity="0.85" />
+    <path d="M0 34H120" />
+    <g opacity="0.5">
+      <path d="M14 56H106" />
+      <path d="M14 76H106" />
+      <path d="M14 96H106" />
+      <path d="M14 116H106" />
+      <path d="M14 136H106" />
+    </g>
+    <g opacity="0.8">
+      <path d="M22 66H34M44 66H50M60 66H80" />
+      <path d="M22 86H30M40 86H62M72 86H84" />
+      <path d="M22 106H44M54 106H60M70 106H94" />
+      <path d="M22 126H36M46 126H72" />
+    </g>
+    <path d="M120 34L108 46" opacity="0.5" />
+  </g>
+  <g transform="translate(704 0)">
+    <path d="M-26 150H26L32 170H-32Z" />
+    <path d="M-20 150C-20 138 -12 134 -12 134H12C12 134 20 138 20 150" opacity="0.8" />
+    <path d="M-12 134V128H12V134" opacity="0.6" />
+    <path d="M-24 160H24" opacity="0.5" />
+    <g class="ak-float">
+      <path d="M-4 128L58 22" opacity="0.9" />
+      <path d="M-4 128L-9 138L1 132Z" />
+      <path d="M52 32L64 36" opacity="0.6" />
+    </g>
+  </g>
+  <g opacity="0.5">
+    <path d="M470 60H500M470 100H500M470 140H500" />
+    <path d="M512 20V180" opacity="0" />
+  </g>
+  <g transform="translate(758 60)" opacity="0.7">
+    <path d="M0 -14L6 0L0 14L-6 0Z" />
+    <circle r="2" fill="currentColor" />
+  </g>
+</svg>

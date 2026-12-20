@@ -1,0 +1,30 @@
+<svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="r12">
+<path d="M0 -46 L10 -33 L23 -39.8 L25 -25 L39.8 -23 L33 -10 L46 0 L33 10 L39.8 23 L25 25 L23 39.8 L10 33 L0 46 L-10 33 L-23 39.8 L-25 25 L-39.8 23 L-33 10 L-46 0 L-33 -10 L-39.8 -23 L-25 -25 L-23 -39.8 L-10 -33 Z" stroke-width="1.3" />
+<path d="M0 -27 L7 -20 L19 -19 L20 -7 L27 0 L20 7 L19 19 L7 20 L0 27 L-7 20 L-19 19 L-20 7 L-27 0 L-20 -7 L-19 -19 L-7 -20 Z" stroke-width="0.9" opacity="0.75" />
+<circle r="13" stroke-width="0.8" opacity="0.6" />
+<path d="M0 -13 L0 -27 M0 13 L0 27 M-13 0 L-27 0 M13 0 L27 0 M9.2 -9.2 L19 -19 M-9.2 -9.2 L-19 -19 M9.2 9.2 L19 19 M-9.2 9.2 L-19 19" stroke-width="0.7" opacity="0.5" />
+</g>
+</defs>
+<use href="#r12" x="0" y="0" /><use href="#r12" x="240" y="0" />
+<use href="#r12" x="0" y="240" /><use href="#r12" x="240" y="240" />
+<use href="#r12" x="120" y="120" />
+<g stroke-width="1.1">
+<path d="M46 0 L74 0 M166 0 L194 0 M46 240 L74 240 M166 240 L194 240" />
+<path d="M0 46 L0 74 M0 166 L0 194 M240 46 L240 74 M240 166 L240 194" />
+<path d="M74 120 L86 120 M154 120 L166 120 M120 74 L120 86 M120 154 L120 166" opacity="0.8" />
+</g>
+<g stroke-width="1.1">
+<path d="M120 0 L135 15 L120 30 L105 15 Z" />
+<path d="M120 240 L135 225 L120 210 L105 225 Z" />
+<path d="M0 120 L15 135 L30 120 L15 105 Z" />
+<path d="M240 120 L225 135 L210 120 L225 105 Z" />
+</g>
+<g stroke-width="0.9" opacity="0.7">
+<path d="M33 33 L45 45 M207 33 L195 45 M33 207 L45 195 M207 207 L195 195" />
+<path d="M33 33 L33 33 M120 30 L120 74 M120 166 L120 210 M30 120 L74 120 M166 120 L210 120" />
+<path d="M60 60 L75 52 M180 60 L165 52 M60 180 L75 188 M180 180 L165 188" />
+<path d="M60 60 L52 75 M180 60 L188 75 M60 180 L52 165 M180 180 L188 165" />
+</g>
+</svg>

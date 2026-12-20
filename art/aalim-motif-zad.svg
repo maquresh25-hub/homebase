@@ -1,0 +1,9 @@
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Zad icon" xmlns="http://www.w3.org/2000/svg">
+  <path d="M6 16C16 12 26 13 32 19V44C26 38 16 37 6 41Z" />
+  <path d="M58 16C48 12 38 13 32 19V44C38 38 48 37 58 41Z" />
+  <path d="M10 22C16 20 22 21 28 24M10 28C16 26 22 27 28 30M10 34C16 32 22 33 28 36" opacity="0.55" />
+  <path d="M54 22C48 20 42 21 36 24M54 28C48 26 42 27 36 30M54 34C48 32 42 33 36 36" opacity="0.55" />
+  <path d="M32 44V54M22 56L32 48L42 56" opacity="0.8" />
+  <path d="M12 10L52 40" opacity="0.9" />
+  <path d="M12 10L8 9L10 13Z" />
+</svg>

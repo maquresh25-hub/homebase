@@ -1,0 +1,40 @@
+<svg viewBox="0 0 400 520" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="knot">
+<path d="M0 0 L26 0 M0 0 L0 26" stroke-width="1.6" />
+<path d="M8 8 L34 8 M8 8 L8 34" stroke-width="1" opacity="0.7" />
+<path d="M14 14 L24 24 M24 14 L14 24" stroke-width="1" />
+<path d="M19 12 L26 19 L19 26 L12 19 Z" stroke-width="1.1" />
+<path d="M30 0 C36 4 36 12 30 16 M0 30 C4 36 12 36 16 30" stroke-width="1" opacity="0.8" />
+<circle cx="19" cy="19" r="2" stroke-width="0.8" />
+</g>
+</defs>
+<g stroke-width="1.8">
+<path d="M10 510 L10 150 C10 100 90 60 200 8 C310 60 390 100 390 150 L390 510 Z" />
+</g>
+<g stroke-width="1" opacity="0.7">
+<path d="M34 498 L34 154 C34 116 105 82 200 38 C295 82 366 116 366 154 L366 498 Z" />
+</g>
+<g stroke-width="1.2">
+<path d="M200 8 L200 24" />
+<path d="M200 14 L207 24 L200 34 L193 24 Z" />
+</g>
+<g stroke-width="1" opacity="0.8">
+<path d="M10 150 C40 150 40 130 60 124 M390 150 C360 150 360 130 340 124" />
+<path d="M150 66 L156 74 L150 82 L144 74 Z M250 66 L256 74 L250 82 L244 74 Z" />
+</g>
+<g transform="translate(14,466) scale(1,-1)"><use href="#knot" /></g>
+<g transform="translate(386,466) scale(-1,-1)"><use href="#knot" /></g>
+<g transform="translate(14,140)"><use href="#knot" /></g>
+<g transform="translate(386,140) scale(-1,1)"><use href="#knot" /></g>
+<g stroke-width="0.9" opacity="0.65">
+<path d="M52 510 L60 500 L68 510 L76 500 L84 510 L92 500 L100 510" />
+<path d="M300 510 L308 500 L316 510 L324 500 L332 510 L340 500 L348 510" />
+<path d="M10 200 L22 212 L10 224 M10 260 L22 272 L10 284 M10 320 L22 332 L10 344 M10 380 L22 392 L10 404" />
+<path d="M390 200 L378 212 L390 224 M390 260 L378 272 L390 284 M390 320 L378 332 L390 344 M390 380 L378 392 L390 404" />
+</g>
+<g stroke-width="1.4">
+<path d="M130 510 L270 510" />
+<path d="M190 510 L200 500 L210 510" stroke-width="1.1" />
+</g>
+</svg>

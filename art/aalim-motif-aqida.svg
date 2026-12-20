@@ -1,0 +1,7 @@
+<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Aqida icon" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="32" cy="32" r="28" opacity="0.5" />
+  <circle cx="32" cy="32" r="22" opacity="0.8" />
+  <path d="M32 11L36.2 22L47.2 17.6L42 28L53 32L42 36L47.2 46.4L36.2 42L32 53L27.8 42L16.8 46.4L22 36L11 32L22 28L16.8 17.6L27.8 22Z" />
+  <path d="M32 22L34.4 29.6L41.2 25.2L35.4 32L41.2 38.8L34.4 34.4L32 42L29.6 34.4L22.8 38.8L28.6 32L22.8 25.2L29.6 29.6Z" opacity="0.7" />
+  <circle cx="32" cy="32" r="2.2" fill="currentColor" />
+</svg>

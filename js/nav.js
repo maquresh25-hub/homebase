@@ -10,6 +10,7 @@ import { TABS } from "./state.js";
 import { renderStudy } from "./study.js";
 import { renderNow, renderSummary } from "./today.js";
 import { $ } from "./util.js";
+import { isAalimHash, routeAalimKit, unmountAalimKit } from "./kit-aalim.js";
 
 
 // ================================================================ SHELL
@@ -21,6 +22,13 @@ function tabFromHash(hash) {
 }
 function showTab() {
   const hash = location.hash.slice(1);
+  const kitRoot = $("aalim-kit-root");
+  if (isAalimHash(hash)) {
+    document.body.classList.add("ak-open");
+    if (kitRoot) routeAalimKit(kitRoot, { standalone: false });
+    return;
+  }
+  if (kitRoot) unmountAalimKit(kitRoot);
   const tab = tabFromHash(hash);
   rememberGridScroll();   // before the Calendar tab is hidden, note where its week grid was scrolled to
   TABS.forEach((t) => {

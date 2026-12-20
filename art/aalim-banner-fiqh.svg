@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Fiqh banner: geometric ewer, faceted water drop and basin beneath an arch" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.3">
+    <path d="M24 176H436" />
+    <path d="M24 24H436" />
+    <path d="M24 24V176" />
+  </g>
+  <g opacity="0.55">
+    <path d="M28 28H64M28 28V64" />
+    <path d="M28 172H64M28 172V136" />
+  </g>
+  <g opacity="0.35">
+    <path d="M440 20V180" />
+  </g>
+  <g opacity="0.4">
+    <path d="M474 184V86C474 46 504 20 540 20C560 20 574 28 584 38" />
+    <path d="M486 184V90C486 56 510 34 540 34" opacity="0.6" />
+  </g>
+  <g transform="translate(540 0)">
+    <path d="M-32 58H32L40 76V122C40 136 28 146 14 146H-14C-28 146 -40 136 -40 122V76Z" />
+    <path d="M-32 58C-32 48 -20 42 0 42C20 42 32 48 32 58" opacity="0.8" />
+    <path d="M-40 76H40" opacity="0.5" />
+    <path d="M-40 100H40" opacity="0.4" />
+    <path d="M0 76V146" opacity="0.4" />
+    <path d="M-48 138H-62V74L-48 82" opacity="0.8" />
+    <path d="M40 80L74 68L84 74L50 98" />
+    <path d="M-20 50C-20 40 -10 34 0 34C10 34 20 40 20 50" opacity="0.6" />
+    <path d="M0 34V30M-4 30H4" opacity="0.7" />
+    <path d="M-48 146H48" opacity="0.5" />
+  </g>
+  <g class="ak-float" transform="translate(624 0)">
+    <path d="M0 96L10 112L0 128L-10 112Z" />
+    <path d="M0 96L0 128M-10 112H10" opacity="0.5" />
+    <path d="M0 96L-2 82" opacity="0.6" />
+  </g>
+  <g transform="translate(680 0)">
+    <path d="M-70 156H70L56 182H-56Z" />
+    <path d="M-56 156C-50 144 -30 138 0 138C30 138 50 144 56 156" opacity="0.7" />
+    <g opacity="0.55">
+      <path d="M-30 168H30" />
+      <path d="M-14 160L-6 168L-14 176M14 160L6 168L14 176" />
+    </g>
+    <g class="ak-twinkle" opacity="0.7">
+      <path d="M0 140V150M-6 144L0 150L6 144" />
+    </g>
+  </g>
+  <g transform="translate(756 52)" opacity="0.7">
+    <path d="M0 -16L3.4 -8L11.3 -11.3L8 -3.4L16 0L8 3.4L11.3 11.3L3.4 8L0 16L-3.4 8L-11.3 11.3L-8 3.4L-16 0L-8 -3.4L-11.3 -11.3L-3.4 -8Z" />
+    <circle r="2" fill="currentColor" />
+  </g>
+</svg>

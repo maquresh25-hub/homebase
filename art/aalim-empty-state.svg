@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" role="img" aria-label="Closed book and lantern" xmlns="http://www.w3.org/2000/svg">
+<g id="ak-kitab">
+<path d="M90 70L230 70L230 190L90 190Z" />
+<path d="M90 190L102 200L242 200L230 190" opacity=".6" />
+<path d="M230 70L242 80L242 200" opacity=".6" />
+<path d="M90 70L90 190" stroke-width="3" />
+<g opacity=".5" stroke-width="1"><path d="M104 82H218V178H104Z" /></g>
+<g stroke-width="1.2">
+<path d="M161 100L168 112L180 108L176 120L190 126L176 132L180 144L168 140L161 152L154 140L142 144L146 132L132 126L146 120L142 108L154 112Z" />
+<circle cx="161" cy="126" r="7" opacity=".7" />
+<path d="M161 119V133M154 126H168" opacity=".6" />
+</g>
+<g opacity=".55" stroke-width="1">
+<path d="M112 90L122 90L122 100M210 90L200 90L200 100M112 170L122 170L122 160M210 170L200 170L200 160" />
+<circle cx="117" cy="95" r="1.4" fill="currentColor" /><circle cx="205" cy="95" r="1.4" fill="currentColor" />
+<circle cx="117" cy="165" r="1.4" fill="currentColor" /><circle cx="205" cy="165" r="1.4" fill="currentColor" />
+</g>
+</g>
+<g id="ak-lantern" class="ak-float">
+<path d="M308 40V64" opacity=".6" />
+<circle cx="308" cy="38" r="3" />
+<path d="M296 64H320L324 72H292Z" />
+<path d="M292 72L298 140H318L324 72" />
+<path d="M308 72V140M300 96H316M299 118H317" opacity=".55" stroke-width="1" />
+<path d="M298 140H318L315 148H301Z" />
+<path d="M308 150V156" opacity=".6" />
+<g class="ak-twinkle" opacity=".4"><path d="M308 90L310 96L316 98L310 100L308 106L306 100L300 98L306 96Z" fill="currentColor" fill-opacity=".4" stroke-width=".8" /></g>
+</g>
+<g class="ak-twinkle" opacity=".5">
+<path d="M60 40L63 47L70 50L63 53L60 60L57 53L50 50L57 47Z" fill="currentColor" fill-opacity=".5" />
+</g>
+<g opacity=".35" stroke-width="1">
+<path d="M130 226H270" />
+<path d="M200 220L206 226L200 232L194 226Z" fill="currentColor" fill-opacity=".3" />
+<path d="M170 226H186M214 226H230" opacity=".6" />
+<circle cx="150" cy="226" r="1.6" fill="currentColor" /><circle cx="250" cy="226" r="1.6" fill="currentColor" />
+</g>
+</svg>

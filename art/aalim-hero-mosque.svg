@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mosque silhouette with dome, two minarets and a star-patterned portal" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="m-star" d="M0-10L2.8-6.8 7.1-7.1 6.8-2.8 10 0 6.8 2.8 7.1 7.1 2.8 6.8 0 10-2.8 6.8-7.1 7.1-6.8 2.8-10 0-6.8-2.8-7.1-7.1-2.8-6.8Z" />
+  </defs>
+  
+  <path d="M20 372H780" stroke-width="2.5" />
+  <path d="M60 386H740M120 400H680" opacity=".35" />
+  
+  <g opacity=".3" stroke-width="1.2">
+    <path d="M300 372L252 420M360 372L336 420M440 372L464 420M500 372L548 420" />
+    <path d="M286 392H514M270 406H530" />
+  </g>
+  
+  <g>
+    <path d="M118 372V150L128 142H152L162 150V372" />
+    <path d="M110 150H170M112 158H168" />
+    <path d="M114 150V140H166V150" />
+    <path d="M122 140V132H158V140" />
+    <path d="M130 132L140 66 150 132" />
+    <path d="M140 66V50M133 56Q140 44 147 56" />
+    <g opacity=".5" stroke-width="1.2">
+      <path d="M118 200H162M118 212H162" />
+      <path d="M130 172V190H150V172Z" />
+      <path d="M140 232l7 7-7 7-7-7z" />
+      <path d="M140 276l7 7-7 7-7-7z" />
+      <path d="M140 320l7 7-7 7-7-7z" />
+    </g>
+    <g fill="currentColor" opacity=".08" stroke="none"><path d="M118 372V150L128 142H152L162 150V372Z" /></g>
+  </g>
+  
+  <g>
+    <path d="M638 372V150L648 142H672L682 150V372" />
+    <path d="M630 150H690M632 158H688" />
+    <path d="M634 150V140H686V150" />
+    <path d="M642 140V132H678V140" />
+    <path d="M650 132L660 66 670 132" />
+    <path d="M660 66V50M653 56Q660 44 667 56" />
+    <g opacity=".5" stroke-width="1.2">
+      <path d="M638 200H682M638 212H682" />
+      <path d="M650 172V190H670V172Z" />
+      <path d="M660 232l7 7-7 7-7-7z" />
+      <path d="M660 276l7 7-7 7-7-7z" />
+      <path d="M660 320l7 7-7 7-7-7z" />
+    </g>
+    <g fill="currentColor" opacity=".08" stroke="none"><path d="M638 372V150L648 142H672L682 150V372Z" /></g>
+  </g>
+  
+  <g>
+    <path d="M162 372V262H258V372M542 372V262H638V372" />
+    <path d="M162 262H258M542 262H638" />
+    <g opacity=".55" stroke-width="1.4">
+      <path d="M180 372V310Q180 296 192 296 204 296 204 310V372" />
+      <path d="M216 372V310Q216 296 228 296 240 296 240 310V372" />
+      <path d="M560 372V310Q560 296 572 296 584 296 584 310V372" />
+      <path d="M596 372V310Q596 296 608 296 620 296 620 310V372" />
+    </g>
+    <g opacity=".4" stroke-width="1.2">
+      <path d="M162 276H258M542 276H638" />
+    </g>
+    <g fill="currentColor" opacity=".07" stroke="none"><path d="M162 372V262H258V372ZM542 372V262H638V372Z" /></g>
+  </g>
+  
+  <path d="M258 372V218H542V372" />
+  <path d="M258 218H542" stroke-width="2.5" />
+  <path d="M258 230H542" opacity=".4" stroke-width="1.2" />
+  
+  <g opacity=".6" stroke-width="1.4">
+    <path d="M258 218V208H270V218M282 218V208H294V218M306 218V208H318V218M330 218V208H342V218M354 218V208H366V218M378 218V208H390V218M410 218V208H422V218M434 218V208H446V218M458 218V208H470V218M482 218V208H494V218M506 218V208H518V218M530 218V208H542V218" />
+  </g>
+  
+  <path d="M340 208V178H460V208" />
+  <path d="M340 190H460" opacity=".4" stroke-width="1.2" />
+  <g opacity=".5" stroke-width="1.2">
+    <path d="M358 208V196Q358 188 366 188 374 188 374 196V208" />
+    <path d="M392 208V196Q392 188 400 188 408 188 408 196V208" />
+    <path d="M426 208V196Q426 188 434 188 442 188 442 196V208" />
+  </g>
+  <path d="M336 178Q336 108 400 100 464 108 464 178Z" stroke-width="2.5" />
+  <g fill="currentColor" opacity=".09" stroke="none"><path d="M336 178Q336 108 400 100 464 108 464 178Z" /></g>
+  <g opacity=".45" stroke-width="1.2">
+    <path d="M400 100V178M368 112Q376 140 380 178M432 112Q424 140 420 178" />
+    <path d="M345 150Q400 138 455 150" />
+  </g>
+  <path d="M400 100V82" />
+  <path d="M400 82a6 6 0 1 0 0-12 5 5 0 1 1 0 12z" fill="currentColor" stroke="none" />
+  
+  <path d="M352 372V268Q352 236 400 216 448 236 448 268V372" stroke-width="2.5" opacity=".9" />
+  <path d="M364 372V272Q364 246 400 230 436 246 436 272V372" opacity=".5" stroke-width="1.3" />
+  
+  <g transform="translate(400 262)">
+    <use href="#m-star" transform="scale(1.7)" stroke-width="1.2" />
+    <circle r="9" opacity=".5" stroke-width="1.2" />
+    <circle r="2" fill="currentColor" stroke="none" />
+    <path d="M0-25V-18M0 18V25M-25 0H-18M18 0H25" opacity=".5" stroke-width="1.2" />
+  </g>
+  
+  <path d="M376 372V318Q376 304 400 292 424 304 424 318V372" opacity=".75" />
+  <path d="M400 292V372" opacity=".25" stroke-width="1.2" />
+  
+  <g opacity=".35">
+    <use href="#m-star" transform="translate(260 90) scale(.9)" stroke-width="1.2" />
+    <use href="#m-star" transform="translate(560 120) scale(.7)" stroke-width="1.2" />
+    <use href="#m-star" transform="translate(40 70) scale(.6)" stroke-width="1.2" />
+    <use href="#m-star" transform="translate(760 90) scale(.6)" stroke-width="1.2" />
+  </g>
+</svg>

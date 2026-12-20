@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Night sky with crescent, eight-point stars and a distant mosque roofline" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="sn-star" d="M0-10L2.8-6.8 7.1-7.1 6.8-2.8 10 0 6.8 2.8 7.1 7.1 2.8 6.8 0 10-2.8 6.8-7.1 7.1-6.8 2.8-10 0-6.8-2.8-7.1-7.1-2.8-6.8Z" />
+    <path id="sn-dot" d="M0-4L1.2-1.2 4 0 1.2 1.2 0 4-1.2 1.2-4 0-1.2-1.2Z" />
+  </defs>
+
+  
+  <g class="ak-glow">
+    <path d="M640 70A52 52 0 1 0 692 138 42 42 0 1 1 640 70Z" stroke-width="2.2" />
+    <g fill="currentColor" opacity=".12" stroke="none"><path d="M640 70A52 52 0 1 0 692 138 42 42 0 1 1 640 70Z" /></g>
+    <path d="M644 80A42 42 0 1 0 684 134" opacity=".35" stroke-width="1.2" />
+    <use href="#sn-star" transform="translate(690 92) scale(1.1)" stroke-width="1.3" />
+  </g>
+
+  
+  <g class="ak-twinkle">
+    <use href="#sn-star" transform="translate(130 90) scale(2.2)" stroke-width=".9" />
+    <circle cx="130" cy="90" r="4" opacity=".5" />
+  </g>
+  <g class="ak-twinkle" style="animation-delay:-1.4s">
+    <use href="#sn-star" transform="translate(420 56) scale(1.6)" stroke-width="1" />
+  </g>
+  <g class="ak-twinkle" style="animation-delay:-2.6s">
+    <use href="#sn-star" transform="translate(300 170) scale(1.3)" stroke-width="1.1" />
+  </g>
+
+  
+  <g opacity=".7">
+    <use href="#sn-star" transform="translate(60 190) scale(.9)" />
+    <use href="#sn-star" transform="translate(520 150) scale(.9)" />
+    <use href="#sn-star" transform="translate(740 220) scale(.8)" />
+    <use href="#sn-star" transform="translate(220 40) scale(.7)" />
+    <use href="#sn-star" transform="translate(580 38) scale(.7)" />
+  </g>
+
+  
+  <g fill="currentColor" stroke="none" opacity=".5">
+    <use href="#sn-dot" transform="translate(90 40)" />
+    <use href="#sn-dot" transform="translate(190 140)" />
+    <use href="#sn-dot" transform="translate(360 110)" />
+    <use href="#sn-dot" transform="translate(470 210)" />
+    <use href="#sn-dot" transform="translate(620 200)" />
+    <use href="#sn-dot" transform="translate(30 140)" />
+    <use href="#sn-dot" transform="translate(770 40)" />
+    <use href="#sn-dot" transform="translate(150 230)" />
+    <use href="#sn-dot" transform="translate(680 270)" />
+    <use href="#sn-dot" transform="translate(260 250)" />
+  </g>
+  <g class="ak-twinkle" fill="currentColor" stroke="none" style="animation-delay:-.8s">
+    <use href="#sn-dot" transform="translate(560 100)" />
+    <use href="#sn-dot" transform="translate(100 150)" />
+    <use href="#sn-dot" transform="translate(340 30)" />
+  </g>
+
+  
+  <path d="M130 90L220 40L300 170" opacity=".14" stroke-dasharray="3 6" stroke-width="1" />
+  <path d="M420 56L520 150L580 38" opacity=".14" stroke-dasharray="3 6" stroke-width="1" />
+
+  
+  <g stroke-width="1.8">
+    <path d="M0 400H800" opacity=".5" />
+    <path d="M0 400V386H40V378H64V386H96V400" opacity=".7" />
+    
+    <path d="M120 400V372H170V400" />
+    <path d="M120 372Q120 354 145 350 170 354 170 372" />
+    <path d="M145 350V344" />
+    <path d="M190 400V330H198V400" />
+    <path d="M188 330H200M191 326V318L194 306 197 318V326" />
+    <path d="M194 306V298" />
+    
+    <path d="M300 400V372H500V400" />
+    <path d="M330 372V356H470V372" />
+    <path d="M338 356Q338 324 400 314 462 324 462 356" />
+    <path d="M400 314V298" />
+    <path d="M395 298a5 5 0 1 0 10 0 4 4 0 1 1-10 0" stroke-width="1.2" />
+    <path d="M352 372V358M370 372V358M430 372V358M448 372V358" opacity=".4" stroke-width="1.2" />
+    <path d="M382 400V386Q382 378 400 374 418 378 418 386V400" opacity=".6" stroke-width="1.3" />
+    
+    <path d="M602 400V330H610V400" />
+    <path d="M600 330H612M603 326V318L606 306 609 318V326" />
+    <path d="M606 306V298" />
+    <path d="M630 400V372H680V400" />
+    <path d="M630 372Q630 354 655 350 680 354 680 372" />
+    <path d="M655 350V344" />
+    <path d="M704 400V386H736V378H760V386H800" opacity=".7" />
+  </g>
+  <g fill="currentColor" opacity=".1" stroke="none">
+    <path d="M300 400V372H500V400Z" />
+    <path d="M338 356Q338 324 400 314 462 324 462 356Z" />
+    <path d="M120 400V372H170V400ZM630 400V372H680V400Z" />
+    <path d="M190 400V330H198V400ZM602 400V330H610V400Z" />
+  </g>
+  
+  <g fill="currentColor" stroke="none" opacity=".45">
+    <rect x="392" y="338" width="4" height="8" rx="2" />
+    <rect x="404" y="338" width="4" height="8" rx="2" />
+    <rect x="140" y="384" width="3" height="6" rx="1.5" />
+    <rect x="652" y="384" width="3" height="6" rx="1.5" />
+  </g>
+</svg>

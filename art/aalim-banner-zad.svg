@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Zad banner: open book on a stand with a reed pen and provision pouch" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.3">
+    <path d="M24 176H436" />
+    <path d="M24 24H436" />
+    <path d="M24 24V176" />
+  </g>
+  <g opacity="0.55">
+    <path d="M28 28H64M28 28V64" />
+    <path d="M28 172H64M28 172V136" />
+  </g>
+  <g opacity="0.35">
+    <path d="M440 20V180" />
+  </g>
+  <g transform="translate(610 0)">
+    <g opacity="0.3">
+      <path d="M-110 176H110" />
+      <path d="M-70 184H70" />
+    </g>
+    <path d="M0 126V170M-26 176L0 150L26 176" opacity="0.8" />
+    <path d="M-12 164H12" opacity="0.6" />
+    <path d="M-96 60C-64 50 -28 52 0 66V128C-28 114 -64 112 -96 122Z" />
+    <path d="M96 60C64 50 28 52 0 66V128C28 114 64 112 96 122Z" />
+    <path d="M-96 122C-64 112 -28 114 0 128C28 114 64 112 96 122" opacity="0.6" />
+    <path d="M-88 128C-60 120 -28 122 0 136C28 122 60 120 88 128" opacity="0.4" />
+    <g opacity="0.55">
+      <path d="M-82 72C-62 66 -36 68 -12 78" />
+      <path d="M-82 84C-62 78 -36 80 -12 90" />
+      <path d="M-82 96C-62 90 -36 92 -12 102" />
+      <path d="M-82 108C-62 102 -36 104 -12 114" />
+      <path d="M82 72C62 66 36 68 12 78" />
+      <path d="M82 84C62 78 36 80 12 90" />
+      <path d="M82 96C62 90 36 92 12 102" />
+      <path d="M82 108C62 102 36 104 12 114" />
+    </g>
+    <g class="ak-twinkle">
+      <path d="M0 22L4.2 33L15.2 28.8L10 40L22 44L10 48L15.2 59.2L4.2 55L0 66L-4.2 55L-15.2 59.2L-10 48L-22 44L-10 40L-15.2 28.8L-4.2 33Z" opacity="0.8" />
+    </g>
+    <circle cx="0" cy="44" r="2" fill="currentColor" />
+    <g class="ak-float">
+      <path d="M-84 36L84 118" opacity="0.85" />
+      <path d="M-84 36L-96 32L-88 42Z" />
+      <path d="M84 118L90 122" />
+      <path d="M-40 54L-34 51M-20 64L-14 61" opacity="0.6" />
+    </g>
+  </g>
+  <g transform="translate(724 100)" opacity="0.8">
+    <path d="M-26 -22H26" />
+    <path d="M-26 -22C-30 0 -36 14 -34 40H34C36 14 30 0 26 -22" />
+    <path d="M-26 -22C-20 -34 20 -34 26 -22" opacity="0.7" />
+    <path d="M-30 -2H30" opacity="0.5" />
+    <path d="M0 6L5 16L0 26L-5 16Z" opacity="0.7" />
+  </g>
+  <g opacity="0.45">
+    <path d="M470 40H500M470 160H500" />
+    <path d="M470 40L485 160" opacity="0" />
+  </g>
+</svg>

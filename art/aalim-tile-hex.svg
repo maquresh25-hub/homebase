@@ -1,0 +1,20 @@
+<svg viewBox="0 0 180 156" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="hx">
+<path d="M0 -30 L5.2 -15 L26 -15 L10.4 0 L26 15 L5.2 15 L0 30 L-5.2 15 L-26 15 L-10.4 0 L-26 -15 L-5.2 -15 Z" transform="rotate(0)" opacity="0" />
+<path d="M0 -26 L6 -10.4 L22.5 -13 L12 0 L22.5 13 L6 10.4 L0 26 L-6 10.4 L-22.5 13 L-12 0 L-22.5 -13 L-6 -10.4 Z" stroke-width="1.2" transform="rotate(30)" />
+<path d="M0 -30 L26 -15 L26 15 L0 30 L-26 15 L-26 -15 Z" stroke-width="1" opacity="0.8" transform="rotate(0)" />
+<circle r="8" stroke-width="0.8" opacity="0.6" />
+</g>
+</defs>
+<use href="#hx" x="0" y="0" /><use href="#hx" x="90" y="0" /><use href="#hx" x="180" y="0" />
+<use href="#hx" x="0" y="156" /><use href="#hx" x="90" y="156" /><use href="#hx" x="180" y="156" />
+<use href="#hx" x="45" y="78" /><use href="#hx" x="135" y="78" />
+<g stroke-width="0.9" opacity="0.65">
+<path d="M26 15 L19 40 M26 -15 L19 -40" />
+<path d="M64 15 L71 40 M64 -15 L71 -40" />
+<path d="M0 30 L0 48 M90 30 L90 48 M0 126 L0 108 M90 126 L90 108 M180 30 L180 48 M180 126 L180 108" />
+<path d="M45 52 L45 104" opacity="0.6" />
+<path d="M135 52 L135 104" opacity="0.6" />
+</g>
+</svg>

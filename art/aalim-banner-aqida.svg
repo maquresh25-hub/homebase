@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Aqida banner: eight-point star within concentric rings" xmlns="http://www.w3.org/2000/svg">
+  <g opacity="0.3">
+    <path d="M24 176H436" />
+    <path d="M24 24H436" />
+    <path d="M24 24V176" />
+  </g>
+  <g opacity="0.55">
+    <path d="M28 28H64M28 28V64" />
+    <path d="M28 172H64M28 172V136" />
+  </g>
+  <g opacity="0.35">
+    <path d="M440 20V180" />
+  </g>
+  <g transform="translate(620 100)">
+    <g class="ak-glow" opacity="0.3">
+      <circle r="92" />
+    </g>
+    <circle r="82" opacity="0.6" />
+    <circle r="66" opacity="0.8" />
+    <g opacity="0.45">
+      <path d="M-82 0H82M0 -82V82" />
+      <path d="M-58 -58L58 58M-58 58L58 -58" />
+    </g>
+    <g opacity="0.7">
+      <path id="ak-aq-star" d="M0 -60L12.6 -30.4L42.4 -42.4L30.4 -12.6L60 0L30.4 12.6L42.4 42.4L12.6 30.4L0 60L-12.6 30.4L-42.4 42.4L-30.4 12.6L-60 0L-30.4 -12.6L-42.4 -42.4L-12.6 -30.4Z" />
+    </g>
+    <g class="ak-twinkle">
+      <path d="M0 -42L8.4 -20.2L29.7 -29.7L20.2 -8.4L42 0L20.2 8.4L29.7 29.7L8.4 20.2L0 42L-8.4 20.2L-29.7 29.7L-20.2 8.4L-42 0L-20.2 -8.4L-29.7 -29.7L-8.4 -20.2Z" />
+      <path d="M0 -26L5 -12L18.4 -18.4L12 -5L26 0L12 5L18.4 18.4L5 12L0 26L-5 12L-18.4 18.4L-12 5L-26 0L-12 -5L-18.4 -18.4L-5 -12Z" opacity="0.8" />
+    </g>
+    <circle r="6" />
+    <circle r="2" fill="currentColor" />
+    <g opacity="0.8">
+      <circle cx="0" cy="-74" r="3" />
+      <circle cx="74" cy="0" r="3" />
+      <circle cx="0" cy="74" r="3" />
+      <circle cx="-74" cy="0" r="3" />
+      <circle cx="52.3" cy="-52.3" r="3" />
+      <circle cx="52.3" cy="52.3" r="3" />
+      <circle cx="-52.3" cy="52.3" r="3" />
+      <circle cx="-52.3" cy="-52.3" r="3" />
+    </g>
+  </g>
+  <g transform="translate(470 100)" opacity="0.6">
+    <path d="M0 -24L5 -10L19 -19L10 -5L24 0L10 5L19 19L5 10L0 24L-5 10L-19 19L-10 5L-24 0L-10 -5L-19 -19L-5 -10Z" />
+    <circle r="3" />
+  </g>
+  <g transform="translate(745 100)" opacity="0.6">
+    <path d="M0 -24L5 -10L19 -19L10 -5L24 0L10 5L19 19L5 10L0 24L-5 10L-19 19L-10 5L-24 0L-10 -5L-19 -19L-5 -10Z" />
+    <circle r="3" />
+  </g>
+  <g opacity="0.4">
+    <path d="M470 160H500M740 160H770M470 40H500M740 40H770" />
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" role="img" aria-label="Girih background" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="s8"><path d="M0-20L5-9L15-15L9-5L20 0L9 5L15 15L5 9L0 20L-5 9L-15 15L-9 5L-20 0L-9-5L-15-15L-5-9Z" /><circle r="3" fill="currentColor" stroke="none" opacity=".5" /></g>
+<g id="cr"><path d="M0-12V12M-12 0H12M-8.5-8.5L8.5 8.5M-8.5 8.5L8.5-8.5" stroke-width="1" /><circle r="2" fill="currentColor" stroke="none" opacity=".5" /></g>
+</defs>
+<g id="ak-arch" opacity=".6">
+<path d="M130 440V250Q130 110 400 40Q670 110 670 250V440" />
+<path d="M170 440V256Q170 142 400 80Q630 142 630 256V440" opacity=".6" stroke-width="1" />
+<path d="M210 440V262Q210 172 400 120Q590 172 590 262V440" opacity=".35" stroke-width=".9" />
+<circle cx="400" cy="36" r="4" fill="currentColor" fill-opacity=".4" />
+</g>
+<g id="ak-field-top" opacity=".7">
+<use href="#s8" x="100" y="520" /><use href="#cr" x="200" y="520" /><use href="#s8" x="300" y="520" /><use href="#cr" x="400" y="520" /><use href="#s8" x="500" y="520" /><use href="#cr" x="600" y="520" /><use href="#s8" x="700" y="520" />
+<path d="M120 520H180M220 520H280M320 520H380M420 520H480M520 520H580M620 520H680" opacity=".4" stroke-width=".9" />
+<g opacity=".45"><path d="M60 590H740" /><path d="M60 600H740" stroke-width=".8" /></g>
+</g>
+<g id="ak-field-mid" opacity=".5">
+<use href="#cr" x="150" y="700" /><use href="#s8" x="650" y="760" /><use href="#cr" x="120" y="850" /><use href="#s8" x="680" y="900" />
+</g>
+<g id="ak-field-bottom" opacity=".7">
+<g opacity=".45"><path d="M60 990H740" /><path d="M60 1000H740" stroke-width=".8" /></g>
+<use href="#s8" x="100" y="1080" /><use href="#cr" x="200" y="1080" /><use href="#s8" x="300" y="1080" /><use href="#cr" x="400" y="1080" /><use href="#s8" x="500" y="1080" /><use href="#cr" x="600" y="1080" /><use href="#s8" x="700" y="1080" />
+<path d="M120 1080H180M220 1080H280M320 1080H380M420 1080H480M520 1080H580M620 1080H680" opacity=".4" stroke-width=".9" />
+<use href="#cr" x="150" y="1150" /><use href="#s8" x="250" y="1150" /><use href="#cr" x="350" y="1150" /><use href="#s8" x="450" y="1150" /><use href="#cr" x="550" y="1150" /><use href="#s8" x="650" y="1150" />
+</g>
+<g id="ak-edge" opacity=".35" stroke-width="1"><path d="M30 30V1170M770 30V1170" /><path d="M42 30V1170M758 30V1170" opacity=".5" /></g>
+</svg>

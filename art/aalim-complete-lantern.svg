@@ -1,0 +1,23 @@
+<svg viewBox="0 0 160 220" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" role="img" aria-label="Lantern" xmlns="http://www.w3.org/2000/svg">
+<g id="ak-lantern-body" class="ak-float">
+<path d="M80 0V24" />
+<circle cx="80" cy="28" r="5" />
+<path d="M80 33V40" opacity=".6" />
+<path d="M60 44Q80 30 100 44" stroke-width="1.8" />
+<path d="M56 56H104L112 68H48Z" />
+<path d="M48 68L38 120L52 168H108L122 120L112 68" stroke-width="1.8" />
+<path d="M80 68V168" opacity=".6" />
+<path d="M63 68L52 168M97 68L108 168" opacity=".4" stroke-width="1" />
+<path d="M40 112H120M46 140H114" opacity=".5" stroke-width="1" />
+<path d="M60 56L52 68M100 56L108 68" opacity=".6" />
+<g class="ak-twinkle" id="ak-lantern-star">
+<path d="M80 92L86 106L100 112L86 118L80 132L74 118L60 112L74 106Z" fill="currentColor" fill-opacity=".45" />
+<path d="M80 98L83 109L94 112L83 115L80 126L77 115L66 112L77 109Z" opacity=".7" stroke-width="1" />
+</g>
+<path d="M52 168H108L100 180H60Z" />
+<path d="M66 180L72 192H88L94 180" opacity=".7" />
+<path d="M80 192V204" opacity=".6" />
+<path d="M76 204H84L82 214H78Z" />
+<g opacity=".4" stroke-width="1"><path d="M40 124L36 132M120 124L124 132" /><circle cx="35" cy="135" r="2" fill="currentColor" /><circle cx="125" cy="135" r="2" fill="currentColor" /></g>
+</g>
+</svg>

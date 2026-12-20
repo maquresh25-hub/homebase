@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" role="img" aria-label="Progress rosette" xmlns="http://www.w3.org/2000/svg">
+<g id="ak-rosette-outer">
+<path d="M100 6L109.1 14.6L121.5 11.7L128.7 22.2L141.3 22.5L146.6 33.8L158.9 36.8L161.4 49.2L172.2 55.5L171 68.1L180.6 76.4L176.5 88.3L184 98.6L178 109.6L184.5 120L175.1 128.2L177 140.7L166.1 147L164 159.5L152.2 163.8L148.2 175.8L135.8 177.5L129.5 188.4L117.2 186L108.2 195L100 190L91.8 195L82.8 186L70.5 188.4L64.2 177.5L51.8 175.8L47.8 163.8L36 159.5L33.9 147L23 140.7L24.9 128.2L15.5 120L22 109.6L16 98.6L23.5 88.3L19.4 76.4L29 68.1L27.8 55.5L38.6 49.2L41.1 36.8L53.4 33.8L58.7 22.5L71.3 22.2L78.5 11.7L90.9 14.6Z" stroke-width="1.8" />
+<g opacity=".35">
+<circle cx="100" cy="100" r="88" />
+<circle cx="100" cy="100" r="80" />
+</g>
+</g>
+<g id="ak-rosette-stars" stroke-width="1.2">
+<g class="ak-twinkle"><path d="M100 14L102.5 21.5L110 24L102.5 26.5L100 34L97.5 26.5L90 24L97.5 21.5Z" fill="currentColor" fill-opacity=".5" /></g>
+<g class="ak-twinkle"><path d="M186 100L178.5 102.5L176 110L173.5 102.5L166 100L173.5 97.5L176 90L178.5 97.5Z" fill="currentColor" fill-opacity=".5" /></g>
+<g class="ak-twinkle"><path d="M100 186L97.5 178.5L90 176L97.5 173.5L100 166L102.5 173.5L110 176L102.5 178.5Z" fill="currentColor" fill-opacity=".5" /></g>
+<g class="ak-twinkle"><path d="M14 100L21.5 97.5L24 90L26.5 97.5L34 100L26.5 102.5L24 110L21.5 102.5Z" fill="currentColor" fill-opacity=".5" /></g>
+<g opacity=".55">
+<circle cx="143" cy="26.5" r="2" fill="currentColor" />
+<circle cx="173.5" cy="57" r="2" fill="currentColor" />
+<circle cx="173.5" cy="143" r="2" fill="currentColor" />
+<circle cx="143" cy="173.5" r="2" fill="currentColor" />
+<circle cx="57" cy="173.5" r="2" fill="currentColor" />
+<circle cx="26.5" cy="143" r="2" fill="currentColor" />
+<circle cx="26.5" cy="57" r="2" fill="currentColor" />
+<circle cx="57" cy="26.5" r="2" fill="currentColor" />
+</g>
+</g>
+<g id="ak-rosette-lattice" opacity=".4" stroke-width="1">
+<circle cx="100" cy="100" r="62" />
+<circle cx="100" cy="100" r="78" />
+<path d="M100 22V38M100 162V178M22 100H38M162 100H178M44.9 44.9L56.2 56.2M143.8 143.8L155.1 155.1M44.9 155.1L56.2 143.8M143.8 56.2L155.1 44.9" />
+</g>
+<g id="ak-progress-track" opacity=".35" stroke-width="7">
+<circle cx="100" cy="100" r="70" />
+</g>
+<g id="ak-progress-fill" stroke-width="7">
+<circle cx="100" cy="100" r="70" transform="rotate(-90 100 100)" stroke-dasharray="439.8" stroke-dashoffset="0" />
+</g>
+<g id="ak-rosette-inner" opacity=".5" stroke-width="1">
+<circle cx="100" cy="100" r="64" />
+<circle cx="100" cy="100" r="56" />
+</g>
+</svg>
