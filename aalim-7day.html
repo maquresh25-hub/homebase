@@ -176,6 +176,41 @@ body.focus main{padding-top:2rem}
 .vn-err a{color:var(--ds-accent-hover);font-weight:600}
 </style>
 
+<style>
+.tw{position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:150;display:flex;align-items:center;gap:.6rem;flex-direction:row-reverse}
+.tw-btn{width:58px;height:58px;border-radius:50%;border:1px solid var(--ds-border-strong);background:color-mix(in srgb,var(--ds-surface-raised) 80%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px -10px #0006;position:relative;display:grid;place-items:center;padding:0}
+.tw-btn svg{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);transform:rotate(-90deg)}
+.tw-btn span{font:600 .68rem Inter,sans-serif;font-variant-numeric:tabular-nums;color:var(--ds-text-primary)}
+.trk{fill:none;stroke:var(--ds-surface-sunken);stroke-width:3}
+.arc{fill:none;stroke:var(--ds-accent-hover);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.tw.run .tw-btn{border-color:var(--ds-accent-hover)}
+.tw-panel{width:min(300px,calc(100vw - 90px));padding:1rem;border-radius:22px;background:color-mix(in srgb,var(--ds-surface-raised) 90%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--ds-border);box-shadow:0 24px 48px -20px #0007;display:grid;gap:.8rem}
+.tw-tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--ds-surface-sunken);border-radius:10px;padding:3px}
+.tw-tabs button{min-height:36px;border:0;border-radius:8px;background:transparent;font-size:.82rem;font-weight:600}
+.tw-tabs button[aria-pressed=true]{background:var(--ds-surface-raised);box-shadow:0 1px 3px #0002}
+.tw-dial{position:relative;width:180px;height:180px;margin:0 auto;display:grid;place-items:center}
+.tw-dial svg{position:absolute;inset:0;transform:rotate(-90deg)}
+.tw-dial .trk,.tw-dial .arc{stroke-width:1.4}
+.tw-dial>div{text-align:center;min-width:max-content}
+.tw-big{font:300 2.5rem/1 Inter,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tw-sub{display:block;text-align:center;font-size:.75rem;color:var(--ds-text-secondary);margin-top:.3rem}
+.tw-row{display:flex;justify-content:space-between;align-items:center}
+.tw-rb{width:68px;height:68px;border-radius:50%;border:2px solid var(--ds-surface-raised);box-shadow:0 0 0 2px var(--ds-border-strong);background:var(--ds-surface-sunken);font-size:.82rem;font-weight:600}
+.tw-rb.go{background:color-mix(in srgb,var(--ds-accent) 30%,var(--ds-surface-raised));color:var(--ds-text-primary);box-shadow:0 0 0 2px var(--ds-accent-hover)}
+.tw-rb.stop{background:color-mix(in srgb,#ef4444 22%,var(--ds-surface-raised));box-shadow:0 0 0 2px #ef4444}
+.tw-rb:disabled{opacity:.4}
+.tw-pre{display:flex;gap:.3rem;justify-content:center}
+.tw-pre button{min-height:36px;min-width:44px;border-radius:999px;border:1px solid var(--ds-border-strong);background:transparent;font-size:.78rem;font-weight:600}
+.tw-pre button[aria-pressed=true]{background:var(--ds-accent-hover);color:#fff;border-color:var(--ds-accent-hover)}
+.tw-today{font-size:.8rem;display:grid;gap:.3rem;border-top:1px solid var(--ds-border);padding-top:.6rem}
+.tw-today .r{display:grid;grid-template-columns:4rem minmax(0,1fr) 3rem;gap:.5rem;align-items:center}
+.tw-today .meter{margin:0;height:6px}
+.tw-warn{font-size:.82rem;padding:.6rem;border-radius:10px;border:1px dashed var(--ds-border-strong)}
+.tw-warn .seg{margin-top:.4rem}
+@media(max-width:600px){.tw{top:auto;bottom:90px;transform:none}}
+</style>
+<div class="tw" id="tw"><button class="tw-btn" id="twBtn" aria-expanded="false" aria-controls="twPanel" aria-label="Study clock and timer"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" class="trk"/><circle cx="18" cy="18" r="16" class="arc" id="twArc" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><span id="twMini">0:00</span></button><div class="tw-panel" id="twPanel" role="dialog" aria-label="Study clock and timer" hidden></div></div>
+
 <script>/* ʿAlim exam kit data. Derived from Muhammad’s class notes, Assessment I feedback, and class-clip summaries through 12/17/2026. Raw transcripts and audio are not in this file. */
 window.AALIM_KIT = {
   "meta": {
@@ -6102,6 +6137,7 @@ function startStep(n, s) {
 function begin(o) {
   if (!o.ids.length) { S = Object.assign({res: []}, o); markDone(); view = {v: "done"}; return render(); }
   S = Object.assign({phase: o.mode === "learn" ? "study" : "front", res: [], hint: 0}, o);
+  swStart();
   view = {v: "sess"}; render();
   if (S.secs) { clearInterval(timer); timer = setInterval(tick, 1000); tick(true); }
 }
@@ -6114,6 +6150,7 @@ function tick(first) {
 function markDone() { if (S.n) { (P.d[S.n] ||= {})[S.s] = 1; delete P.r[S.key]; save(); } }
 function sessView() {
   const c = byId[S.ids[S.i]], pct = S.i / S.ids.length * 100;
+  if (P.tm?.sw.start) P.tm.sw.subs[c.subject] = (P.tm.sw.subs[c.subject] || 0) + 1;
   let inner, acts;
   if (S.phase === "study") {
     st(c.id).seen = 1; save();
@@ -6189,7 +6226,84 @@ document.addEventListener("keydown", e => {
 document.addEventListener("visibilitychange", () => S && S.secs && tick(true));
 addEventListener("claude:export", e => e.detail.setRows("#app", IDS.map(i => ({Subject: K.subjects[byId[i].subject].short, Card: byId[i].title, Question: byId[i].prompt, "Core takeaway": byId[i].takeaway, Stage: STG[stage(i)], "Last score": P.c[i]?.n ? Math.round(P.c[i].l * 100) + "%" : ""}))));
 
-applyPrefs(); render();
+/* ---------- side clock: study stopwatch (logs sessions) + Apple-style timer ---------- */
+P.tm = Object.assign({sw: {first: null, start: null, acc: 0, subs: {}}, cd: {dur: 600, end: null, left: 600}, tab: "sw"}, P.tm);
+P.log ||= [];
+P.la ||= Date.now();
+const TW = $("#tw"), TWP = $("#twPanel"), C = 2 * Math.PI * 16;
+const swSec = () => { const s = P.tm.sw; return Math.floor((s.acc + (s.start ? Date.now() - s.start : 0)) / 1000); };
+const cdSec = () => { const c = P.tm.cd; return Math.max(0, c.end ? Math.ceil((c.end - Date.now()) / 1000) : c.left); };
+const hm = s => s >= 3600 ? `${Math.floor(s / 3600)}h ${Math.floor(s % 3600 / 60)}m` : `${Math.floor(s / 60)}m`;
+let actx = null;
+function chime() { try { actx ||= new AudioContext(); [0, .35, .7].forEach((d, i) => { const o = actx.createOscillator(), g = actx.createGain(); o.frequency.value = [880, 988, 1175][i]; g.gain.setValueAtTime(.0001, actx.currentTime + d); g.gain.exponentialRampToValueAtTime(.25, actx.currentTime + d + .02); g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d + .5); o.connect(g).connect(actx.destination); o.start(actx.currentTime + d); o.stop(actx.currentTime + d + .55); }); navigator.vibrate?.([200, 100, 200]); } catch (e) {} }
+function swStart() { const s = P.tm.sw; if (s.start) return; s.start = Date.now(); s.first ||= s.start; save(); }
+function swPause() { const s = P.tm.sw; if (!s.start) return; s.acc += Date.now() - s.start; s.start = null; save(); }
+function swSave(endAt) {
+  const s = P.tm.sw, end = endAt || Date.now();
+  const secs = Math.floor((s.acc + (s.start ? Math.max(0, end - s.start) : 0)) / 1000);
+  if (secs >= 30) { const top = Object.entries(s.subs).sort((a, b) => b[1] - a[1])[0]; P.log.push({id: String(end), start_time: s.first, end_time: end, secs, course: "ʿAlim class", topic: top ? top[0] : "", method: S?.title || "Study"}); }
+  P.tm.sw = {first: null, start: null, acc: 0, subs: {}}; save();
+}
+function todayRows() {
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const L = P.log.filter(x => x.start_time >= +d0), by = {};
+  L.forEach(x => by[x.topic || "other"] = (by[x.topic || "other"] || 0) + x.secs);
+  const live = swSec(); const tot = L.reduce((a, x) => a + x.secs, 0) + live;
+  const max = Math.max(1, ...Object.values(by));
+  return `<div class="tw-today"><div class="tw-row"><b>Today</b><span>${hm(tot)}${live ? " (incl. running)" : ""}</span></div>${Object.entries(by).map(([k, v]) => `<div class="r s-${esc(k)}"><span>${esc(K.subjects[k]?.short || "Other")}</span><div class="meter"><i style="width:${v / max * 100}%"></i></div><span>${hm(v)}</span></div>`).join("") || '<span class="src">Saved sessions show here, by subject.</span>'}</div>`;
+}
+function twPanel() {
+  const sw = P.tm.sw, cd = P.tm.cd, tab = P.tm.tab;
+  const stale = sw.start && Date.now() - P.la > 2 * 3600e3;
+  let h = `<div class="tw-tabs" role="group"><button data-tw="tab-sw" aria-pressed="${tab === "sw"}">Study clock</button><button data-tw="tab-cd" aria-pressed="${tab === "cd"}">Timer</button></div>`;
+  if (tab === "sw") {
+    const s = swSec();
+    h += (stale ? `<div class="tw-warn"><b>Still running?</b> No activity since ${new Date(P.la).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}.<div class="seg"><button data-tw="stale-save">Save up to then</button><button data-tw="stale-keep">Keep going</button></div></div>` : "")
+      + `<div class="tw-dial"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" class="trk"/><circle cx="18" cy="18" r="16" class="arc" stroke-dasharray="${C}" stroke-dashoffset="${C - C * (s % 60) / 60}"/></svg><div><span class="tw-big" id="twBig">${mmss(s)}</span><span class="tw-sub">${sw.start ? "Studying" : s ? "Paused" : "Starts with any session"}</span></div></div>`
+      + `<div class="tw-row"><button class="tw-rb" data-tw="${s && !sw.start ? "save" : "reset"}" ${s ? "" : "disabled"}>${s && !sw.start ? "Save" : "Reset"}</button><button class="tw-rb ${sw.start ? "stop" : "go"}" data-tw="${sw.start ? "pause" : "start"}">${sw.start ? "Pause" : s ? "Resume" : "Start"}</button></div>` + todayRows();
+  } else {
+    const s = cdSec(), f = cd.dur ? s / cd.dur : 0;
+    h += `<div class="tw-dial"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" class="trk"/><circle cx="18" cy="18" r="16" class="arc" stroke-dasharray="${C}" stroke-dashoffset="${C - C * f}"/></svg><div><span class="tw-big" id="twBig">${mmss(s)}</span><span class="tw-sub">${cd.end ? "Ends " + new Date(cd.end).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}) : s ? "Paused" : "Done"}</span></div></div>`
+      + `<div class="tw-pre" role="group" aria-label="Preset length">${[5, 10, 25, 50].map(m => `<button data-tw="pre-${m}" aria-pressed="${cd.dur === m * 60}" ${cd.end ? "disabled" : ""}>${m}m</button>`).join("")}</div>`
+      + `<div class="tw-row"><button class="tw-rb" data-tw="cancel">Cancel</button><button class="tw-rb ${cd.end ? "stop" : "go"}" data-tw="${cd.end ? "cpause" : "cstart"}">${cd.end ? "Pause" : s && s < cd.dur ? "Resume" : "Start"}</button></div>`;
+  }
+  TWP.innerHTML = h;
+}
+function twTick() {
+  const cd = P.tm.cd;
+  if (cd.end && Date.now() >= cd.end) { cd.end = null; cd.left = 0; save(); chime(); if (TWP.hidden) twOpen(true); P.tm.tab = "cd"; }
+  const runCd = !!cd.end, s = P.tm.tab === "cd" || (runCd && !P.tm.sw.start) ? cdSec() : swSec();
+  const mode = runCd && !P.tm.sw.start ? "cd" : P.tm.sw.start || swSec() ? "sw" : cd.left === 0 ? "cd" : "sw";
+  const v = mode === "cd" ? cdSec() : swSec();
+  $("#twMini").textContent = mode === "cd" && cd.left === 0 && !cd.end ? "Done" : v >= 3600 ? `${Math.floor(v / 3600)}h${String(Math.floor(v % 3600 / 60)).padStart(2, "0")}` : mmss(v);
+  $("#twArc").setAttribute("stroke-dashoffset", mode === "cd" ? C - C * (cd.dur ? cdSec() / cd.dur : 0) : C - C * (v % 60) / 60);
+  TW.classList.toggle("run", !!(P.tm.sw.start || cd.end));
+  if (!TWP.hidden) twPanel();
+}
+function twOpen(o) { TWP.hidden = !o; $("#twBtn").setAttribute("aria-expanded", o); if (o) twPanel(); }
+$("#twBtn").addEventListener("click", () => twOpen(TWP.hidden));
+TWP.addEventListener("click", e => {
+  const a = e.target.closest("[data-tw]")?.dataset.tw; if (!a) return;
+  const cd = P.tm.cd;
+  if (a.startsWith("tab-")) P.tm.tab = a.slice(4);
+  else if (a === "start") swStart();
+  else if (a === "pause") swPause();
+  else if (a === "save") swSave();
+  else if (a === "reset") { P.tm.sw = {first: null, start: null, acc: 0, subs: {}}; }
+  else if (a === "stale-save") { swPause(); P.tm.sw.acc = Math.max(0, P.tm.sw.acc - (Date.now() - P.la)); swSave(); }
+  else if (a === "stale-keep") P.la = Date.now();
+  else if (a.startsWith("pre-")) { cd.dur = cd.left = +a.slice(4) * 60; }
+  else if (a === "cstart") { if (!cd.left) cd.left = cd.dur; cd.end = Date.now() + cd.left * 1000; try { actx ||= new AudioContext(); } catch (e) {} }
+  else if (a === "cpause") { cd.left = cdSec(); cd.end = null; }
+  else if (a === "cancel") { cd.end = null; cd.left = cd.dur; }
+  save(); twTick();
+});
+document.addEventListener("keydown", e => e.key === "Escape" && !TWP.hidden && twOpen(false));
+["pointerdown", "keydown"].forEach(ev => addEventListener(ev, () => { P.la = Date.now(); }, true));
+setInterval(twTick, 1000);
+if (P.tm.sw.start && Date.now() - P.la > 2 * 3600e3) { P.tm.tab = "sw"; twOpen(true); }
+
+applyPrefs(); render(); twTick();
 }
 </script>
 </body>
