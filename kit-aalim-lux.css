@@ -435,7 +435,14 @@ html[data-theme] .aalim-kit, html[data-theme] .aalim-kit[data-kit-theme] {
   --s-sarf-soft: color-mix(in srgb, var(--s-sarf) 12%, var(--ds-surface-raised));
   --s-fiqh-soft: color-mix(in srgb, var(--s-fiqh) 12%, var(--ds-surface-raised));
 }
-html[data-theme] body, html[data-theme] { background: var(--ds-bg); }
+/* Kit themes only. Homebase uses data-theme="light"|"dark", so this must not
+   restyle the host page when the embedded kit is closed. */
+html[data-theme="dawn"] body, html[data-theme="dawn"],
+html[data-theme="morning"] body, html[data-theme="morning"],
+html[data-theme="afternoon"] body, html[data-theme="afternoon"],
+html[data-theme="golden-hour"] body, html[data-theme="golden-hour"],
+html[data-theme="dusk"] body, html[data-theme="dusk"],
+html[data-theme="night"] body, html[data-theme="night"] { background: var(--ds-bg); }
 html[data-theme] #aalim-kit-root:not([hidden]) { background: var(--ds-bg); }
 
 /* dark themes: dusk + night */

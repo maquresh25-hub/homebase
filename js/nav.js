@@ -10,7 +10,7 @@ import { TABS } from "./state.js";
 import { renderStudy } from "./study.js";
 import { renderNow, renderSummary } from "./today.js";
 import { $ } from "./util.js";
-import { isAalimHash, routeAalimKit, unmountAalimKit } from "./kit-aalim.js";
+import { applyTheme, isAalimHash, routeAalimKit, unmountAalimKit } from "./kit-aalim.js";
 
 
 // ================================================================ SHELL
@@ -57,6 +57,10 @@ function renderHeader() {
   applyLook();
   renderNow();
   renderWeekEventsCard(true);   // drops events that have ended; leaves the card alone while it has focus
+  const kitRoot = $("aalim-kit-root");
+  if (kitRoot && !kitRoot.hidden && isAalimHash(location.hash.slice(1))) {
+    applyTheme(kitRoot, kitRoot.dataset.kitTheme);
+  }
 }
 
 export { renderHeader, showTab };

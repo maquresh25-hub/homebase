@@ -62,10 +62,23 @@ function getTheme(h) { return timeOfDay(new Date(2000, 0, 1, h == null ? new Dat
 function applyTheme(root, name) {
   const theme = THEMES.includes(name) ? name : kitThemeFromQuery();
   document.documentElement.setAttribute("data-theme", theme);
-  root.dataset.kitTheme = theme;
-  const dark = theme === "dusk" || theme === "night";
-  root.dataset.mode = dark ? "dark" : "light";
+  if (root) {
+    root.classList.add("aalim-kit");
+    root.dataset.kitTheme = theme;
+    const dark = theme === "dusk" || theme === "night";
+    root.dataset.mode = dark ? "dark" : "light";
+  }
   return theme;
+}
+
+// Homebase stores data-theme as light|dark and data-time as the time-of-day id.
+// The kit overwrites data-theme while it is open, so closing it must put the host back.
+function restoreHomebaseTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute("data-theme");
+  if (current === "light" || current === "dark") return;
+  const time = html.getAttribute("data-time") || "";
+  html.setAttribute("data-theme", time === "dusk" || time === "night" ? "dark" : "light");
 }
 
 function hashPrefix(standalone) { return standalone ? "" : "kit/aalim"; }
@@ -1930,9 +1943,18 @@ export function mountAalimKit(root, opts) {
 }
 
 export function unmountAalimKit(root) {
+  const embedded = !(current && current.opts && current.opts.standalone);
   document.body.classList.remove("ak-open");
-  if (root) { root.hidden = true; root.textContent = ""; }
+  if (root) {
+    root.hidden = true;
+    root.textContent = "";
+    root.className = "aalim-kit";
+    delete root.dataset.kitTheme;
+    delete root.dataset.mode;
+    delete root.dataset.akPage;
+  }
   if (current && current.root === root) current = null;
+  if (embedded) restoreHomebaseTheme();
 }
 
 export function routeAalimKit(root, opts) {
