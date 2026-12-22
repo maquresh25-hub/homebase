@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ʿAlim 7-day kit</title>
-<meta name="claude:search" content="A seven-day study kit for an ʿAlim course exam covering ʿAqīda, Zād al-Ṭālibīn, Lughah, Ṣarf and Fiqh. Learners move each of 125 cards through learn, understand and master stages, grade themselves against mark points, run a ten-minute sprint, and play short teacher voice-note clips. Soft time-of-day colour themes, a frosted top bar, large Arabic text, and text-size, high-contrast and focus settings. Flashcard trainer, revision planner, exam prep app.">
+<meta name="claude:search" content="A seven-day study kit for an ʿAlim course covering ʿAqīda, Zād al-Ṭālibīn, Lughah, Ṣarf and Fiqh. Each of 35 lessons teaches the topic with class excerpts streamed from the recordings, then runs a recall ladder: multiple choice, tap-to-fill and ordering cues, then free recall against mark points. Time-of-day colour themes, a frosted top bar, large Arabic, a side study clock and timer, and text-size, high-contrast and focus settings. Lesson plan, flashcard trainer, exam revision app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -207,11 +207,60 @@ body.focus main{padding-top:2rem}
 .tw-today .meter{margin:0;height:6px}
 .tw-warn{font-size:.82rem;padding:.6rem;border-radius:10px;border:1px dashed var(--ds-border-strong)}
 .tw-warn .seg{margin-top:.4rem}
-@media(max-width:600px){.tw{top:auto;bottom:90px;transform:none}}
+@media(max-width:600px){.tw{top:9px;right:128px;transform:none;flex-direction:column;align-items:flex-end;gap:0}.tw-btn{width:44px;height:44px}.tw-btn span{font-size:.6rem}.tw-panel{position:absolute;top:52px;right:-116px;width:min(300px,calc(100vw - 24px))}}
 </style>
 <div class="tw" id="tw"><button class="tw-btn" id="twBtn" aria-expanded="false" aria-controls="twPanel" aria-label="Study clock and timer"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16" class="trk"/><circle cx="18" cy="18" r="16" class="arc" id="twArc" stroke-dasharray="100.5" stroke-dashoffset="100.5"/></svg><span id="twMini">0:00</span></button><div class="tw-panel" id="twPanel" role="dialog" aria-label="Study clock and timer" hidden></div></div>
 
-<script>/* ʿAlim exam kit data. Derived from Muhammad’s class notes, Assessment I feedback, and class-clip summaries through 12/17/2026. Raw transcripts and audio are not in this file. */
+<style>
+.why{font-family:"Instrument Serif",Georgia,serif;font-size:1.3rem;line-height:1.35;color:var(--ds-text-secondary);margin:0}
+.sec2{display:grid;gap:.35rem;padding-top:.9rem;border-top:1px solid var(--ds-border)}
+.sec2 h4{margin:0;font-size:1.02rem;color:var(--ds-text-primary)}
+.hook{padding:.9rem 1.1rem;border-radius:14px;background:color-mix(in srgb,var(--sc) 14%,var(--ds-surface-raised));border:1.5px dashed var(--sc2,var(--sc));font-weight:600}
+.hook small{display:block;font-size:.72rem;color:var(--ds-text-secondary);font-weight:600;margin-bottom:.2rem}
+.beyond{padding:.9rem 1.1rem;border-radius:14px;background:var(--ds-surface);border:1px solid var(--ds-border-strong);font-size:.88rem;display:grid;gap:.5rem}
+.beyond b{font-size:.78rem;color:var(--ds-text-secondary)}
+.beyond a{color:var(--ds-accent-hover);font-weight:600;overflow-wrap:anywhere}
+.ladder{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.4rem}
+.ladder span{font-size:.72rem;padding:.1rem .55rem;border-radius:999px;border:1px solid var(--ds-border-strong);color:var(--ds-text-secondary)}
+.ladder span.ok{background:var(--ds-accent-hover);border-color:var(--ds-accent-hover);color:#fff}
+.opts{display:grid;gap:.5rem}
+.opts button{display:flex;gap:.7rem;align-items:flex-start;text-align:start;min-height:52px;padding:.75rem 1rem;border-radius:12px;border:1.5px solid var(--ds-border-strong);background:var(--ds-surface);font-size:1rem;line-height:1.45;width:100%}
+.opts button:hover:not(:disabled){border-color:var(--ds-accent-hover)}
+.opts button b{flex:none;width:1.6rem;height:1.6rem;border-radius:50%;display:grid;place-items:center;font-size:.8rem;background:var(--ds-surface-sunken)}
+.opts button.ok{border-color:#16a34a;background:color-mix(in srgb,#16a34a 14%,var(--ds-surface))}
+.opts button.bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 12%,var(--ds-surface))}
+.opts button:disabled{cursor:default;opacity:1}
+.opts .ar,.opts span{font-size:1rem}
+.fb{padding:.8rem 1rem;border-radius:12px;font-size:.95rem;border-inline-start:4px solid}
+.fb.ok{border-color:#16a34a;background:color-mix(in srgb,#16a34a 10%,transparent)}
+.fb.bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 9%,transparent)}
+.cz{font-size:1.08rem;line-height:2.4}
+.slot{display:inline-flex;align-items:center;min-width:5.5rem;min-height:36px;padding:0 .6rem;margin:0 .15rem;border-radius:8px;border:1.5px dashed var(--ds-border-strong);background:var(--ds-surface);vertical-align:middle;font-weight:600;font-size:.95rem;line-height:1.3}
+.slot.on{border-style:solid;border-color:var(--ds-accent-hover)}
+.slot.ok{border-color:#16a34a;background:color-mix(in srgb,#16a34a 14%,var(--ds-surface))}
+.slot.bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 12%,var(--ds-surface))}
+.bank{display:flex;flex-wrap:wrap;gap:.45rem}
+.bank button,.ord button,.pairs button{min-height:44px;padding:.4rem .9rem;border-radius:10px;border:1.5px solid var(--ds-border-strong);background:var(--ds-surface-raised);font-weight:600;font-size:.95rem;text-align:start;line-height:1.35}
+.bank button:disabled{opacity:.3}
+.ord{display:grid;gap:.45rem}
+.ord .seq{display:grid;gap:.4rem;min-height:3rem;padding:.6rem;border-radius:12px;border:1.5px dashed var(--ds-border-strong)}
+.ord .seq button{display:flex;gap:.6rem;align-items:center;width:100%}
+.ord .seq button i{font-style:normal;width:1.5rem;height:1.5rem;border-radius:50%;background:var(--ds-accent-hover);color:#fff;display:grid;place-items:center;font-size:.8rem;flex:none}
+.ord button.ok{border-color:#16a34a}.ord button.bad{border-color:#dc2626}
+.pairs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.45rem}
+.pairs .col{display:grid;gap:.45rem;align-content:start}
+.pairs button{width:100%}
+.pairs button.sel{border-color:var(--ds-accent-hover);box-shadow:0 0 0 2px var(--ds-accent-hover)}
+.pairs button[data-p]{background:var(--ds-accent-soft)}
+.pairs button.ok{border-color:#16a34a;background:color-mix(in srgb,#16a34a 14%,var(--ds-surface))}
+.pairs button.bad{border-color:#dc2626;background:color-mix(in srgb,#dc2626 12%,var(--ds-surface))}
+.pairs small{display:block;font-size:.72rem;color:var(--ds-text-secondary);font-weight:500}
+.vn-frame{grid-column:1/-1;display:grid;gap:.3rem;font-size:.8rem;color:var(--ds-text-secondary)}
+.vn-frame iframe{width:100%;height:84px;border:0;border-radius:12px;background:var(--ds-surface)}
+.lhead{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+</style>
+<script>
+/* ʿAlim exam kit data. Derived from Muhammad’s class notes, Assessment I feedback, and class-clip summaries through 12/17/2026. Raw transcripts and audio are not in this file. */
 window.AALIM_KIT = {
   "meta": {
     "id": "aalim",
@@ -5957,31 +6006,734 @@ window.AALIM_KIT = {
     "rule": "No Arabic wording and no ruling in this kit is invented. Where the notes, clips, or scored paper do not supply it, the card is flagged as a gap, as uncertain, as notes-only, or as clip-only."
   }
 };
+</script><script>
+/* ʿAlim kit lessons: teaching text + recall ladder (recognise → cue → recall).
+   Class material comes from the 11/9–12/17 notes, clips and transcripts.
+   Anything marked "beyond" is from outside reading and names its source. */
+window.REC = {"9/16":"1A6rG_cOwGuxu-QFtCxpzbeBnZUxLFKmx","11/9":"1BFb8tTkfco38H4TIwQX7Qmz2qQIWamwP","11/11":"1PB0pwmiVcqZ6ROvF8tqWA_qt4OhomwTL","11/12":"1NkIPoQe3YvpgjrB4kgqjOdwHBwyuUOYB","11/13":"1pId1HSLa22PM_loj0GTaScjtgRozI7jv","11/16":"1YgwaGjrqg_UYXCVRfO4YG9nYo-ucpgA6","11/17":"1lk3PnYhLlwGBfIahJK3_AyXjLKcYnNMQ","11/18":"1EP3tY16-SNpKF8dVYpJrv2tU7AuGSWAe","11/19":"1oQ_Nsy3SIP0UcW2sho6sttiq4mNiNYSX","11/23":"1VJpEGiAH58GhManSsZhBnpdJchaB68GU","11/24":"1oraocb4BODsUhbakb191DjiWpD0CUKQw","11/25":"13ABMoybUonb-tJHWJwORk5TsDKitFPo6","11/30":"1iAF7CQZNmo-6sTMKZ6OrV8OAoTWqfxRX","12/1":"1A8wDt1XZQFpgsDRFmQSSYtiAhnwfEl4w","12/3":"1BejRMSFQADtanE0Nirk2C90Zxo2AMaBE","12/7":"1SN1YZSv1lQRIC72XEP2-UA1AZOUu8YxZ","12/8":"1ufHGp4Eqpj1lq7qsxQy0bF4955yH2Tjq","12/9":"1RTkvfr5zMNqzz-yX9CaWxLeYO5lJbLR4","12/10":"1y0s0Tj3n7QkzCCnUCz7xd6if3wetcQBf","12/14":"1we0h0sSv1r10H2dx08MA1Hn9svfDftAz","12/15":"1nwuw6zIRv33jwhjudpBHlCSg1qzXP3By","12/17":"1tziylCNF09qqrL0XkiSxvBPJpwPVPTl3"};
+
+const SRC = {
+  enc: ["Encyclopedia.com, “Muʿtazilites”", "https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mutazilites-mutazila"],
+  enc2: ["New Catholic Encyclopedia via Encyclopedia.com", "https://encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/mutazilites"],
+  tam: ["Gül, “Burhān al-Tamānuʿ and the problem of its certainty” (journal article)", "https://dergipark.org.tr/en/download/article-file/745761"],
+  ghz: ["Erasmus, “Al-Ghazālī’s Kalām Cosmological Argument” (Springer)", "https://link.springer.com/chapter/10.1007/978-3-319-73438-5_4"],
+  ghz2: ["Suhaib, “Al-Ghazali and the Impossibility of Infinite Regress” (Al-Raqīm journal)", "https://journals.iub.edu.pk/index.php/alraqim/article/download/4142/2167/14971"],
+  ibnr: ["Ibn Rajab, Jāmiʿ al-ʿUlūm wa-l-Ḥikam, ḥadīth 1", "https://islam.wiki/books/jami-al-ulum-wal-hikam/53"],
+  zad: ["Zād al-Ṭālibīn with commentary (Provisions for the Seeker)", "https://archive.org/download/EnglishislamicBooks_MAE/370ProvisionsForTheSeekerzadUtTalibeen.pdf"],
+  bz: ["Ibn Bāz, sharḥ of al-dīnu al-naṣīḥa (Arabic)", "https://binbaz.org.sa/fatwas/19877"],
+  sun: ["al-Sunna, notes on “al-dīnu al-naṣīḥa” and “al-ḥajju ʿarafa” (Arabic)", "https://alsunna.net/hadith/2072"],
+  bk: ["Ṣaḥīḥ al-Bukhārī 7153 (sunnah.com)", "https://sunnah.com/bukhari:7153"],
+  bk2: ["Ṣaḥīḥ al-Bukhārī 6167 (sunnah.com)", "https://sunnah.com/bukhari/78/193"],
+  mak: ["Makrūh acts of wuḍūʾ, citing Marāqī al-Falāḥ and Ibn ʿĀbidīn", "https://www.islamandihsan.com/index.php/makruh-acts-of-wudu"],
+  mak2: ["“What are the makrūh acts of wuḍūʾ?”", "https://questionsonislam.com/node/10770"]
+};
+
+window.LESSONS = [
+/* ================= DAY 1 · ʿAQĪDA I ================= */
+{id:"aq-terms", s:"aqida", t:"The vocabulary of proofs",
+ why:"Every ʿAqīda argument uses these six words. Get them exact and the proofs read like sentences.",
+ teach:[
+  ["Tawḥīd is an action, waḥda is a state","- Tawḥīd is the verbal noun of waḥḥada, “to make one / declare one.” So tawḥīd = to declare and affirm that Allah is one.\n- Waḥda just means “oneness,” the state itself. Saying “Tawḥīd = oneness” describes waḥda, not tawḥīd."],
+  ["Three kinds of existence (the modal triangle)","1) Wājib al-wujūd: the Necessary Existent. Its existence is necessary in itself and uncaused. It cannot not exist. Only Allah.\n2) Mumkin al-wujūd: the possible. It can exist or not exist, and needs something else to tip it into existence. You, the universe, everything created.\n3) Mustaḥīl al-wujūd: the impossible. It cannot exist because it is a contradiction, like a partner for Allah or a square circle."],
+  ["Two proofs named after their starting point","- Dalīl al-ḥudūth: the proof from origination. Ḥudūth means coming into existence after not existing. It starts from the fact that things begin, and asks who brought them in.\n- Dalīl al-imkān: the proof from contingency. It starts from the fact that possible things don’t explain their own existence, whether or not they had a beginning, so they depend on a Necessary Existent."]
+ ],
+ hook:"Must, Might, Mustn’t: wājib must exist, mumkin might, mustaḥīl mustn’t. Ḥudūth = “it began”; imkān = “it depends.”",
+ mcq:[
+  {q:"A student defines Tawḥīd as “oneness.” What exactly is wrong with that?", o:["It describes waḥda, the state of oneness; tawḥīd is the act of declaring and affirming Allah’s oneness","It leaves out that tawḥīd only covers oneness in worship, not in essence","It is fine as a gloss, but a full definition must list dhāt, ṣifāt and afʿāl","Tawḥīd means Allah’s difference from creation (mukhālafa), not His oneness"], w:"Tawḥīd is a verbal noun (form II, waḥḥada): to make or declare one. “Oneness” is waḥda."},
+  {q:"Which of these is mumkin al-wujūd?", o:["The universe as a whole","A second god equal to Allah","Allah’s attribute of knowledge","A thing that both exists and doesn’t exist at the same time"], w:"The universe could have not existed, so it is possible. A rival god and a self-contradiction are impossible; Allah’s attributes are not created things."},
+  {q:"How do dalīl al-ḥudūth and dalīl al-imkān differ?", o:["Ḥudūth starts from things beginning to exist; imkān starts from things not explaining their own existence, even if they had no beginning","Ḥudūth proves Allah exists; imkān proves He is one","Ḥudūth relies on revelation; imkān relies on reason","They are two names for one argument"], w:"Both are rational proofs of a Creator. The difference is the starting fact: beginning (ḥudūth) versus dependence (imkān)."}
+ ],
+ cue:[{k:"match", q:"Match each term to its meaning", pairs:[["Wājib al-wujūd","Cannot not exist"],["Mumkin al-wujūd","Can exist or not"],["Mustaḥīl al-wujūd","Cannot exist"],["Ḥudūth","Coming into existence after not existing"]]}],
+ cards:["aq-def-tawhid","aq-def-wajib-wujud","aq-def-mumkin","aq-def-mustahil","aq-def-huduth","aq-def-imkan"]},
+
+{id:"aq-names", s:"aqida", t:"Arabic names and Imām al-Ṭaḥāwī",
+ why:"The text you study is al-ʿAqīda al-Ṭaḥāwiyya. Knowing its author’s full name also teaches how every classical name is built.",
+ teach:[
+  ["The five parts of an Arabic name","1) Ism: the given name (Aḥmad).\n2) Kunya: “father of / mother of …” (Abū Jaʿfar). It can be honorific, not literal.\n3) Nasab: the lineage, “son of …” (ibn Muḥammad ibn Salāma).\n4) Nisba: attribution to a place, tribe or school (al-Ṭaḥāwī, from the village of Ṭaḥā in Egypt).\n5) Laqab: a title or epithet (Ḥujjat al-Islām, as given in class)."],
+  ["Imām al-Ṭaḥāwī","- Full name as taught: Abū Jaʿfar Aḥmad ibn Muḥammad ibn Salāma al-Ṭaḥāwī.\n- He was a Ḥanafī scholar of Egypt. His creed summarises what Abū Ḥanīfa and his two students believed, which is why the class reads Ḥanafī/Māturīdī positions in it."]
+ ],
+ beyond:[{text:"Al-Ṭaḥāwī died in 321 AH (933 CE). His nisba comes from Ṭaḥā, a village in Upper Egypt.", src:["Wikipedia, “Al-Tahawi” (citing al-Dhahabī)","https://en.wikipedia.org/wiki/Al-Tahawi"]}],
+ hook:"Who, whose dad, whose son, where from, what title: Ism, Kunya, Nasab, Nisba, Laqab.",
+ mcq:[
+  {q:"In “Abū Hurayra,” the word “Abū” makes the name a:", o:["Kunya, even though it doesn’t name a son","Nasab, because it names a relative","Laqab, because it describes him","Ism, because it is what people called him"], w:"Any “Abū / Umm …” form is a kunya, literal or not."},
+  {q:"“Al-Ṭaḥāwī” tells you:", o:["The place he is attributed to","His honorific title","His grandfather’s name","The name of his first son"], w:"A nisba (ending in -ī) attributes a person to a place, tribe or school. Ṭaḥā is a village in Egypt."},
+  {q:"Which pairing is wrong?", o:["Nasab: Abū Jaʿfar","Ism: Aḥmad","Laqab: Ḥujjat al-Islām","Nisba: al-Ṭaḥāwī"], w:"Abū Jaʿfar is the kunya. The nasab is ibn Muḥammad ibn Salāma."}
+ ],
+ cue:[{k:"match", q:"Match each part of al-Ṭaḥāwī’s name", pairs:[["Ism","Aḥmad"],["Kunya","Abū Jaʿfar"],["Nasab","ibn Muḥammad ibn Salāma"],["Nisba","al-Ṭaḥāwī"],["Laqab","Ḥujjat al-Islām"]]}],
+ cards:["aq-arabic-name-parts","aq-tahawi-name"]},
+
+{id:"aq-sects", s:"aqida", t:"The early sects, and who the Muʿtazila were",
+ why:"Most of the Ṭaḥāwiyya is written against these groups. If you know what they claimed, you know why each line of the creed is worded the way it is.",
+ teach:[
+  ["Three sects from class","- Muʿtazila: rationalist theologians. Called themselves ahl al-ʿadl wa-l-tawḥīd, “the people of justice and oneness.”\n- Khawārij (spell it Khawārij): broke away and declared Muslims who commit major sins to be disbelievers.\n- Jabriyya: hard determinists. Humans have no will at all; “Allah made me do it.”"],
+  ["What the Muʿtazila believed (class)","- The Qurʾān is created.\n- Absolute free will (the Qadariyya position): Allah controls natural events but not people’s free acts. Predetermining sins and then punishing them seemed unjust to them, which is where “ahl al-ʿadl” comes from.\n- They did NOT hold that the universe is co-eternal with Allah. That was the Greek-influenced philosophers’ view, not theirs."],
+  ["The Muʿtazila in full","- Name: from iʿtazala, “to withdraw.” Their founder Wāṣil ibn ʿAṭāʾ withdrew from al-Ḥasan al-Baṣrī’s circle over the status of a Muslim who commits a major sin.\n- Their five principles (al-uṣūl al-khamsa):\n1) Tawḥīd: Allah has no eternal attributes distinct from His essence, so His speech (the Qurʾān) must be created, and He cannot be seen in the Hereafter.\n2) ʿAdl (justice): Allah only does what is just, so humans must create their own acts; otherwise punishment would be unfair.\n3) Al-waʿd wa-l-waʿīd (the promise and the threat): Allah must keep His threat; a grave sinner who dies unrepentant stays in Hell forever.\n4) Al-manzila bayna al-manzilatayn: the grave sinner is in a position between belief and disbelief.\n5) Enjoining good and forbidding evil, including against unjust rulers.\n- History: under the caliph al-Maʾmūn their doctrine became state policy, and scholars were tested on the createdness of the Qurʾān (the miḥna). Imām Aḥmad ibn Ḥanbal refused and was imprisoned and beaten. The policy was reversed under al-Mutawakkil."],
+  ["Ahl al-Sunna’s answer, in one line each","- Attributes: real and eternal, “neither He nor other than He.”\n- Qurʾān: Allah’s uncreated speech.\n- Acts: Allah creates them; humans acquire them by choice (kasb).\n- Grave sinner: still a believer; his fate is up to Allah."]
+ ],
+ beyond:[{text:"The origin of the name, the five principles, the denial of the beatific vision, and the miḥna under al-Maʾmūn.", src:SRC.enc},{text:"Created Qurʾān, the five principles and the intermediate position of the grave sinner.", src:SRC.enc2}],
+ clips:[{d:"11/23", a:859, b:1110, l:"Jabriyya, Qadariyya and the Muʿtazila (class 11/23)"}],
+ hook:"Muʿtazila five = T-A-W-M-A: Tawḥīd, ʿAdl, Waʿd/waʿīd, Manzila, Amr bi-l-maʿrūf.",
+ mcq:[
+  {q:"Why did the Muʿtazila call themselves “ahl al-ʿadl wa-l-tawḥīd”?", o:["They held that predetermining sins would make punishment unjust, and that eternal attributes distinct from Allah would compromise His oneness","They believed they alone applied the Sharīʿa justly and fought rulers who didn’t","They believed Allah’s justice requires that everything be predetermined","They held that justice and oneness are Allah’s only two attributes"], w:"ʿAdl → humans create their own acts. Tawḥīd → no eternal attributes beside the essence."},
+  {q:"Which belief would be WRONG to attribute to the Muʿtazila?", o:["The universe is co-eternal with Allah","The Qurʾān is created","A grave sinner is neither a believer nor a disbeliever","Humans bring about their own actions"], w:"The co-eternal universe was the philosophers’ position. The other three are standard Muʿtazilī doctrines."},
+  {q:"A Muslim dies unrepentant after a major sin. Which view is the Muʿtazilī one?", o:["In this life he was between belief and disbelief, and he remains in Hell forever","He was a disbeliever, so his blood was lawful","He is still a believer and his fate is up to Allah","He is a believer and certainly forgiven"], w:"The first is Muʿtazilī (manzila + waʿīd), the second Khārijī, the third Ahl al-Sunna."}
+ ],
+ cue:[{k:"match", q:"Match the group to its claim", pairs:[["Jabriyya","Humans have no will at all"],["Muʿtazila","Humans create their own acts"],["Khawārij","Major sinners are disbelievers"],["Ahl al-Sunna","Allah creates acts; humans acquire them"]]},
+      {k:"order", q:"Put the five Muʿtazilī principles in their usual order", items:["Tawḥīd","ʿAdl","Al-waʿd wa-l-waʿīd","Al-manzila bayna al-manzilatayn","Al-amr bi-l-maʿrūf"]}],
+ cards:["aq-deviant-sects","aq-mutazilah-beliefs"]},
+
+{id:"aq-unique", s:"aqida", t:"Allah is unlike anything: essence, attributes, actions",
+ why:"This is the ground every later answer stands on. It also explains Rūm 30:27, which the teacher flagged as an exam question.",
+ teach:[
+  ["Three aspects of oneness","- Allah is one and unique in His dhāt (essence), His ṣifāt (attributes) and His afʿāl (actions).\n- Islam is anti-anthropomorphic: He shares no attribute with anything in the way creation has it."],
+  ["The incomprehensibility objection","- Christian objection: “You can’t fully comprehend Allah either, so why object to the Trinity being incomprehensible?”\n- Answer: not knowing everything about Allah is different from a concept containing a contradiction. The Islamic concept has no logical impossibility. “Three are one” is one. So the comparison is a disanalogy."],
+  ["His actions cost Him nothing (Ṭaḥāwiyya)","- Ḥayy, Qayyūm: Qayyūm is the One by whom everything else exists and keeps functioning. Sustaining costs creation effort; He neither tires nor sleeps (lā taʾkhudhuhū sinatun wa lā nawm).\n- Khāliqun bi-lā ḥāja: He creates without need. Humans invent because they need things.\n- Rāziqun bi-lā muʾna: He provides without burden.\n- Mumītun bi-lā makhāfa: He takes life without fear. Any human killer fears being caught.\n- Bāʿithun bi-lā mashaqqa: He resurrects without difficulty."],
+  ["Rūm 30:27, “wa huwa ahwanu ʿalayh”","- The argument: making the first one (the prototype) is harder than repeating it. So bringing us back is “easier” than creating us the first time.\n- “Easier” is said by our logic. Nothing is hard for Allah.\n- Resurrection was the big objection of the Makkan idolaters. Today’s version is the YOLO mindset: not believing in an afterlife."]
+ ],
+ hook:"Need, burden, fear, difficulty: humans have all four when they create, provide, kill or rebuild. Allah has none.",
+ mcq:[
+  {q:"“Rāziqun bi-lā muʾna” contrasts Allah with humans because:", o:["Human providing comes with a burden or cost; His giving costs Him nothing","Humans provide only because they need something back; He provides by will alone","Humans fear the results of what they give; He fears no one","Humans tire and must rest from providing; He never sleeps"], w:"Muʾna = burden. The other options describe the neighbouring phrases (ḥāja, makhāfa, Qayyūm)."},
+  {q:"In Rūm 30:27, “ahwanu ʿalayh” (easier for Him) is best understood as:", o:["Said by our standards: repeating is easier than originating, though nothing is hard for Allah","Resurrection literally takes less of His power","Resurrection is easier because the bodies still partly exist","“Easier” refers to the angels who carry it out"], w:"Class: the prototype is harder than the repeat, and “easier” follows our logic."},
+  {q:"What is the reply to “You can’t comprehend Allah either, so the Trinity is no worse”?", o:["Not knowing everything about something differs from its containing a contradiction; “three are one” is a contradiction","Allah is fully comprehensible, unlike the Trinity","Revelation overrides logic in both cases, so neither can be criticised","The Trinity is rejected only because the Qurʾān says so"], w:"We don’t comprehend Allah fully, but nothing in the Islamic concept is impossible. That makes the comparison a disanalogy."}
+ ],
+ cue:[{k:"match", q:"Match each phrase to what it negates", pairs:[["Khāliqun bi-lā ḥāja","Need"],["Rāziqun bi-lā muʾna","Burden"],["Mumītun bi-lā makhāfa","Fear"],["Bāʿithun bi-lā mashaqqa","Difficulty"]]}],
+ cards:["aq-oneness-aspects","aq-rum-3027"]},
+
+{id:"aq-huduth", s:"aqida", t:"The proof from origination and infinite regress",
+ why:"This is the main cosmological argument. Built in numbered steps with a reason for each, it answers a whole family of questions.",
+ teach:[
+  ["The argument, step by step","1) Whatever begins to exist has a cause that brings it into existence. Reason: something that did not exist cannot give itself existence, and coming from nothing with no cause is arbitrary.\n2) The universe began to exist. Reason: it is made of changing things, and an endless past is impossible (see below).\n3) So the universe has a cause that brought it into existence: a Creator.\n- Step 2 is the one people forget. Without it you cannot reach the conclusion."],
+  ["Why an endless chain of causes fails (tasalsul)","- Infinite regress means a chain of causes where each one depends on an earlier one, with no first.\n- Problem 1, nothing gets started: if every link only passes on existence it received, and no link has existence on its own, then nothing would ever receive existence. Picture a line of people each borrowing a book from the person before; if no one at the start owns the book, nobody ever gets to read it.\n- Problem 2, you could never arrive at today: an actually infinite past would have to be completed one event at a time to reach the present, and an infinite series can’t be finished. But today has arrived, so the past is finite.\n- So the chain must end in a first cause that is not caused, and doesn’t need one: the Necessary Existent."]
+ ],
+ beyond:[{text:"Al-Ghazālī argued that an actual infinite regress of causes is incoherent, so the universe must have a beginning.", src:SRC.ghz},{text:"The impossibility of infinite regress and the Hilbert’s Hotel illustration.", src:SRC.ghz2}],
+ hook:"Begins → caused. Universe began. So: Creator. And the chain can’t go back forever because no one at the back owns the book.",
+ mcq:[
+  {q:"Which premise is essential to reach “the universe has a creator”?", o:["The universe began to exist","Everything that exists has a cause","The universe is ordered and complex","Nothing can exist necessarily"], w:"“Everything has a cause” would make Allah need one too, and “ordered” belongs to the design argument."},
+  {q:"The borrowed-book illustration shows that an infinite regress fails because:", o:["If every link only passes on what it received and there is no first owner, nothing is ever given","Infinite numbers can’t exist even in mathematics","A chain that long would take forever to describe","Each cause must be greater than its effect"], w:"Every link depends on the one before. Without a first link that exists on its own, nothing receives existence."},
+  {q:"Why doesn’t the argument force the question “Then what caused Allah?”", o:["Its premise covers only what begins to exist, and Allah, the Necessary Existent, has no beginning","Allah caused Himself","Asking it is forbidden, so the argument skips it","Allah’s cause exists but is beyond our knowledge"], w:"Self-causation is a contradiction. The premise was never “everything has a cause.”"}
+ ],
+ cue:[{k:"order", q:"Put the proof from origination in order", items:["Whatever begins to exist has a cause","The universe began to exist","An endless past is impossible, so the chain has a first cause","Therefore the universe has a Creator"]}],
+ cards:["aq-huduth-argument","aq-infinite-regress"]},
+
+{id:"aq-tamanu", s:"aqida", t:"Burhān al-tamānuʿ: why there can’t be two gods",
+ why:"This is the classical proof of oneness. A full answer starts with a definition and walks through every outcome with its implication.",
+ teach:[
+  ["Definition","- Tamānuʿ means “mutual hindrance”: two wills blocking each other.\n- Burhān al-tamānuʿ is the proof that if there were two gods, each with full will and power, their wills could conflict, and every way that conflict could play out leads to an impossibility or shows that only one is truly God.\n- Its Qurʾānic root: “Law kāna fīhimā ālihatun illā Allāhu la-fasadatā” (Anbiyāʾ 21:22): if there were gods in the heavens and earth besides Allah, both would fall into ruin."],
+  ["The three outcomes","Suppose one god wills a body to move and the other wills it to stay still.\n1) Both wills happen: the body moves and stays still at once. That is a contradiction, so it is impossible.\n2) Neither will happens: both gods were blocked, so neither is all-powerful, so neither is God. (And the body would be neither moving nor still, which is also impossible.)\n3) One will happens: the other god was overpowered. An overpowered being is not God. The one whose will prevails is the only God."],
+  ["“What if they always agree?”","- If each could disagree, the problem above is always possible, so each one’s power depends on the other going along.\n- If they can never disagree, each will is restricted by the other. A restricted will is not divine.\n- Class recap (11/25): “both can’t be gods”; “the one whose will prevails”; “conditional shared power” doesn’t work."]
+ ],
+ beyond:[{text:"Burhān al-tamānuʿ as the kalām proof of oneness drawn from Anbiyāʾ 21:22, and the debate over its certainty.", src:SRC.tam}],
+ hook:"Both, neither, one: both = contradiction, neither = two weak gods, one = only one God.",
+ mcq:[
+  {q:"One god wills a stone to move, the other wills it to stay still, and it moves. What follows?", o:["The second was overpowered, so he isn’t God; the one whose will prevailed is","Both are still gods, since they simply took turns","Both wills were nullified, so neither is God","The heavens and earth would be ruined at once, so the case can’t arise"], w:"This is outcome 3. Outcome 2 is when neither will happens."},
+  {q:"“Suppose the two gods always agree.” Why doesn’t that escape the proof?", o:["If disagreement is possible, either will could be blocked; if it is impossible, each will is restricted, and a restricted will isn’t divine","It does escape the rational proof; only the verse answers it","Agreement shows they are one god with two names","Agreeing gods would have no reason to create anything"], w:"Either way, each “god” depends on or is limited by the other."},
+  {q:"Which verse is the Qurʾānic root of burhān al-tamānuʿ?", o:["Anbiyāʾ 21:22, “law kāna fīhimā ālihatun illā Allāhu la-fasadatā”","Ikhlāṣ 112:1, “Qul huwa Allāhu aḥad”","Shūrā 42:11, “laysa ka-mithlihī shayʾ”","Rūm 30:27, “wa huwa ahwanu ʿalayh”"], w:"All four were taught, but only 21:22 argues from what would happen if there were two gods."}
+ ],
+ cue:[{k:"match", q:"Match each outcome to its implication", pairs:[["Both wills happen","A contradiction: impossible"],["Neither will happens","Neither is all-powerful, so neither is God"],["One will happens","The overpowered one isn’t God"]]}],
+ cards:["aq-tamanu"]},
+
+/* ================= DAY 2 · ʿAQĪDA II ================= */
+{id:"aq-objections", s:"aqida", t:"Answering four objections",
+ why:"These four objections test whether you really understand the proofs. Each answer is short once you see which premise the objector misread.",
+ teach:[
+  ["“If everything needs a cause, God does too”","- The argument never said everything needs a cause, only what begins to exist.\n- Allah is wājib al-wujūd: He has no beginning, so He doesn’t need a cause."],
+  ["“An endless series of universes”","Give two answers, each explained:\n1) Origination: the series still needs a point of origin. An actually infinite past can’t be completed to reach now, so the chain had a start.\n2) Contingency: even if the series were endless, every universe in it is dependent. A collection of dependent things is itself dependent, so the whole series still needs an explanation outside itself. An endless train of carriages doesn’t move without an engine."],
+  ["“The universe itself could be the necessary being”","- The universe shows the signs of contingency: everything in it moves between motion and rest, it changes, and it is finite.\n- A necessary being must be independent and unchanging. The universe is neither."],
+  ["“A first cause isn’t yet Allah”","- The cosmological arguments get you to a necessary first cause, not yet to the Islamic conception of Allah.\n- What is left: the proof of prophethood. Once a true prophet is established, his message tells us who this Creator is and what His attributes are."]
+ ],
+ beyond:[{text:"The second answer, that a series of contingent things is still contingent, is the standard contingency reply. The first rests on al-Ghazālī’s argument against an actual infinite past.", src:SRC.ghz}],
+ hook:"Misread premise, two replies (start + engine), signs of change, then prophethood.",
+ mcq:[
+  {q:"“Our universe came from another, and that from another, forever.” Which reply uses contingency rather than origination?", o:["Even an endless series of dependent universes is itself dependent and needs an explanation outside it","An endless past could never be completed to reach today","Science shows our universe began with the Big Bang","Other universes can’t be observed, so the claim is meaningless"], w:"The second option is the origination reply. The contingency reply is about dependence, not beginnings."},
+  {q:"Why can’t the universe be the necessary being?", o:["It changes between motion and rest and is finite, while a necessary being is independent and unchanging","It is too large to count as a single being","It has no will, and a necessary being must have one","Necessary beings must be invisible"], w:"Change and limitation are the signs of contingency named in the model answer."},
+  {q:"After proving a necessary first cause, what is still needed to identify it with Allah?", o:["The proof of prophethood, since a true prophet’s message tells us who the Creator is","Nothing, since a first cause automatically has all twenty attributes","The consensus of the scholars","Burhān al-tamānuʿ on its own"], w:"Tamānuʿ proves there is one God, not that He is Allah as described in revelation."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"The argument only says that what [begins] to exist needs a cause. Allah is [wājib] al-wujūd, so He has no [beginning].", x:["exists","mumkin","equal","end"]}],
+ cards:["aq-god-cause","aq-infinite-universes","aq-universe-not-nb","aq-first-cause-allah"]},
+
+{id:"aq-time", s:"aqida", t:"Allah and time: was He Creator before creating?",
+ why:"This explains several Ṭaḥāwiyya lines in a row and the Ḥanafī/Ashʿarī difference the teacher kept coming back to.",
+ teach:[
+  ["The text","- “Mā zāla bi-ṣifātihi qadīman qabla khalqihi”: He never ceased to have His attributes, pre-eternally, before His creation. He gained nothing by creating that He lacked before.\n- “Laysa baʿda khalqi l-khalqi stafāda sma l-Khāliq”: He did not acquire the name Creator after creating creation. “Lahū maʿnā l-rubūbiyya wa lā marbūb”: He had the attribute of lordship while there was nothing to be lord over.\n- Analogy in the text: He is Reviver of the dead, and deserved that name before reviving anyone; likewise Creator before creating."],
+  ["The question","- If Allah “became” Creator at the first act of creation, that would be a change in Allah. Allah does not change."],
+  ["Two answers","- Ashʿarī: Allah is pre-eternal “in” time, before every event and after. Time is not a thing; it is just the relation between events (a year is one orbit). Before creation He was Khāliq bi-l-quwwa (in capacity), and after it bi-l-fiʿl (in actuality). Like a baby is a “speaking being” in capacity.\n- Māturīdī/Ḥanafī (al-Ṭaḥāwī): Allah is outside the timeline. Every event, from the Big Bang to today, is “in front of Him” at once, like a whole film reel laid out. So He is always Khāliq.\n- Teacher: the difference is largely semantic. The Ḥanafī view “closes many doors” to objections, including on qadar."],
+  ["“Laysa ka-mithlihī shayʾ” (Shūrā 42:11)","- The kāf is extra, added for emphasis. Translate: “There is nothing like Him,” not “nothing like the like of Him,” which would assume a “like” exists.\n- The verse ends “wa huwa l-Samīʿu l-Baṣīr”: use your hearing and sight and you will see nothing is like Him."]
+ ],
+ clips:[{d:"11/11", a:451, b:673, l:"Allah and time: Ashʿarī vs Māturīdī (11/11)"},{d:"11/11", a:1080, b:1260, l:"Khāliq bi-l-quwwa / bi-l-fiʿl (11/11)"},{d:"11/18", a:2656, b:2965, l:"Laysa ka-mithlihī shayʾ (11/18)"}],
+ hook:"Ashʿarī: capacity then actuality (the baby). Māturīdī: the whole film reel at once.",
+ mcq:[
+  {q:"Ashʿarīs say Allah was Khāliq before creating “bi-l-quwwa.” This means:", o:["He had the full capacity to create though nothing was yet created","He gained the attribute when He first created","He created from eternity, so creation is eternal","He was called Khāliq only as a name with no meaning"], w:"Quwwa = capacity, fiʿl = actuality. Gaining an attribute would mean change."},
+  {q:"Why does al-Ṭaḥāwī insist Allah didn’t “acquire” the name al-Khāliq after creating?", o:["Acquiring a new attribute would mean a change in Allah, and He does not change","Because creation is eternal alongside Him","Because Allah’s names are known only through revelation","Because creating was not an act of His will"], w:"The whole passage protects the principle that Allah is unchanging."},
+  {q:"Why translate “laysa ka-mithlihī shayʾ” as “There is nothing like Him”?", o:["The kāf is extra, for emphasis; taking it literally would assume a “like” of Allah exists","Mithl here means “self,” so it reads “nothing like Himself”","The kāf is a pronoun that refers back to the Prophet ﷺ","The phrase is a dual form that collapses into a singular"], w:"Kāf zāʾida. Class translation: There is nothing like Him."}
+ ],
+ cue:[{k:"match", q:"Match the school to its view", pairs:[["Ashʿarī","Allah is pre-eternal “in” time"],["Māturīdī / Ḥanafī","Allah is outside the timeline"],["Ashʿarī","Khāliq in capacity before creating"],["Māturīdī / Ḥanafī","Always Khāliq"]]}],
+ cards:[]},
+
+{id:"aq-attrs", s:"aqida", t:"The twenty necessary attributes",
+ why:"Four sets, twenty names. Learn them as a structure (1 + 5 + 7 + 7) and they stop being a list.",
+ teach:[
+  ["1) Nafsiyya (1): existence","- Al-wujūd. Allah is wājib al-wujūd: He must exist and cannot not exist. It comes first because without existence no other attribute can be affirmed."],
+  ["2) Salbiyya (5): they negate deficiencies","- Al-qidam: no beginning.\n- Al-baqāʾ: no end.\n- Al-mukhālafa li-l-ḥawādith: unlike created things; no body, no place, no creaturely limits.\n- Al-qiyām bi-nafsihi: absolute self-sufficiency (the notes call it al-Ghaniyy al-Muṭlaq).\n- Al-waḥdāniyya: oneness."],
+  ["3) Maʿānī (7): affirmed attributes","- Ḥayāh (life), ʿilm (knowledge), irāda (will), qudra (power), kalām (speech), samʿ (hearing), baṣar (sight)."],
+  ["4) Maʿnawiyya (7): the “being …” of each maʿānī","- Kawnuhu Ḥayyan, ʿAlīman, Murīdan, Qādiran, Mutakalliman, Samīʿan, Baṣīran.\n- The 11/16 notes dropped Murīd; the recording has seven, and 1+5+7+7 = 20 only with it."],
+  ["Why list both maʿānī and maʿnawiyya?","- Attributes are “lā huwa wa lā ghayruhū”: neither He nor other than He. Qudra is not Allah Himself; when we describe Him we say al-Qādir.\n- Every attribute has an impossible opposite (wujūd ↔ ʿadam)."]
+ ],
+ hook:"1 + 5 + 7 + 7. Salbiyya mnemonic Q-B-M-Q-W: Qidam, Baqāʾ, Mukhālafa, Qiyām, Waḥdāniyya.",
+ mcq:[
+  {q:"Al-qiyām bi-nafsihi belongs to which set?", o:["Salbiyya","Maʿānī","Maʿnawiyya","Nafsiyya"], w:"It negates dependence, so it is salbī."},
+  {q:"How do the maʿānī and maʿnawiyya relate?", o:["Each maʿnawiyya is the state of “being …” that follows from a maʿānī attribute (qudra → being Qādir)","Maʿnawiyya negate deficiencies while maʿānī affirm perfections","Maʿānī describe His actions; maʿnawiyya describe His essence","They are the same list under Arabic and Persian names"], w:"Seven maʿānī, seven matching maʿnawiyya."},
+  {q:"Why is wujūd alone in its own category?", o:["It is the attribute of the essence itself; without existence no other attribute can be affirmed","It is the only attribute creation also shares","It is the only attribute proven by revelation alone","It negates non-existence, so it is really salbī"], w:"Nafsiyya = belonging to the self. Class: the most fundamental attribute."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"The twenty are 1 [nafsiyya], 5 [salbiyya], 7 [maʿānī] and 7 maʿnawiyya. The one missing from the notes is [Murīd].", x:["fiʿliyya","dhātiyya","Khāliq","Rāziq"]}],
+ cards:["aq-20-sets","aq-manawiyya-seven"]},
+
+{id:"aq-qadar", s:"aqida", t:"Qadar: decree, free will and kasb",
+ why:"The teacher spent two classes here because it is where people struggle most, logically and emotionally.",
+ teach:[
+  ["The Ṭaḥāwiyya lines","- “Khalaqa l-khalqa bi-ʿilmihi, wa qaddara lahum aqdāran, wa ḍaraba lahum ājālan”: He created creation with His knowledge, measured out their measures (provision, lifespan, breaths), and set their lifespans. Ḍaraba here means stipulated.\n- “Wa ʿalima mā hum ʿāmilūna qabla an yakhluqahum”: He knew what they would do before He created them, and still commanded obedience and forbade sin.\n- “Wa kullu shayʾin yajrī bi-taqdīrihi wa mashīʾatihi…”: everything runs by His decree and will; servants have no will except what He wills for them. On its own this can sound Jabrī, which is why the class explained it."],
+  ["Two extremes and the middle","- Jabriyya, hard determinism: no human will (“Allah made me murder”). Modern version: psychological or material determinism, e.g. “it’s not his fault, it’s his family and circumstances.”\n- Qadariyya, and the Muʿtazila: absolute free will; Allah controls natural events but not human acts.\n- Ahl al-Sunna: compatibilism. Predestination and free will are both true."],
+  ["Khalq and kasb","- Allah does the khalq (creation) of acts; the human does kasb (acquisition): choosing one of the options Allah created.\n- Proof-texts from class: “wa llāhu khalaqakum wa mā taʿmalūn” (Ṣāffāt 37:96) and “bi-mā kuntum taksibūn.”"],
+  ["Four levels of taqdīr (11/25 notes)","1) ʿIlm: He knows everything, including every choice.\n2) Kitāba: He recorded it in al-Lawḥ al-Maḥfūẓ before creating the heavens and earth.\n3) Mashīʾa: nothing happens unless He wills it.\n4) Khalq: He creates all things, including our capacity and circumstances."],
+  ["Knowledge is not compulsion","- If a neighbour knows with 99% certainty you’ll be in class at 6 am, that doesn’t force you to come. A perfect biography written in advance wouldn’t remove your choice either.\n- Teacher: qadar is logically easy and emotionally hard. Don’t mix it up with the problem of evil, which is a separate discussion."]
+ ],
+ hook:"Know → Write → Will → Create (ʿIlm, Kitāba, Mashīʾa, Khalq). Allah creates, you acquire.",
+ mcq:[
+  {q:"A thief says, “Allah wrote it, so it isn’t my fault.” Whose reasoning is that?", o:["Jabriyya","Qadariyya","Muʿtazila","Ahl al-Sunna"], w:"Denying human will altogether is jabr."},
+  {q:"Which statement matches kasb as Ahl al-Sunna teach it?", o:["Allah creates the act and the options; the person acquires one by choosing and is accountable for that choice","The person creates the act; Allah only knows it in advance","Allah creates and chooses; the person only appears to choose","Allah creates good acts and humans create evil acts"], w:"The second is Muʿtazilī, the third Jabrī, the fourth a view attributed to some Qadariyya."},
+  {q:"Which level of taqdīr says nothing happens unless Allah wills it?", o:["Mashīʾa","ʿIlm","Kitāba","Khalq"], w:"Mashīʾa = will. ʿIlm = knowledge, Kitāba = recording, Khalq = creating."}
+ ],
+ cue:[{k:"order", q:"Put the four levels of taqdīr in order", items:["ʿIlm: eternal knowledge","Kitāba: recorded in the Preserved Tablet","Mashīʾa: nothing happens unless He wills","Khalq: He creates all things"]}],
+ cards:["aq-tahawiyya-p36","aq-jabriyya-qadariyya","aq-kasb","aq-taqdir-four"]},
+
+{id:"aq-args", s:"aqida", t:"The teacher’s three answers to determinism",
+ why:"A modern version of the Jabrī argument, and three replies in rising strength. Know the argument as P1, P2, C first.",
+ teach:[
+  ["The argument (van Inwagen, as presented)","- P1: the complete description of the universe, its laws of nature and physics, is an untouchable fact.\n- P2: my actions result from those laws.\n- C: so I am not responsible for my actions."],
+  ["1) The assembly line","- A programmer designs a chip-bagging line and knows and controls every step. If a bag comes out unsealed, we still blame the machine.\n- Weak point admitted in class: no human programmer is omnipotent or omniscient, so the analogy isn’t perfect, and no analogy ever is."],
+  ["2) Artificial intelligence","- LLMs are fully programmed, yet they form their own sentences; the same prompt can give different answers. We attribute the output to the AI, not the programmer.\n- Even if the programmer could predict everything, that only strengthens compatibilism."],
+  ["3) Objective vs subjective (the strongest)","- Objectively, Allah predetermined everything. Subjectively, each person experiences a real choice, like raising your hand.\n- Moral responsibility follows intention. The hunting story: a hunter who honestly thinks he is shooting a deer and hits a person commits no sin, but compensation (diya) is still owed to the family unless they forgo it. If he sees through the scope that it is a person and shoots anyway, he is sinful, even if someone else arranged everything else.\n- No sin without intent: sleepwalking, forgetting and honest error carry no sin."]
+ ],
+ hook:"Machine, model, mind: the line, the LLM, and your own felt choice.",
+ mcq:[
+  {q:"Which weakness of the assembly-line analogy did class admit?", o:["A human programmer lacks omniscience and omnipotence, so glitches aren’t fully in his control","Machines have no will, so blaming them is meaningless","Assembly lines aren’t actually predetermined","In practice we blame the programmer, not the machine"], w:"The disanalogy named in class is the programmer’s limits."},
+  {q:"The AI argument shows that:", o:["Full programming can coexist with our attributing the output to the agent","AI has a soul, so humans must have one too","Programmers are responsible for everything an AI does","Because AI output is random, human choices are random too"], w:"We credit the AI for its sentence despite its being programmed."},
+  {q:"A hunter honestly believes he is shooting a deer and kills a person. The ruling taught:", o:["No sin, but diya is still owed unless the family forgoes it","Sinful, because the act was predetermined","No sin and nothing owed","Sinful, but no compensation owed"], w:"Sin follows intention; compensation follows the harm."}
+ ],
+ cue:[{k:"order", q:"Put the determinism argument in order", items:["P1: the laws of nature are untouchable facts","P2: my actions result from those laws","C: so I am not responsible"]}],
+ cards:["aq-arg-assembly","aq-arg-ai","aq-arg-objective"]},
+
+{id:"aq-evil", s:"aqida", t:"Faḍl, ʿadl and the problem of evil",
+ why:"How guidance and misguidance work, and the three replies to the atheist’s strongest objection.",
+ teach:[
+  ["Faḍl and ʿadl","- Faḍl: grace, giving more than is owed. ʿAdl: justice, giving what is due and nothing extra.\n- Hidāya (guidance) is from His faḍl. It is an active gift He owes no one.\n- Iḍlāl (misguidance) is from His ʿadl. It does not mean Allah pushes someone into sin the way Shayṭān does. It means He withholds that extra grace and leaves the person to themselves (khidhlān).\n- “Sealing the heart” means their beliefs will no longer change."],
+  ["The problem of evil","Four premises the objector says can’t all be true:\n1) God is all-knowing (al-ʿAlīm).\n2) God is all-powerful (al-Qādir).\n3) God is all-good (al-Raḥmān).\n4) Evil exists.\n- If He knows about evil, can stop it, and is good, why does it exist? Since 4 is obvious, they say one of 1–3 must go."],
+  ["Three replies (theodicies)","1) No external obligation binds Allah. If something could oblige Him, He wouldn’t be God. He does good out of raḥma and faḍl.\n2) Pixel and picture: what looks purely evil in one moment serves mercy or a greater good in the whole picture. Mūsā and al-Khiḍr: killing the boy looked utterly evil to Mūsā, yet it protected the boy’s righteous parents. Also “ʿajaban li-amri l-muʾmin”: the believer gains in hardship (patience) and ease (gratitude).\n3) Two kinds of harm: agential (volitional) harm comes from humans or Shayṭān using free will; natural (non-volitional) harm, like disease or earthquakes, serves as a test and a greater good."]
+ ],
+ hook:"Hidāya = a gift (faḍl). Iḍlāl = being left alone (ʿadl). Evil: no obligation, pixel vs picture, chosen vs natural.",
+ mcq:[
+  {q:"According to class, Allah “misguiding” someone (iḍlāl) means:", o:["He withholds His extra grace and leaves the person to themselves, which is just","He actively pushes them into sin, as Shayṭān does","He forces disbelief on them against their will","He gives them guidance, and they then reject it"], w:"Iḍlāl = khidhlān, being left alone. It comes from ʿadl, not cruelty."},
+  {q:"“Pixel and picture” answers the problem of evil by saying:", o:["A moment that looks purely evil can serve mercy or a greater good in the whole picture","Evil isn’t real; it is only an illusion","Allah doesn’t control small events, only the big picture","Evil is caused only by Shayṭān, never permitted by Allah"], w:"Illustrated by Mūsā and al-Khiḍr."},
+  {q:"An earthquake falls under which kind of harm?", o:["Natural, non-volitional harm","Agential harm, since Allah willed it","Not harm at all, only a test","Agential harm, since people built weak houses"], w:"Agential harm comes from a creature’s free choice. Natural harm doesn’t."}
+ ],
+ cue:[{k:"match", q:"Match each term", pairs:[["Faḍl","Giving more than is owed"],["ʿAdl","Giving what is due"],["Hidāya","An active gift from faḍl"],["Iḍlāl","Being left alone (khidhlān)"]]}],
+ cards:["aq-fadl-adl","aq-problem-of-evil","aq-theodicies"]},
+
+{id:"aq-prophethood", s:"aqida", t:"Closing the Divinity section and opening Prophethood",
+ why:"Where the creed moves from Allah to His Messenger ﷺ, with a few precise word distinctions.",
+ teach:[
+  ["Closing Divinity","- “Mutaʿālin ʿan al-aḍdād wa-l-andād”: He is exalted above opposites (aḍdād, sg. ḍidd) and rivals or equals (andād, sg. nidd).\n- Ḥukm vs amr: amr is specifically a command; ḥukm is broader: a ruling, a decree, an effect, a judgment.\n- His will and decree are ghālib (overpowering), cannot be averted, and happen at exactly the moment He wills, neither before nor after.\n- Al-Ṭaḥāwī closes with: “āmannā bi-dhālika kullihi wa ayqannā anna kullan min ʿindihi”: we believe in all of that and are certain it is all from Him."],
+  ["ʿAbduhu comes first","- The Prophethood section starts with “ʿabduhu,” His servant. Servanthood to Allah is the Prophet’s ﷺ highest honour, and putting it first protects against deifying him.\n- Muṣṭafā, mujtabā, murtaḍā mean chosen, selected, approved by Allah. “Elected” is a poor translation because it implies people voted.\n- When Allah is the subject of ṣallā (ṣallā llāhu ʿalayhi wa sallam), it means sending mercy and raising rank. A verb plus a particle can change meaning: dhahaba = he went, dhahaba bi = he took away or destroyed."],
+  ["Nabī and rasūl","- A rasūl (pl. rusul) is sent with a new sharīʿa and is generally given a scripture (kitāb or ṣuḥuf).\n- A nabī (pl. anbiyāʾ) affirms and follows an existing law.\n- Every rasūl is a nabī; not every nabī is a rasūl."],
+  ["Historicity (12/14)","- Non-existence view (Nevo, Lüling): Muḥammad ﷺ never existed.\n- Revisionist view: he may have existed, but Islam, the Qurʾān and ḥadīth were assembled later by rulers or grew out of non-trinitarian Christianity.\n- Both are contradicted by early non-Muslim documents and carbon-dated Qurʾān manuscripts."]
+ ],
+ hook:"Servant first. Chosen, not elected. Every messenger is a prophet, not every prophet a messenger.",
+ mcq:[
+  {q:"Why is “elected” a poor translation of muṣṭafā?", o:["It implies people chose him by vote, when he was chosen by Allah","Muṣṭafā means purified, not chosen","Elected implies a term of office that ends","It is the passive of a verb that only applies to angels"], w:"Muṣṭafā, mujtabā and murtaḍā all mean chosen by Allah."},
+  {q:"Which statement about nabī and rasūl matches class?", o:["A rasūl brings a new sharīʿa and generally a scripture; a nabī follows an existing one; every rasūl is a nabī","Every nabī is a rasūl, but not every rasūl is a nabī","A rasūl receives revelation through Jibrīl; a nabī only through dreams","A nabī is sent to all humanity; a rasūl to one people"], w:"The direction of “every … is a …” is the common trap."},
+  {q:"How does ḥukm differ from amr?", o:["Amr is specifically a command; ḥukm is broader: ruling, decree, effect or judgment","Ḥukm is a command; amr is a decree","They are exact synonyms in the Ṭaḥāwiyya","Ḥukm is only used for courts and judges"], w:"Ḥukm covers far more than commanding."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"Every [rasūl] is a [nabī], but not every nabī is a rasūl. A rasūl brings a new [sharīʿa].", x:["walī","ṣaḥābī","miracle"]}],
+ cards:["aq-divinity-close","aq-nubuwwah-intro"]},
+
+/* ================= DAY 3 · ZĀD ================= */
+{id:"zad-niyyah", s:"zad", t:"Ḥadīth of intention: “Innamā l-aʿmālu bi-l-niyyāt”",
+ why:"The book opens with it, and most of its marks are commentary. Learn the text, then the six ideas around it.",
+ teach:[
+  ["Text and translation","- Actions are only by intentions, and a person has only what he intended. Whoever’s hijra was to Allah and His Messenger, his hijra is to Allah and His Messenger. Whoever’s hijra was to some worldly gain he would get, or a woman he would marry, his hijra is to what he migrated for.\n- Hijra = emigration or migration, not pilgrimage (that is ḥajj)."],
+  ["What niyya is","- Linguistically: the heart’s resolve or purpose. Its place is the heart, not the tongue.\n- Technically it does two jobs:\n1) It separates one act from another: worship from habit (a ghusl from a shower to cool off), and one worship from another (ẓuhr from ʿaṣr, Ramadan from a voluntary fast).\n2) It separates whom the act is for: Allah, or something else. This second sense is what sincerity is about."],
+  ["Niyya and ikhlāṣ are not the same","- Niyya is the purpose behind an act. Ikhlāṣ is that purpose being for Allah alone.\n- So you can have a niyya without ikhlāṣ: praying in order to be seen still has an intention, just the wrong one."],
+  ["The jurists’ difference","- Shāfiʿī reading: actions are valid only by intention. So wuḍūʾ without niyya is invalid.\n- Ḥanafī reading: actions are rewarded by intention. Wuḍūʾ without niyya still makes you pure, but you aren’t rewarded for it as worship. Niyya is a condition in acts that are only worship, like ṣalāh and fasting."],
+  ["Why two sentences?","- “Actions are by intentions” sets the rule: whether a deed counts depends on its intention.\n- “A person has only what he intended” states the result: what you get back depends on it.\n- Another reading: the second sentence repeats the first for emphasis."],
+  ["Why books begin with it, and Umm Qays","- Authors open with it because it is the foundation of all actions, it is needed for the validity of some, and it purifies the author’s and reader’s intention.\n- Muhājir Umm Qays: a man reportedly emigrated to marry a woman called Umm Qays. His story fits “a woman he would marry,” but ḥadīth scholars don’t accept that the ḥadīth was said because of him. It is a general statement; the story is an example of it."],
+  ["Checking intention, and mixed intentions","- Check it before (to set it right), during (to renew it if showing off creeps in) and after (to see nothing changed, and make istighfār).\n- Mixed intentions (partly for Allah, partly worldly): the act is accepted but the reward is reduced. Done to show off: not accepted, and can be sinful.\n- A passing thought of showing off that you push away does no harm."]
+ ],
+ beyond:[{text:"The two technical senses of niyya and its place in the heart.", src:SRC.ibnr},{text:"The two readings of the two sentences, why books begin with it, and Umm Qays not being the cause of the ḥadīth.", src:SRC.zad}],
+ hook:"Niyya sorts the act (which one?) and the aim (for whom?). Shāfiʿī: valid by it. Ḥanafī: rewarded by it.",
+ mcq:[
+  {q:"After janāba, someone showers only to cool down, with no intention of ghusl. What do the two schools say?", o:["Ḥanafī: he is pure, but not rewarded as worship. Shāfiʿī: it doesn’t count without intention","Ḥanafī: it doesn’t count. Shāfiʿī: he is pure but unrewarded","Both say it doesn’t count","Both say it counts and is rewarded"], w:"Ḥanafīs read the ḥadīth as being about reward; Shāfiʿīs as being about validity."},
+  {q:"Which best states the relationship between niyya and ikhlāṣ?", o:["Niyya is the heart’s purpose behind an act; ikhlāṣ is that purpose being for Allah alone, so one can exist without the other","They are synonyms, two words for sincerity","Ikhlāṣ is spoken aloud; niyya stays in the heart","Niyya is for obligatory acts and ikhlāṣ for voluntary ones"], w:"Praying to be seen still has a niyya, just without ikhlāṣ."},
+  {q:"What is the right view of Muhājir Umm Qays?", o:["His story illustrates “a woman he would marry,” but scholars don’t hold the ḥadīth was said because of him","He is the reason the ḥadīth was said","He emigrated for trade, not marriage","The ḥadīth rebukes him by name"], w:"It is a general statement, not a reply to one man."},
+  {q:"Mid-prayer, a thought of showing off passes through your mind and you push it away. Result?", o:["No harm; the original sincere intention stands","The prayer is invalid and must be repeated","The reward is reduced by half","You must renew the intention out loud"], w:"Only intentions you entertain affect the deed."}
+ ],
+ cue:[{k:"cloze", q:"Complete the translation", t:"Actions are only by [intentions]. Whoever’s [hijra] was to Allah and His Messenger, his hijra is to Allah and His Messenger. Hijra means [emigration].", x:["pilgrimage","deeds","prayer","fasting"]},
+      {k:"order", q:"When should you check your intention? Put them in order", items:["Before: set it correctly","During: renew it if showing off enters","After: check nothing changed, make istighfār"]}],
+ cards:["zad-h1-recite","zad-h1-words","zad-h1-niyyah","zad-h1-ikhlas","zad-h1-two-meanings","zad-h1-begin-books","zad-h1-umm-qays","zad-h1-three-stages","zad-h1-mixed"]},
+
+{id:"zad-nasiha", s:"zad", t:"“Al-dīnu l-naṣīḥa”: the religion is well-wishing",
+ why:"Three words that the scholars say carry much of the religion. Know the grammar, the meaning and the five recipients.",
+ teach:[
+  ["Meaning","- Naṣīḥa = sincere well-wishing: wanting what is good for someone, for Allah’s sake, whatever they are like with you.\n- “Advice” is too small: naṣīḥa is the attitude of wanting good for them; advice is only one way of showing it.\n- Al-Khaṭṭābī called it a comprehensive word: securing the good for the one it is directed to."],
+  ["How the grammar makes it emphatic","- Both the subject (al-dīn) and the predicate (al-naṣīḥa) are definite. Two definite parts restrict the subject to the predicate: “the religion IS naṣīḥa.”\n- Scholars compare it to “al-ḥajju ʿarafa” (ḥajj is ʿArafa): ʿArafa is the core of ḥajj, not literally all of it. So naṣīḥa is the heart of the religion.\n- Some narrations repeat it three times or open with innamā, which adds more emphasis."],
+  ["To whom? (the five)","1) To Allah: true belief in Him and His attributes, sincere worship, obedience and gratitude.\n2) To His Book: believe it is His word, recite it properly, act on it, and defend it.\n3) To His Messenger ﷺ: affirm his prophethood, follow his Sunna, love and honour him and his family.\n4) To the leaders. Two kinds:\n- Political leaders: support them in what is right, obey them in good, and advise them politely.\n- Scholars: accept what they teach correctly and think well of them.\n5) To the common Muslims: teach and guide them, help their needs, protect them, and want for them what you want for yourself."],
+  ["Why the whole religion is called naṣīḥa","- Every part of the religion is giving someone their right sincerely: the right of Allah, of the Book, of the Messenger ﷺ, of leaders and of people. Naṣīḥa is doing all of that wholeheartedly, so it covers the whole religion."]
+ ],
+ beyond:[{text:"Both parts being definite → restriction, compared to “al-ḥajju ʿarafa”; al-Khaṭṭābī’s definition.", src:SRC.sun},{text:"Naṣīḥa covers the rights of Allah, the Messenger, the Qurʾān, the leaders and the public.", src:SRC.bz},{text:"What naṣīḥa to each recipient involves.", src:SRC.zad}],
+ hook:"Allah, Book, Messenger, Leaders (rulers + scholars), People. Two definites = “IS.”",
+ mcq:[
+  {q:"What makes “al-dīnu l-naṣīḥa” emphatic?", o:["Both subject and predicate are definite, which restricts the religion to naṣīḥa, like “al-ḥajju ʿarafa”","The predicate is indefinite, which makes it universal","It opens with an oath particle","The verb carries nūn al-tawkīd"], w:"There is no verb at all: it is a nominal sentence with two definite parts."},
+  {q:"What does the “al-ḥajju ʿarafa” comparison tell us?", o:["Naṣīḥa is the core of the religion, not literally the whole of it with nothing else","The religion has no obligations besides naṣīḥa","Naṣīḥa is most rewarded during ḥajj","The ḥadīth was said at ʿArafa"], w:"ʿArafa is the essential pillar of ḥajj, yet ḥajj has other rites."},
+  {q:"Which is naṣīḥa to political leaders, according to the commentary?", o:["Supporting them in what is right, obeying in good, and advising them politely","Exposing their faults publicly to warn people","Obeying them in everything, including sin","Avoiding them completely"], w:"Support, obedience in good, and courteous advice."}
+ ],
+ cue:[{k:"match", q:"Match each recipient to the naṣīḥa owed", pairs:[["Allah","Sincere belief and worship"],["His Book","Recite it properly and act on it"],["His Messenger ﷺ","Follow his Sunna, love and honour him"],["Scholars","Accept their correct teaching"],["Common Muslims","Guide, help and protect them"]]}],
+ cards:["zad-h2-recite","zad-h2-nasiha","zad-h2-types"]},
+
+{id:"zad-mahabba", s:"zad", t:"“Al-marʾu maʿa man aḥabb”: a person is with whom he loves",
+ why:"A four-word ḥadīth with a famous story behind it, and both a promise and a warning inside it.",
+ teach:[
+  ["Text","- “A person is with whom he loves.” Translate “he,” not “they”: aḥabba is the person’s own love."],
+  ["The incident","- A man asked the Prophet ﷺ, “When is the Hour?” He ﷺ asked, “What have you prepared for it?” The man said he had not prepared much prayer, fasting or charity, but he loved Allah and His Messenger. The Prophet ﷺ said, “You are with those you love.”\n- Anas said nothing made the Companions happier, and that he loved the Prophet ﷺ, Abū Bakr and ʿUmar and hoped to be with them, though his deeds were not like theirs."],
+  ["Its meanings","1) Glad tidings: in the Hereafter you will be with those you love. Loving the righteous and the learned can raise you to them even if your deeds fall short (see al-Nisāʾ 4:69).\n2) Warning: loving wrongdoers and admiring what they do can gather you with them, even if you didn’t do those sins yourself.\n3) The practical lesson: you become like those you love, so choose your friends carefully."]
+ ],
+ beyond:[{text:"The man asking about the Hour and “what have you prepared for it?”", src:SRC.bk},{text:"Anas’ hope to be with the Prophet ﷺ, Abū Bakr and ʿUmar.", src:SRC.bk2},{text:"The commentary links it to al-Nisāʾ 4:69 and to being gathered with sinners one admires.", src:SRC.zad}],
+ hook:"“What have you prepared?” “Love.” “Then you’re with them.”",
+ mcq:[
+  {q:"How did the man answer “What have you prepared for the Hour?”", o:["Not much prayer, fasting or charity, but love of Allah and His Messenger","Many nights of prayer and fasting","His emigration to Madīna","Nothing, and he asked for forgiveness"], w:"That reply is the whole point: love itself was his preparation."},
+  {q:"Why is the ḥadīth both good news and a warning?", o:["Loving the righteous lifts you toward them, while admiring wrongdoers can gather you with them","It promises reward to Muslims and punishment to non-Muslims","It praises love of family but warns against love of wealth","Love brings you near Allah, but too much love is blameworthy"], w:"The same principle cuts both ways."},
+  {q:"In “al-marʾu maʿa man aḥabba,” whose love does aḥabba describe?", o:["The person’s own love: whom he loved","Allah’s love for the person","The beloved’s love for the person","Love that is mutual between them"], w:"Hence “he loves,” not “they love” or “who loves him.”"}
+ ],
+ cue:[{k:"order", q:"Put the incident in order", items:["A man asks when the Hour will be","The Prophet ﷺ asks what he has prepared","He says: little worship, but love of Allah and His Messenger","“You are with those you love”"]}],
+ cards:["zad-h3-recite","zad-h3-meanings"]},
+
+{id:"zad-dua", s:"zad", t:"Supplication and calmness",
+ why:"Two short aḥādīth from the book that the class recited in its memorisation test (11/17).",
+ teach:[
+  ["“Al-duʿāʾu mukhkhu l-ʿibāda”","- Supplication is the marrow (essence) of worship. Mukhkh = bone marrow, the living core inside.\n- Duʿāʾ is the purest form of worship because it is admitting need and turning to Allah alone."],
+  ["“Al-anātu mina llāhi wa l-ʿajalatu mina l-shayṭān”","- Deliberateness and calm are from Allah; haste is from Shayṭān.\n- Anāt is careful, unhurried action. Haste leads to regret; most rash decisions are pushed by Shayṭān."]
+ ],
+ beyond:[{text:"Both are in al-Tirmidhī. A related narration says “al-duʿāʾu huwa l-ʿibāda” (supplication is worship).", src:SRC.zad}],
+ clips:[{d:"11/17", a:2615, b:3045, l:"Memorisation test: recitations (11/17)"}],
+ hook:"Duʿāʾ = the marrow. Calm = from Allah; rush = from Shayṭān.",
+ mcq:[
+  {q:"Calling duʿāʾ the “mukhkh” of worship means it is:", o:["The essence or living core of worship","The outer shell of worship","The minimum required of worship","The first stage before real worship"], w:"Mukhkh is marrow, the core inside the bone."},
+  {q:"“Al-anāt” in the ḥadīth means:", o:["Careful, unhurried deliberateness","Patience during illness","Humility before people","Moderation in spending"], w:"It is set against ʿajala, haste."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"Supplication is the [marrow] of worship. Calm is from [Allah], and haste is from [Shayṭān].", x:["door","people","the self"]}],
+ cards:["zad-dua","zad-anat"]},
+
+{id:"zad-majalis", s:"zad", t:"Trust, modesty and the branches of īmān",
+ why:"Three aḥādīth from 11/12 about character: keeping trusts, ḥayāʾ, and how īmān has many parts.",
+ teach:[
+  ["“Al-majālisu bi-l-amāna”: gatherings are a trust","- Book: gatherings are kept in confidence. Class: gatherings are in trust.\n- Two kinds of trust:\n1) Don’t disclose what is sensitive unless it’s understood you may.\n2) When someone seeks advice, comfort or help, give them the best you can.\n- Exceptions: plans to kill, rape or unjustly take someone’s wealth must be warned about.\n- A secret someone announces publicly (on social media) is no longer a secret.\n- Everyone holds trusts: parents and children, teacher and student, employer and employee. Attorney-client and doctor-patient privilege echo what the Sharīʿa set centuries earlier."],
+  ["“Al-ḥayāʾu shuʿbatun mina l-īmān”","- Book: modesty is a branch of faith. Class: shyness/bashfulness is a branch of belief. (The teacher prefers “belief” to “faith,” since Islam is evidence-based.)\n- Three levels:\n1) Ṭabʿī / fiṭrī: natural modesty everyone is born with.\n2) Sharʿī: modesty set by the Sharīʿa: glad at obedience, ashamed to miss ṣalāh or dhikr.\n3) Min Allāh: the highest, from love and awareness of Allah: “that your Lord not see you where He forbade you.”\n- The ḥadīth means the ḥayāʾ that comes from īmān, not just natural shyness. It is a branch because it holds you back from sin."],
+  ["How many branches?","- The recording (clip #120) says 77, the count in al-Bayhaqī’s Shuʿab al-Īmān. The 11/12 notes say 70.\n- Lowest branch: removing something harmful from the path, done for Allah’s sake.\n- Īmān goes up and down and has branches; nifāq and kufr have branches too (lying and deceiving as habits)."]
+ ],
+ beyond:[{text:"In Ṣaḥīḥ Muslim the wording is “seventy-some” (biḍʿun wa sabʿūn) branches, the highest being lā ilāha illā Allāh and the lowest removing harm from the road. That is why both 70 and 77 appear.", src:["Ṣaḥīḥ Muslim 35 (sunnah.com)","https://sunnah.com/muslim:35a"]}],
+ hook:"Two trusts: keep the secret, give the best. Three ḥayāʾ: nature, Sharīʿa, Allah.",
+ mcq:[
+  {q:"In private, a friend tells you he plans to hurt someone. What does “al-majālisu bi-l-amāna” require?", o:["Warn of it: plans to kill, rape or unjustly take wealth are exceptions to confidentiality","Keep it secret, since every gathering is a trust","Tell only his family, quietly","Act only if he says it a second time"], w:"The trust protects people; it doesn’t protect plans to harm them."},
+  {q:"Feeling ashamed to miss ṣalāh, beyond natural shyness, is which ḥayāʾ?", o:["Sharʿī","Ṭabʿī","Min Allāh","Nafsī"], w:"Modesty shaped by the Sharīʿa, above the natural kind but below constant awareness of Allah."},
+  {q:"Why do some sources say 70 branches and others 77?", o:["The ḥadīth says “seventy-some,” and al-Bayhaqī’s count reached 77","They are two different aḥādīth on different topics","70 is for men and 77 for women","77 is a later fabrication"], w:"Biḍʿ means “some” (between three and nine)."}
+ ],
+ cue:[{k:"match", q:"Match each level of ḥayāʾ", pairs:[["Ṭabʿī","Natural, from birth"],["Sharʿī","Set by the Sharīʿa"],["Min Allāh","Your Lord not seeing you where He forbade"]]}],
+ cards:["zad-h5-recite","zad-h5-commentary","zad-h6-recite","zad-h6-haya-types","zad-77-branches"]},
+
+{id:"zad-khamr", s:"zad", t:"Alcohol, the believer’s character, and oppression",
+ why:"Three aḥādīth from 11/17–11/24, each with one key image to hold onto.",
+ teach:[
+  ["“Al-khamru jimāʿu l-ithm”","- Book: alcohol constitutes many sins. Class: wine is the gathering of many sins.\n- Ibn ʿUmar (Bayhaqī): alcohol is the mother of obscenities and the gravest of sins; the drinker abandons prayer and falls into zinā, even with relatives.\n- Story: a man refused to bow to an idol, to murder and to commit adultery, then accepted wine, and did all three.\n- Not only wine: “kullu muskirin ḥarām,” every intoxicant is ḥarām.\n- Ḥanafīs define khamr as grape-based and forbid other intoxicants through “kullu muskirin ḥarām.” Shāfiʿīs extend the word khamr by its meaning (it “covers” the mind) and say what intoxicates in large amounts is ḥarām in small amounts.\n- The economic argument (jobs, distilleries) is answered by al-Baqara 2:219: their sin is greater than their benefit."],
+  ["“Al-muʾminu gharrun karīm wa l-fājiru khibbun laʾīm”","- The believer is simple (bholā-bhālā) and noble/generous; the sinner is deceitful and ignoble.\n- A believer may be taken advantage of in worldly matters, not from ignorance, but from noble character and detachment. That fits “a believer isn’t stung from the same hole twice”: he sees the trick and chooses not to care. Naivety by choice.\n- The fājir is never fooled but is never content: always tallying and complaining. “The hole isn’t in the pocket; it’s in the heart.”\n- Principle: al-ḥadīthu yufassiru baʿḍuhū baʿḍan, aḥādīth explain one another, because his ﷺ speech is revelation."],
+  ["“Al-ẓulmu ẓulumātun yawma l-qiyāma”","- Oppression will be darknesses on the Day of Judgment. Righteous deeds will be light.\n- Same root, ẓ-l-m, for oppression and darkness (jinās).\n- Why plural: its severity, and because oppression sets off chains of revenge, and the one who started it carries the sin of the series.\n- Ẓulm literally means putting something out of its place. Against oneself (worst: shirk) or against others (honour, life, property).\n- Islam is the opposite of ẓulm: submission is admitting you have no power, while ẓulm asserts power over others. Fasting in Muḥarram marks Firʿawn’s drowning, the victory of the oppressed."]
+ ],
+ hook:"Wine opened the door to the other three. The believer is naive by choice. Ẓulm → ẓulumāt.",
+ mcq:[
+  {q:"How do Ḥanafīs and Shāfiʿīs differ on the word khamr?", o:["Ḥanafīs limit khamr to grape-based wine and forbid other intoxicants through “kullu muskirin ḥarām”; Shāfiʿīs extend khamr to anything that covers the mind","Shāfiʿīs limit it to grapes; Ḥanafīs extend it by meaning","Both allow small amounts of non-grape intoxicants","Neither uses “kullu muskirin ḥarām”"], w:"Both end up forbidding intoxicants, by different routes."},
+  {q:"How is “the believer is gharr karīm” reconciled with “a believer isn’t stung from the same hole twice”?", o:["He sees the trick but chooses not to chase worldly gain: naivety by choice","The first was said in Makka and the second abrogated it in Madīna","The first is about worldly matters, the second only about religious ones","Gharr actually means vigilant, not naive"], w:"Detachment, not ignorance."},
+  {q:"Why “ẓulumāt” in the plural?", o:["To show its severity, and because oppression triggers chains of wrongs its starter bears","Because Arabic never uses the singular for darkness","Because there are seven levels of Hell","Only for the rhyme with ẓulm"], w:"Both reasons were given in class."}
+ ],
+ cue:[{k:"match", q:"Match each ḥadīth to its core image", pairs:[["Al-khamru jimāʿu l-ithm","The gathering of many sins"],["Al-muʾminu gharrun karīm","Simple and noble"],["Al-fājiru khibbun laʾīm","Deceitful and ignoble"],["Al-ẓulmu ẓulumāt","Darknesses on the Day of Judgment"]]}],
+ cards:["zad-h7-recite","zad-h7-commentary","zad-h8-recite","zad-h8-commentary","zad-h9-recite","zad-h9-commentary"]},
+
+{id:"zad-dunya", s:"zad", t:"The world, the giving hand, and purity",
+ why:"Three aḥādīth from early December, two of them with a grammar point inside.",
+ teach:[
+  ["“Al-dunyā sijnu l-muʾmin wa jannatu l-kāfir”","- The world is a prison for the believer and a paradise for the disbeliever.\n1) Compared with the Hereafter: next to the believer’s Jannah, this world is a prison; next to the disbeliever’s punishment, it is a garden.\n2) Boundaries: the believer lives within Allah’s limits and, as īmān grows, longs to meet Him. The disbeliever follows his desires with no divine limits and wants to stay forever."],
+  ["“Al-yadu l-ʿulyā khayrun mina l-yadi l-suflā”","- The upper hand is better than the lower hand: the giving hand is better than the receiving one. Generosity is admired in every culture, a fiṭrī pull.\n- Grammar: yad (hand) is feminine, as paired body parts generally are, so it takes the feminine comparative pattern fuʿlā: al-ʿulyā, al-suflā.\n- Khayr (and sharr) are shortened comparatives, originally akhyar and asharr, used with min."],
+  ["“Al-ṭuhūru shaṭru l-īmān”","- Purification is half of faith.\n- Shaṭr means a portion, a large chunk, “half” in context.\n- Īmān here includes outward deeds like ṣalāh, which needs purification, so purity is a major part of practised faith."]
+ ],
+ hook:"Prison vs garden. Giving hand on top. Yad is feminine → ʿulyā. Purity = half.",
+ mcq:[
+  {q:"Which was NOT a reason given in class for “the world is a prison for the believer”?", o:["Believers are meant to live in poverty","Compared to Jannah, this world is confinement","The believer lives within Allah’s limits","As īmān grows he longs to meet Allah"], w:"Nothing in the commentary says believers must be poor."},
+  {q:"Why “al-yadu l-ʿulyā” and not “al-aʿlā”?", o:["Yad is feminine, as paired body parts are, so it takes the feminine form fuʿlā","Al-ʿulyā is the plural form","Al-aʿlā is reserved for Allah","Al-ʿulyā is a broken plural of ʿālī"], w:"The adjective agrees with yad in gender."},
+  {q:"“Shaṭr” in “al-ṭuhūru shaṭru l-īmān” best means:", o:["A large portion (half, in context)","A condition for validity","The beginning","One branch among many"], w:"Shaṭr = portion; half by context."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"Yad is [feminine], so its comparative takes the pattern [fuʿlā]: al-ʿulyā and al-suflā. Khayr is short for [akhyar].", x:["masculine","afʿal","khayrān"]}],
+ cards:["zad-h10-recite","zad-h10-commentary","zad-h11-recite","zad-h11-commentary","zad-h12-recite","zad-h12-commentary"]},
+
+{id:"zad-salam", s:"zad", t:"Bells, salām, siwāk and backbiting",
+ why:"Four aḥādīth from mid-December with practical rulings and a ṣarf point.",
+ teach:[
+  ["“Al-jarasu mazāmīru l-shayṭān”","- The bell is the musical instruments (lit. flutes) of Shayṭān.\n- Bells are named because they were the most prominent and public musical sound of the time, standing for musical instruments in general."],
+  ["“Al-bādiʾu bi-l-salāmi barīʾun mina l-kibr”","- The one who greets first is free of arrogance.\n- Word by word: al-bādiʾ = the one who starts; barīʾ = free, innocent; al-kibr = pride.\n- Why: he doesn’t see the other person, or greeting them, as beneath him. The Prophet ﷺ always tried to greet first, even when Companions tried to beat him to it.\n- Etiquette: the one passing greets those sitting; the one entering greets those inside; greet even someone who dislikes you; replying is wājib; don’t abbreviate salām in messages."],
+  ["“Al-siwāku maṭharatun li-l-fami marḍātun li-l-rabb”","- The siwāk purifies the mouth and pleases the Lord.\n- Two readings: miṭhara (mifʿala pattern) = ism al-āla, the tool of purification; maṭhara = maṣdar mīmī, purification itself.\n- Teaching method: a habit is encouraged with both a worldly benefit (clean mouth) and a Hereafter benefit (pleasing Allah).\n- Al-Bukhārī quotes it as a taʿlīq, a narration without its full chain, in a chapter heading, not as a main narration."],
+  ["“Al-ghībatu ashaddu mina l-zinā”","- Backbiting is worse than zinā.\n- Definition from the Prophet ﷺ: dhikruka akhāka bi-mā yakrah, mentioning your brother, in his absence, with what he would dislike, even if it is true.\n- If it is false it is buhtān (slander); carrying talk to cause trouble is namīma.\n- Why worse: someone who commits zinā usually knows it is a major sin and feels guilt, while backbiting is normalised and excused, and it violates someone’s honour.\n- Six exceptions exist (next session). General rule: avoid talking about people."]
+ ],
+ hook:"Mi-ṭhara = the tool (mi- like miftāḥ). True fault = ghība, false = buhtān, spreading = namīma.",
+ mcq:[
+  {q:"Miṭharatun vs maṭharatun:", o:["Miṭhara (mifʿala) is the tool of purification; maṭhara is a maṣdar mīmī, “purification”","Maṭhara is the tool; miṭhara is the maṣdar","Both are ism al-ẓarf: the place of purification","They are dialect spellings with the same meaning"], w:"Mi- with kasra marks the tool pattern, like miftāḥ."},
+  {q:"Which of these is ghība rather than buhtān or namīma?", o:["Mentioning a real fault of an absent brother that he would dislike","Mentioning a fault he doesn’t actually have","Carrying someone’s words to another to cause enmity","Criticising him to his face"], w:"True + absent + disliked = ghība."},
+  {q:"Who should greet first?", o:["The one passing greets those sitting; the one entering greets those inside","Those sitting greet whoever passes","The younger always greets the older first","Whoever has more knowledge"], w:"Class etiquette."},
+  {q:"Why does the ḥadīth single out bells?", o:["They were the most prominent public musical sound then, standing for instruments in general","They were used in churches","They frighten animals","Shayṭān invented them"], w:"A representative example."}
+ ],
+ cue:[{k:"match", q:"Match each term", pairs:[["Ghība","A true fault, said in his absence"],["Buhtān","A false accusation"],["Namīma","Carrying talk to cause trouble"],["Taʿlīq","A narration without its full chain"]]}],
+ cards:["zad-h13-recite","zad-h13-commentary","zad-h14-recite","zad-h14-commentary","zad-h15-recite","zad-h15-commentary","zad-h16-recite","zad-h16-commentary"]},
+
+/* ================= DAY 4 · LUGHAH ================= */
+{id:"lg-this", s:"lughah", t:"“This,” “that,” and reading a sentence correctly",
+ why:"Most translation mistakes come from one question: is the noun after hādhā definite or not?",
+ teach:[
+  ["The four demonstratives","- Hādhā (this, m.) and hādhihi (this, f.) are near; dhālika (that, m.) and tilka (that, f.) are far.\n- They agree in gender with the noun pointed to: hādhihi madrasatun, because madrasa is feminine."],
+  ["The one rule that decides the translation","- Demonstrative + indefinite noun = a full sentence. Hādhā kitābun: “This is a book.” Hādhihi sayyāratun jadīdatun: “This is a new car.”\n- Demonstrative + definite noun (with al-) = one phrase, “this …,” and the sentence needs a predicate after it. Hādhā l-kitābu…: “this book…” Dhālika l-bābu maftūḥun: “That door is open.”\n- So: no al- → “This is…”; al- → “This X…”"],
+  ["Common traps","- Dhālika l-bābu maftūḥun is not iḍāfa (“the door of that”). A muḍāf ilayh has to be majrūr, and al-bābu is marfūʿ.\n- Al-waladu l-ṣaghīru khalfa l-bayti: “The small boy is behind the house.” Keep the adjective on the boy and keep the preposition.\n- Li-man hādhihi l-aqlāmu? “To whom do these pens belong?” Keep hādhihi l-aqlām together as one phrase."]
+ ],
+ hook:"No al- → “This is a…”. With al- → “This … is …”.",
+ mcq:[
+  {q:"ذَٰلِكَ الْبَابُ مَفْتُوحٌ means:", o:["That door is open","The door of that is open","That is an open door","That open door…"], w:"Al-bāb has al-, so dhālika l-bāb is one phrase, and maftūḥ is the predicate."},
+  {q:"هَٰذِهِ سَيَّارَةٌ جَدِيدَةٌ means:", o:["This is a new car","This car is new","This new car…","These are new cars"], w:"Sayyāra has no al-, so it is the predicate: “This is a…”"},
+  {q:"What is the difference between هَٰذَا كِتَابٌ and هَٰذَا الْكِتَابُ?", o:["The first is a full sentence, “This is a book”; the second is a phrase, “this book…,” that still needs a predicate","The first is “this book”; the second is “this is the book”","Both mean “This is the book”","The second is an iḍāfa"], w:"Name the construction: mubtadaʾ and khabar."}
+ ],
+ cue:[{k:"match", q:"Match each demonstrative", pairs:[["هَٰذَا","This (masculine, near)"],["هَٰذِهِ","This (feminine, near)"],["ذَٰلِكَ","That (masculine, far)"],["تِلْكَ","That (feminine, far)"]]}],
+ cards:["lg-trap-a2","lg-trap-a5","lg-trap-a9","lg-a1-house","lg-a3-book","lg-a6-madrasa","lg-hadha-kitab","lg-demonstratives","lg-liman-hadhihi"]},
+
+{id:"lg-sentence", s:"lughah", t:"Building sentences: nominal, verbal, definite, sun letters",
+ why:"The building blocks every other Lughah rule sits on.",
+ teach:[
+  ["Nominal sentence: mubtadaʾ and khabar","- Mubtadaʾ: the subject, what the sentence is about. Khabar: the predicate, the information about it.\n- Al-baytu kabīrun: al-baytu = mubtadaʾ, kabīrun = khabar.\n- Hādhā ṭālibun: hādhā is the mubtadaʾ (not ṭālib), ṭālibun is the khabar.\n- Al-mudarrisu fī l-masjidi: the khabar is the phrase fī l-masjid."],
+  ["Verbal sentence: fiʿl, fāʿil, mafʿūl bihi","- Order: fiʿl (verb) + fāʿil (doer) + mafʿūl bihi (object), if there is one.\n- Uḥibbu Allāha: the fāʿil is a hidden anā inside the verb; Allāha is the mafʿūl bihi, manṣūb with fatḥa."],
+  ["Definite and indefinite","- Maʿrifa (definite): usually with al- (al-kitābu). Also proper names (Muḥammadun), pronouns, and a noun in iḍāfa to a definite noun.\n- Nakira (indefinite): no al-, usually tanwīn (kitābun).\n- A ḍamma alone doesn’t make a noun definite."],
+  ["Sun and moon letters","- With a sun letter, the lām of al- isn’t pronounced; it merges into the next letter (al-shams → ash-shams).\n- With a moon letter, it is pronounced (al-qamar).\n- Sun letters: ت ث د ذ ر ز س ش ص ض ط ظ ل ن. Lām itself is a sun letter."]
+ ],
+ hook:"Subject + info. Verb + doer + object. Lām is a SUN letter.",
+ mcq:[
+  {q:"In هَٰذَا طَالِبٌ, the mubtadaʾ is:", o:["Hādhā","Ṭālibun","There isn’t one: it is a verbal sentence","Both words together"], w:"Hādhā is what the sentence is about; ṭālibun is the information."},
+  {q:"Which of these is a sun letter?", o:["ل","ب","م","ك"], w:"The other three are moon letters. Lām assimilates (al-layl → al-layl with doubled lām)."},
+  {q:"In أُحِبُّ اللَّهَ, the fāʿil is:", o:["A hidden anā inside the verb","Allāha","Uḥibbu","There is no fāʿil"], w:"Allāha is the mafʿūl bihi (manṣūb)."},
+  {q:"Which noun is maʿrifa without al-?", o:["Muḥammadun, a proper name","Kitābun","Ṭālibun","Baytun"], w:"Proper names are definite by nature."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"In الْبَيْتُ كَبِيرٌ, al-baytu is the [mubtadaʾ] and kabīrun is the [khabar]. In a verbal sentence the object is [manṣūb].", x:["fāʿil","majrūr","ṣifa"]}],
+ cards:["lg-rule-mubtada","lg-def-nakira","lg-shamsiyya","lg-jumlah-filiyya"]},
+
+{id:"lg-idafa", s:"lughah", t:"Iḍāfa, ṣifa, and fixing mistakes",
+ why:"Two constructions that look alike and the four agreement rules behind them, then practice correcting sentences.",
+ teach:[
+  ["Iḍāfa (possession)","- Muḍāf = the possessed thing; muḍāf ilayh = the possessor. Kitābu l-ṭālibi: the student’s book.\n- The muḍāf never takes al- or tanwīn.\n- The muḍāf ilayh is always majrūr. With al- it takes one kasra (al-ṭālibi), not two."],
+  ["Ṣifa and mawṣūf (adjective and noun)","- The ṣifa follows its noun and matches it in four things: gender, number, definiteness and iʿrāb.\n- Al-baytu l-kabīru: the big house. Al-waladu l-ṣaghīru: the small boy.\n- Compare: al-baytu kabīrun is a sentence, “the house is big,” because the khabar is indefinite."],
+  ["Fix and explain (always say why)","1) Hādhā sayyāratun → hādhihi sayyāratun: sayyāra is feminine, so the demonstrative must be too.\n2) Hādhihi baytun → hādhā baytun: bayt is masculine.\n3) Kitābu l-ṭālibu → kitābu l-ṭālibi: a muḍāf ilayh is majrūr.\n4) Hādhā l-baytu kabīratun → hādhā l-baytu kabīrun: bayt is masculine, so the adjective is too."]
+ ],
+ hook:"Muḍāf: no al-, no tanwīn. Ṣifa matches G-N-D-I: gender, number, definiteness, iʿrāb.",
+ mcq:[
+  {q:"In كِتَابُ الطَّالِبِ, why does kitābu have no tanwīn?", o:["A muḍāf never takes al- or tanwīn","It is ghayr munṣarif","It is in the naṣb case","Tanwīn is dropped for rhythm"], w:"That is the defining rule of the muḍāf."},
+  {q:"الْبَيْتُ الْكَبِيرُ vs الْبَيْتُ كَبِيرٌ:", o:["The first is “the big house” (ṣifa matches in definiteness); the second is “the house is big” (indefinite khabar)","The first is “the house is big”; the second is “the big house”","Both mean “the house is big”","The second is an iḍāfa"], w:"Definiteness is one of the four agreements of a ṣifa."},
+  {q:"How do you correct هَٰذَا سَيَّارَةٌ?", o:["هَٰذِهِ سَيَّارَةٌ, because sayyāra is feminine","هَٰذَا السَّيَّارَةُ, by adding al-","هَٰذَا سَيَّارَتٌ","هَٰذِهِ سَيَّارَةٍ"], w:"Adding al- was the wrong fix; it’s about gender."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"A ṣifa agrees with its noun in [gender], number, [definiteness] and iʿrāb. A muḍāf ilayh is always [majrūr].", x:["length","marfūʿ","tense"]}],
+ cards:["lg-rule-idafa","lg-rule-sifa","lg-fix-1","lg-fix-2","lg-fix-3","lg-fix-4"]},
+
+{id:"lg-plurals", s:"lughah", t:"Having, plurals, pronouns and non-human plurals",
+ why:"Lessons 10–16: how to say “I have,” how plurals work, and the rule that surprises everyone.",
+ teach:[
+  ["Lī vs ʿinda","- Both can mean “I have.”\n- Lī (lām of possession): for what belongs to you and for relations: lī ukhtun wāḥidatun, I have one sister.\n- ʿInda: for things you have with you or can carry: a-ʿindaka qalamun? Do you have a pen?"],
+  ["Plurals","- Two kinds: sound (jamʿ sālim), where the singular stays intact (mudarris → mudarrisūna), and broken (jamʿ mukassar / taksīr), where the form changes (ṭālib → ṭullāb, rajul → rijāl). Broken plurals are learned by hearing (samāʿī), not by rule.\n- A plural is three or more; two is the dual.\n- Feminine sound plural: add -āt (ṭālibāt, mudarrisāt, muslimāt). It works almost always for feminine nouns, not masculine ones.\n- Plural demonstratives: hāʾulāʾi (these) and ulāʾika (those), for both genders."],
+  ["Pronouns","- He / she / they (m.) / they (f.): huwa, hiya, hum, hunna.\n- You: anta (m.), anti (f.), antum (m. pl.), antunna (f. pl.).\n- I / we: anā, naḥnu.\n- Attached -kunna = your (f. pl.): ayna akhūkunna? Where is your brother? (said to women).\n- Past tense plural: dhahabtum (you all went), dhahabnā (we went)."],
+  ["Non-human broken plurals are treated as feminine singular","- A broken plural of things that aren’t people takes hādhihi, tilka, hiya and a feminine singular adjective.\n- Hādhā kitābun jadīdun → hādhihi kutubun jadīdatun, hiya min Baljīkā. Not hāʾulāʾi, not judud, not hum.\n- People keep plural forms: hāʾulāʾi ṭullābun judud; ulāʾika ṭullāb (not tilka ṭullāb)."]
+ ],
+ hook:"Lī for family, ʿinda for things. Things in plural act like “she.”",
+ mcq:[
+  {q:"How do you say “I have a sister” the way class taught?", o:["لِي أُخْتٌ","عِنْدِي أُخْتٌ","أُخْتِي عِنْدِي","لِأُخْتِي"], w:"Lī is for relations; ʿinda for carried possessions."},
+  {q:"How do you say “These are new books”?", o:["هَٰذِهِ كُتُبٌ جَدِيدَةٌ","هَٰؤُلَاءِ كُتُبٌ جَدِيدَةٌ","هَٰذَا كُتُبٌ جَدِيدٌ","هَٰؤُلَاءِ كُتُبٌ جُدُدٌ"], w:"Non-human plural → feminine singular: hādhihi and jadīda."},
+  {q:"“Ayna akhūkunna?” is said to:", o:["A group of women","Two women","One woman","A mixed group"], w:"-kunna is the feminine plural “your.”"},
+  {q:"Which is the feminine plural of ṭāliba?", o:["طَالِبَاتٌ","طُلَّابٌ","طَالِبُونَ","طَلَبَةٌ"], w:"Ṭullāb and ṭalaba are masculine broken plurals; ṭālibūn is masculine sound."}
+ ],
+ cue:[{k:"match", q:"Match the pronoun", pairs:[["هُمْ","They (men)"],["هُنَّ","They (women)"],["أَنْتُمْ","You (men)"],["أَنْتُنَّ","You (women)"],["نَحْنُ","We"]]}],
+ cards:["lg-inda-vs-li","lg-plural-at","lg-damair-plural","lg-nonhuman-plural"]},
+
+/* ================= ṢARF (one per day) ================= */
+{id:"sf-fail", s:"sarf", t:"Ṣarf 1: the doer, and how nouns change",
+ why:"The active participle table is the template for every other derived noun. Learn it once and the rest are pattern swaps.",
+ teach:[
+  ["Five derived nouns (asmāʾ mushtaqqa)","- Ism al-fāʿil (doer), ism al-mafʿūl (one acted on), ism al-ẓarf (time and place), ism al-āla (tool), ism al-tafḍīl (comparative)."],
+  ["Ism al-fāʿil","- The one who does the action of the root: ʿābid (worshipper), sājid, kātib, qāriʾ.\n- Masculine fāʿil, feminine fāʿila (add tāʾ marbūṭa)."],
+  ["Three states and the table (11.3)","- Nouns have three states: rafʿ, naṣb, jarr. Most singular nouns show them on the last vowel: ʿābidun, ʿābidan, ʿābidin.\n- Dual: -āni in rafʿ, -ayni in naṣb and jarr (ʿābidāni, ʿābidayni). The book has a typo here; use these.\n- Sound masculine plural: -ūna (rafʿ), -īna (naṣb/jarr).\n- Sound feminine plural: -ātun (rafʿ), -ātin (naṣb and jarr; two kasras even in naṣb, not a mistake).\n- Broken plural: the form changes (ʿulamāʾ, kutub, masājid)."],
+  ["Prohibition (fiʿl al-nahy)","- Take the muḍāriʿ, add lā al-nāhiya, and put it in jazm: lā tafʿal, lā tafʿalā, lā tafʿalū, lā tafʿalī, lā tafʿalna.\n- The nūn of the “five verbs” drops. Emphatic: lā tafʿalanna."]
+ ],
+ hook:"Āni/ayni, ūna/īna, ātun/ātin: up in rafʿ, down in naṣb and jarr.",
+ mcq:[
+  {q:"ʿābidīna (in naṣb/jarr) is a:", o:["Sound masculine plural","Dual","Sound feminine plural","Broken plural"], w:"-īna is the naṣb/jarr ending of the sound masculine plural; the dual is -ayni."},
+  {q:"“Don’t do (you, feminine singular)” is:", o:["لَا تَفْعَلِي","لَا تَفْعَلِينَ","لَا تَفْعَلْنَ","لَا تَفْعَلِ"], w:"Jazm drops the nūn of tafʿalīna. Lā tafʿalna is feminine plural."},
+  {q:"Which of these is a broken plural?", o:["عُلَمَاءُ","عَالِمُونَ","عَالِمَاتٌ","عَالِمَانِ"], w:"ʿUlamāʾ changes the form of ʿālim."}
+ ],
+ cue:[{k:"cloze", q:"Fill in the endings", t:"Dual: ʿābid[āni] in rafʿ, ʿābid[ayni] in naṣb and jarr. Sound plural: ʿābid[ūna], ʿābid[īna].", x:["ātun","īni","ūni"]}],
+ cards:["sf-l11-fail","sf-l11-states","sf-l11-dual-plural","sf-daily-oral"]},
+
+{id:"sf-tafdil", s:"sarf", t:"Ṣarf 2: the comparative (ism al-tafḍīl)",
+ why:"“Bigger,” “best,” “uppermost”: one pattern each for masculine and feminine.",
+ teach:[
+  ["Patterns","- Masculine: afʿalu (sg.), afʿalāni (dual), afʿalūna (sound pl.), and broken plural afāʿilu. Akbar = bigger.\n- Feminine: fuʿlā (sg.), fuʿlayāni (dual), fuʿlayātun (pl.). Kubrā, ʿulyā, suflā."],
+  ["Shortened forms","- Khayrun (from akhyaru, better/best) and sharrun (from asharru, worse/worst) are shortened through constant use.\n- Used with min for comparison: al-yadu l-ʿulyā khayrun mina l-yadi l-suflā."]
+ ],
+ hook:"Akbar → kubrā. Khayr = akhyar with the front worn off.",
+ mcq:[
+  {q:"What is the feminine of akbar?", o:["كُبْرَى","كَبِيرَةٌ","أَكْبَرَةٌ","كِبَارٌ"], w:"Afʿal → fuʿlā. Kabīra is the plain adjective, kibār a plural."},
+  {q:"Why does khayr look different from the afʿal pattern?", o:["It is a shortened form of akhyar, worn down by constant use","It is a maṣdar, not a comparative","It is a broken plural","It comes from a different root"], w:"Same for sharr from asharr."}
+ ],
+ cue:[{k:"match", q:"Match masculine to feminine", pairs:[["أَكْبَرُ","كُبْرَى"],["أَعْلَى","عُلْيَا"],["أَسْفَلُ","سُفْلَى"]]}],
+ cards:["sf-l15-tafdil"]},
+
+{id:"sf-mafuul", s:"sarf", t:"Ṣarf 3: the one acted on (ism al-mafʿūl)",
+ why:"Same endings as the doer, one new pattern.",
+ teach:[
+  ["Pattern","- Mafʿūl, “that which was done.” Put the three root letters into ma- … -ū-: ḍ-r-b → maḍrūb (struck). Feminine maḍrūba.\n- Endings are exactly like ism al-fāʿil: mafʿūlun, mafʿūlāni, mafʿūlūna; mafʿūlatun…; naṣb mafʿūlan, mafʿūlayni, mafʿūlīna…"],
+  ["Plurals","- Passive participles mostly don’t take broken plurals; they use the sound plurals."]
+ ],
+ hook:"Fāʿil does it; mafʿūl gets it done to it: kātib writes, maktūb is written.",
+ mcq:[
+  {q:"From k-t-b, “that which is written” is:", o:["مَكْتُوبٌ","كَاتِبٌ","مَكْتَبٌ","مِكْتَابٌ"], w:"Kātib = writer, maktab = place, miktāb would be a tool pattern."},
+  {q:"Do passive participles usually take broken plurals?", o:["No, they mostly use sound plurals","Yes, always","Only the feminine does","Only in the jarr case"], w:"Class: passive participles mostly don’t use broken plurals."}
+ ],
+ cue:[{k:"match", q:"Match root to passive participle", pairs:[["ض ر ب","مَضْرُوبٌ"],["ك ت ب","مَكْتُوبٌ"],["ع ب د","مَعْبُودٌ"]]}],
+ cards:["sf-l12-passive"]},
+
+{id:"sf-place", s:"sarf", t:"Ṣarf 4: place, time, tools, and the six verb patterns",
+ why:"Two more derived nouns, then the six Form I patterns (Table 16.1) you have to memorise.",
+ teach:[
+  ["Ism al-ẓarf: time and place","- Where or when the action happens. Patterns mafʿal or mafʿil: masjid (place of prostration), maṭlaʿ (rising), maghrib (setting).\n- No feminine. Dual -āni / -ayni.\n- Broken plural mafāʿil (masājid), which is ghayr munṣarif: one ḍamma in rafʿ, one fatḥa in naṣb and jarr, no tanwīn, no kasra."],
+  ["Ism al-āla: the tool","- The tool used for the action. Three patterns: mifʿal, mifʿala, mifʿāl (miftāḥ = key). A root may use one, two or all three.\n- No real feminine (the tāʾ in mifʿala is part of the pattern). Broken plurals only, ghayr munṣarif.\n- The book calls them short, medium and long; the teacher rejects those labels."],
+  ["Form I: six valid abwāb","- Past patterns: faʿala, faʿila, faʿula. Present: yafʿalu, yafʿilu, yafʿulu. Prefix letters (a-t-y-n) take fatḥa in Form I.\n- 3 × 3 = 9 combinations, but only 6 occur:\n1–3) faʿala with yafʿalu, yafʿilu or yafʿulu.\n4–5) faʿila with yafʿalu or yafʿilu (not yafʿulu).\n6) faʿula with yafʿulu only.\n- The Form I passive present is always yufʿalu."],
+  ["Faʿula verbs (karuma)","- Faʿula / yafʿulu verbs express permanent, built-in qualities: karuma, to be noble.\n- So they are always intransitive (no direct object), and a verb with no object can’t be made passive."]
+ ],
+ hook:"Ma- = place (masjid). Mi- = tool (miftāḥ). Faʿula only goes with yafʿulu.",
+ mcq:[
+  {q:"Miftāḥ (key) is which kind of noun?", o:["Ism al-āla","Ism al-ẓarf","Ism al-mafʿūl","Ism al-tafḍīl"], w:"Mifʿāl is a tool pattern."},
+  {q:"Why is it fī masājida, not fī masājidin?", o:["Mafāʿil is ghayr munṣarif: no tanwīn, and fatḥa stands in for kasra in jarr","Masājid is a sound plural","Fī takes naṣb","It is a dual"], w:"Ghayr munṣarif plurals never take kasra or tanwīn."},
+  {q:"Which combination is NOT a valid Form I bāb?", o:["faʿila / yafʿulu","faʿala / yafʿilu","faʿila / yafʿalu","faʿula / yafʿulu"], w:"Faʿila pairs only with yafʿalu or yafʿilu."},
+  {q:"Why can’t karuma be made passive?", o:["It expresses an inherent quality, so it is intransitive and has no object to become a subject","Because it is a weak verb","Because faʿula verbs have no present tense","Because it is Form II"], w:"No object, no passive."}
+ ],
+ cue:[{k:"match", q:"Match each past pattern to its allowed present tenses", pairs:[["فَعَلَ","يَفْعَلُ / يَفْعِلُ / يَفْعُلُ"],["فَعِلَ","يَفْعَلُ / يَفْعِلُ"],["فَعُلَ","يَفْعُلُ only"]]}],
+ cards:["sf-l13-time-place","sf-l14-ala","sf-form1-six-abwab","sf-karuma-intransitive"]},
+
+/* ================= DAY 5 · FIQH ================= */
+{id:"fq-defs", s:"fiqh", t:"The vocabulary of rulings",
+ why:"Every fiqh answer uses these grades. Getting the boundaries right (once vs habitually, kufr vs sin) is most of the marks.",
+ teach:[
+  ["Ḥadath and najāsa","- Ḥadath: a state of ritual impurity, not physical filth. Minor (aṣghar) is lifted by wuḍūʾ: wind, urine, stool, deep sleep, losing consciousness. Major (akbar) is lifted by ghusl: intercourse, ejaculation, the end of menstruation or post-natal bleeding.\n- Don’t mix it up with ḥadīth (a statement, action or tacit approval of the Prophet ﷺ).\n- Najāsa: physical filth or impurity of a substance."],
+  ["Grades of action (Ḥanafī)","- Farḍ: mandatory, established by definitive proof. Denying it is kufr.\n- Wājib: mandatory, established by probable (ẓannī) proof. Denying it is not kufr. Both farḍ and wājib must be done.\n- Sunna muʾakkada: a strong habit of the Prophet ﷺ that he rarely left. Leaving it habitually is sinful.\n- Mustaḥabb: rewarded if done, no sin if left.\n- Makrūh taḥrīmī: severely disliked, by non-definitive proof. Sinful even if done once.\n- Makrūh tanzīhī: disliked. Sinful only if done habitually; you are rewarded for avoiding it."],
+  ["Sources of law","- Qurʾān, Sunna/ḥadīth, the Companions’ practice, ijmāʿ (consensus), qiyās (analogy), istiḥsān (juristic preference) and ʿurf (custom)."]
+ ],
+ hook:"Definite proof → farḍ. Probable proof → wājib. Taḥrīmī bites once; tanzīhī bites by habit.",
+ mcq:[
+  {q:"What follows from denying a wājib act?", o:["It is not kufr, but leaving the act is sinful","It is kufr, as with a farḍ","It is not kufr, and leaving the act is fine","It is merely makrūh"], w:"Wājib is known by ẓannī proof: denial isn’t kufr, but it must still be done."},
+  {q:"Doing a makrūh taḥrīmī act once:", o:["Is sinful","Is sinful only if it becomes a habit","Carries no sin but loses reward","Is kufr"], w:"Habit is the threshold for tanzīhī, not taḥrīmī."},
+  {q:"How is sunna muʾakkada defined?", o:["A strong habit the Prophet ﷺ rarely left; leaving it habitually is sinful","Something he sometimes left, never sinful to leave","Something he never left, the same as wājib","Something he did only once"], w:"“Rarely left,” not “sometimes.”"},
+  {q:"Ḥadath is:", o:["A state of ritual impurity, lifted by wuḍūʾ or ghusl","Physical filth on the body or clothes","A report of what the Prophet ﷺ said","Anything that breaks the prayer"], w:"Physical filth is najāsa."}
+ ],
+ cue:[{k:"order", q:"Order from most binding to least", items:["Farḍ","Wājib","Sunna muʾakkada","Mustaḥabb"]}],
+ cards:["fq-def-hadath","fq-def-najasah","fq-def-fard-wajib","fq-def-sunnah-mustahabb","fq-def-makruh","fq-sources"]},
+
+{id:"fq-wudu", s:"fiqh", t:"Wuḍūʾ: obligations, sunnas and dislikes",
+ why:"The book’s structure is farāʾiḍ → sunan → mustaḥabbāt → makrūhāt. Learn each list in that order.",
+ teach:[
+  ["Conditions and effect","- Validity: water must reach all the skin of the limbs, and anything blocking water (paint, nail polish, a sticker) must be removed. For medical necessity, wipe over the bandage.\n- Effect: what was forbidden becomes allowed (prayer, touching the muṣḥaf)."],
+  ["Four farāʾiḍ, in order","1) Wash the face: forehead to chin, earlobe to earlobe.\n2) Wash the arms up to and including the elbows.\n3) Wipe a quarter of the head.\n4) Wash the feet up to and including the ankles.\n- Washing the hands to the wrists is a sunna, not the first farḍ."],
+  ["Sunnas","- Niyya, basmala, siwāk, washing the hands, keeping the order, not stopping between limbs, washing three times, starting from the fingertips and toes."],
+  ["Mustaḥabbāt","- Facing the qibla, the duʿāʾs, saying Allah’s name for each limb, the shahādatayn.\n- “Not talking” is not listed as mustaḥabb in the book."],
+  ["Makrūhāt (Ḥanafī)","- Wasting water (isrāf), even at a river.\n- Using too little water (taqtīr), so the limb is barely wet.\n- Splashing or striking the face with water.\n- Talking about worldly matters.\n- Asking someone to help you without need.\n- Stopping and restarting isn’t a separate makrūh; it falls under wasting water."],
+  ["When wuḍūʾ is needed","- Farḍ: for ṣalāh, the prostration of recitation, touching a verse of the Qurʾān (a glove is an attached barrier, so not allowed; a loose cloth is fine).\n- Wājib: for ṭawāf and for touching a book of tafsīr.\n- Mandūb: before touching fiqh books, renewing it for another prayer, to avoid disagreement with other schools, before sleep, after waking, after every sin, after laughing aloud outside prayer."],
+  ["Water","- Any naturally pure water: rain, sea, river, well, melted snow. Even a small amount works if it is pure."]
+ ],
+ beyond:[{text:"The Ḥanafī makrūhāt: wasting, using too little, striking the face with water, worldly talk, seeking help without need.", src:SRC.mak},{text:"The same list in a general fiqh reference.", src:SRC.mak2}],
+ hook:"Face, Arms, Head (¼), Feet. Dislikes: too much, too little, splash, chat, help.",
+ mcq:[
+  {q:"What is the first farḍ of wuḍūʾ?", o:["Washing the face","Washing the hands to the wrists","Making the niyya","Rinsing the mouth"], w:"Hands to wrists is a sunna; niyya is a sunna for Ḥanafīs."},
+  {q:"Without wuḍūʾ, may you touch a muṣḥaf while wearing gloves?", o:["No: gloves are an attached barrier","Yes: any barrier works","Only if you are teaching","Yes, but it is makrūh"], w:"Only a non-attached barrier, like a loose cloth, is allowed."},
+  {q:"Which is makrūh in wuḍūʾ in the Ḥanafī manuals?", o:["Talking about worldly matters","Facing the qibla","Starting from the fingertips","Saying the shahādatayn afterwards"], w:"The others are sunna or mustaḥabb. That’s why “not talking” isn’t a mustaḥabb; talking is the makrūh."},
+  {q:"Stopping partway and restarting a limb falls under:", o:["Wasting water (isrāf), not a separate makrūh","A separate makrūh of its own","An invalidator of wuḍūʾ","A sunna, to make sure the limb is washed"], w:"The instructor’s correction."}
+ ],
+ cue:[{k:"order", q:"Put the four farāʾiḍ in the book’s order", items:["Wash the face","Wash the arms to the elbows","Wipe a quarter of the head","Wash the feet to the ankles"]}],
+ cards:["fq-wudu-faraid","fq-wudu-face","fq-wudu-sunan","fq-wudu-mustahabb","fq-wudu-makruh","fq-wudu-categories","fq-water"]},
+
+{id:"fq-nullifiers", s:"fiqh", t:"What breaks wuḍūʾ",
+ why:"Nine nullifiers, and the edge cases the teacher tested orally.",
+ teach:[
+  ["The nine","1) Anything leaving the two openings, filth or not.\n2) Filth that flows from elsewhere (blood, pus). It must flow; just appearing at the surface doesn’t break wuḍūʾ.\n3) Vomiting a mouthful or more.\n4) Sleep where the seat isn’t firmly planted (lying down, leaning on one side).\n5) Losing consciousness.\n6) Insanity.\n7) Drunkenness.\n8) An adult laughing out loud in a prayer that has rukūʿ and sujūd (not the janāza).\n9) Contact between an erect male organ and the female private part.\n- 4–7 are all loss of awareness: you could have passed wind without knowing."],
+  ["Edge cases","- Sleep test: complete muscle relaxation. If someone pulled away your support, would you fall? Then wuḍūʾ is broken.\n- Dozing in prayer while keeping your posture doesn’t break it; collapsing flat in sujūd breaks both prayer and wuḍūʾ.\n- Laughing aloud in prayer breaks prayer and wuḍūʾ; a suppressed laugh breaks only the prayer; outside prayer it breaks neither.\n- Using the restroom itself (washing hands, the mirror) doesn’t break wuḍūʾ."]
+ ],
+ hook:"Exit, flow, mouthful, sleep, faint, insane, drunk, laugh, contact.",
+ mcq:[
+  {q:"You doze during ṣalāh but keep your posture. Wuḍūʾ is:", o:["Not broken","Broken","Broken only in sujūd","Broken only if you dreamed"], w:"The test is full relaxation, not drowsiness."},
+  {q:"An adult laughs out loud during a janāza prayer. What breaks?", o:["The prayer, but not the wuḍūʾ","Both the prayer and the wuḍūʾ","Only the wuḍūʾ","Neither"], w:"The laughter nullifier applies only to prayers with rukūʿ and sujūd."},
+  {q:"A spot of blood appears on the skin but doesn’t flow. Wuḍūʾ is:", o:["Not broken","Broken","Broken if you can see it","Broken only if it touches clothing"], w:"It must flow."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"Blood breaks wuḍūʾ only if it [flows]. Vomit breaks it if it is a [mouthful]. Laughing aloud breaks it only inside a prayer with rukūʿ and [sujūd].", x:["appears","drop","qiyām"]}],
+ cards:["fq-wudu-nullifiers"]},
+
+{id:"fq-ghusl", s:"fiqh", t:"Ghusl",
+ why:"Three farāʾiḍ, five sunnas, and when ghusl is and isn’t required.",
+ teach:[
+  ["Three farāʾiḍ","1) Rinse the whole mouth once (no gargling needed).\n2) Rinse the nose up to the soft bone, once.\n3) Wash the whole body once, wherever you can without hardship, every hair. Hard spots: navel, ears, elbow and knee creases, between fingers and toes, heels."],
+  ["Five sunnas, in order","1) Niyya.\n2) Wash the hands to the wrists.\n3) Wash the private parts, front and back.\n4) Wash off any filth.\n5) Do wuḍūʾ, then pour water over the whole body three times: head first, then the right side, then the left."],
+  ["When ghusl is farḍ","- Emission of manī with pleasure and force, for any reason (men and women).\n- The head of the male organ disappearing in the front or rear private part, even without emission.\n- The end of menstruation or post-natal bleeding.\n- Sunna ghusls: Friday (for the prayer), the two ʿĪds, entering iḥrām."],
+  ["Not required","- Madhy or wady: wuḍūʾ only.\n- Waking from a dream with no wetness."],
+  ["Water","- The Prophet ﷺ used about one mudd for wuḍūʾ and one ṣāʿ (four mudd, about 3–4 litres) for ghusl."]
+ ],
+ hook:"Mouth, nose, everything. Then: intend, hands, privates, filth, wuḍūʾ, pour ×3.",
+ mcq:[
+  {q:"Madhy comes out. What is required?", o:["Wuḍūʾ only","Ghusl","Nothing","Ghusl only if it came with pleasure"], w:"Madhy and wady need wuḍūʾ by consensus."},
+  {q:"Is gargling one of the farāʾiḍ of ghusl?", o:["No: rinsing the whole mouth once is enough","Yes, three times","Yes, once","Only for men"], w:"Maḍmaḍa means rinsing, not gargling."},
+  {q:"The Jumuʿa ghusl, in the preferred Ḥanafī view, is:", o:["A sunna for the prayer, so you should pray Jumuʿa with that purity","Farḍ for the day","Wājib for anyone attending","Only for those who come sweaty"], w:"It was once obligatory, then became sunna."}
+ ],
+ cue:[{k:"order", q:"Put the sunnas of ghusl in order", items:["Niyya","Wash the hands to the wrists","Wash the private parts","Wash off filth","Wuḍūʾ, then pour water over the body three times"]}],
+ cards:["fq-ghusl-faraid","fq-ghusl-sunan"]},
+
+{id:"fq-tayammum", s:"fiqh", t:"Tayammum, wiping over khuffs, and bandages",
+ why:"The concessions: when water can’t be used, and when you can wipe instead of washing.",
+ teach:[
+  ["Tayammum","- Allowed when water is about one sharʿī (Hāshimī) mile away: 1.86 km, or 1.16 English miles.\n- Extreme cold: water frozen, or so cold it would cause death or illness.\n- Wounds: if less than half the body is wounded, wash the healthy parts and wipe the wounds (or skip what would be harmed). If most of the body is wounded, do tayammum: the majority takes the ruling of the whole.\n- Fear of missing a janāza or ʿĪd prayer allows tayammum, because they have no make-up. Not for Jumuʿa or a farḍ prayer."],
+  ["Wiping over khuffs","- For men and women. Resident: 24 hours (one day and night). Traveller: 72 hours (three days and nights).\n- You don’t have to finish the whole wuḍūʾ before putting them on: washing the feet, putting on the khuffs, then completing wuḍūʾ is valid if no ḥadath happens in between.\n- Sunna: start at the toes with fingers spread and wipe once toward the shin.\n- Ends when the time runs out (unless removing them in severe cold would harm you), or when most of a foot leaves the khuff.\n- Not allowed on ordinary shoes."],
+  ["Bandages and casts (jabīra)","- Wipe over the bandage or cast. If even wiping would cause harm, leave it.\n- No niyya is needed for this."]
+ ],
+ hook:"1.86 km. Majority = whole. 24 h home, 72 h travel. Toes → shin, once.",
+ mcq:[
+  {q:"How long may a traveller wipe over khuffs?", o:["Three days and nights (72 hours)","One day and night (24 hours)","Until he arrives home","A week"], w:"Resident 24 hours, traveller 72."},
+  {q:"Most of someone’s body is wounded. What should he do?", o:["Tayammum, since the majority takes the ruling of the whole","Wash the healthy parts and wipe the wounds","Skip purification altogether","Wipe over the whole body with water"], w:"Under half wounded: wash and wipe. Majority wounded: tayammum."},
+  {q:"Does fear of missing Jumuʿa allow tayammum?", o:["No: Jumuʿa has a replacement (ẓuhr); janāza and ʿĪd don’t","Yes, like janāza and ʿĪd","Only for travellers","Only if the imam allows it"], w:"The concession is for prayers with no make-up."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"A resident may wipe for [24] hours and a traveller for [72]. Wipe from the [toes] toward the shin, once.", x:["48","heel","ankle"]}],
+ cards:["fq-tayammum","fq-khuffayn","fq-jabirah"]},
+
+{id:"fq-hayd", s:"fiqh", t:"Ḥayḍ, nifās, istiḥāḍa and the excused person",
+ why:"The last chapter of purification: durations, what is forbidden, and the maʿdhūr.",
+ teach:[
+  ["Forbidden during ḥayḍ and nifās","- Prayer (not made up), fasting (must be made up), intercourse, entering a masjid (courtyards, washrooms and non-masjid halls aren’t included), reciting or touching the Qurʾān."],
+  ["Durations","- Minimum purity between periods (ṭuhr): 15 days (360 hours). Bleeding within those 15 days is istiḥāḍa.\n- Maximum nifās: 40 days. Bleeding after that is istiḥāḍa. Nifās has the same rulings as ḥayḍ."],
+  ["Istiḥāḍa","- Irregular bleeding: during pregnancy, during delivery before most of the baby is out, past 40 days of nifās, or beyond the usual habit and the maximum.\n- It is treated like a continuous nosebleed: she prays and fasts."],
+  ["The maʿdhūr","- Someone with a constant condition: urine, diarrhoea, wind or continuous bleeding.\n- One wuḍūʾ per prayer time covers that condition. If a different nullifier happens, wuḍūʾ must be renewed."]
+ ],
+ hook:"15 days clean minimum, 40 days nifās maximum. Prayers dropped, fasts made up.",
+ mcq:[
+  {q:"Prayers missed during ḥayḍ are:", o:["Not made up, while missed fasts are","Made up, like fasts","Made up only if fewer than ten","Made up at half the number"], w:"Prayer is not made up; fasting is."},
+  {q:"Bleeding starts 10 days after the last period ended. It is:", o:["Istiḥāḍa, since minimum purity is 15 days","A new ḥayḍ","Nifās","Ḥayḍ, if it lasts three days"], w:"Ṭuhr is at least 15 days."},
+  {q:"A maʿdhūr with constant drops of urine passes wind. She must:", o:["Renew wuḍūʾ, since a different nullifier occurred","Do nothing until the next prayer time","Do ghusl","Pray without wuḍūʾ"], w:"The excuse only covers the condition she has."}
+ ],
+ cue:[{k:"cloze", q:"Fill the gaps", t:"Minimum purity between periods is [15] days. Maximum nifās is [40] days. Missed [fasts] must be made up.", x:["10","60","prayers"]}],
+ cards:["fq-hayd-nifas-madhur"]}
+];
+
+/* Lesson-level clip fill: each lesson also plays its cards' clips. */
+window.LESSON_DAYS = [
+  {n:1, lessons:["aq-terms","aq-names","aq-sects","aq-unique","aq-huduth","aq-tamanu","sf-fail"]},
+  {n:2, lessons:["aq-objections","aq-time","aq-attrs","aq-qadar","aq-args","aq-evil","aq-prophethood","sf-tafdil"]},
+  {n:3, lessons:["zad-niyyah","zad-nasiha","zad-mahabba","zad-dua","zad-majalis","zad-khamr","zad-dunya","zad-salam","sf-mafuul"]},
+  {n:4, lessons:["lg-this","lg-sentence","lg-idafa","lg-plurals","sf-place"]},
+  {n:5, lessons:["fq-defs","fq-wudu","fq-nullifiers","fq-ghusl","fq-tayammum","fq-hayd"]}
+];
+
+/* New cards and fuller answers where class left a gap (marked beyond class). */
+window.CARD_PATCH = {
+  "aq-mutazilah-beliefs": {prompt:"List three beliefs of the Muʿtazila, and explain where their name comes from.",
+    answer:"1) The Qurʾān is created: they denied eternal attributes distinct from Allah’s essence, so His speech must be created.\n2) Humans create their own acts (absolute free will, the Qadariyya position): predetermining sins and then punishing them would be unjust.\n3) A grave sinner is in a position between belief and disbelief (al-manzila bayna al-manzilatayn), and if he dies unrepentant he stays in Hell forever.\n- Also: they denied that Allah will be seen in the Hereafter.\n- Name: from iʿtazala, “withdrew”: Wāṣil ibn ʿAṭāʾ withdrew from al-Ḥasan al-Baṣrī’s circle over the grave sinner.\n- They did NOT hold the universe to be co-eternal; that was the philosophers’ view.",
+    markPoints:[{text:"The Qurʾān is created",marks:2},{text:"Humans create their own acts / absolute free will",marks:2},{text:"Grave sinner between belief and disbelief (or: no beatific vision)",marks:1}], flags:["beyond"], flagNote:"Beliefs 1–2 are from class; belief 3 and the name’s origin are from outside reading (see the lesson)."},
+  "aq-infinite-regress": {prompt:"Explain the problem of infinite regress.",
+    answer:"- Infinite regress (tasalsul): a chain of causes where each depends on an earlier one, with no first.\n1) Nothing would get started: if every link only passes on existence it received, and none has it on its own, nothing would ever receive existence (the borrowed-book line).\n2) The present could never arrive: an actually infinite past would have to be completed to reach today, and an infinite series can’t be completed. Today has arrived, so the past is finite.\n- So the chain must end in an uncaused first cause, the Necessary Existent, which is why the cosmological argument works.",
+    markPoints:[{text:"Definition: an endless chain of dependent causes with no first",marks:3},{text:"Why it fails: no link would ever receive existence",marks:3},{text:"Why it fails: an infinite past can’t be completed to reach now",marks:2},{text:"Conclusion: the chain ends in a necessary, uncaused cause",marks:2}], flags:["beyond"], flagNote:"Not covered in the Nov notes; explained from al-Ghazālī’s argument (see the lesson for sources)."},
+  "aq-tamanu": {answer:"Definition: tamānuʿ = mutual hindrance. The proof that if there were two gods with full will and power, their wills could conflict, and every outcome is either impossible or shows only one is God (rooted in Anbiyāʾ 21:22).\nSuppose one wills a body to move, the other wills it still:\n1) Both wills happen → it moves and is still at once: a contradiction, impossible.\n2) Neither happens → both were blocked, so neither is all-powerful, so neither is God.\n3) One happens → the other was overpowered, so he isn’t God; the one whose will prevails is the only God.\n- If they “always agree,” each will is restricted by the other, and a restricted will isn’t divine.",
+    markPoints:[{text:"Definition of tamānuʿ (mutual hindrance of two wills) and its root in 21:22",marks:3},{text:"Both happen → contradiction, impossible",marks:4},{text:"Neither happens → neither is all-powerful, so neither is God",marks:4},{text:"One prevails → the other isn’t God; only one God",marks:4}], flags:["beyond"], flagNote:"The definition is from outside reading; the three outcomes and the 11/25 recap are from class."},
+  "aq-infinite-universes": {answer:"1) Origination: the series still needs a point of origin. An actually infinite past can’t be completed to reach now, so the chain had a start.\n2) Contingency: every universe in the series is dependent, and a collection of dependent things is itself dependent, so the whole series still needs an explanation outside it (an endless train of carriages still needs an engine).",
+    markPoints:[{text:"First response, explained: a point of origin is required",marks:2},{text:"Second response, explained: the whole series is contingent and needs an outside cause",marks:3}], flags:["beyond"], flagNote:"The second response is the standard contingency reply, from outside reading."},
+  "zad-h1-niyyah": {answer:"- Niyya: the heart’s resolve or purpose behind an act. Its place is the heart, not the tongue.\n- It does two jobs: it separates worship from habit and one worship from another (validity), and it separates whom the act is for (acceptance).\n- Acceptance: an act done for Allah is accepted; one done for show is not.\n- Valuation: the reward follows the intention, so the same act can be worth a great deal or nothing.",
+    markPoints:[{text:"Definition: the heart’s purpose/resolve behind an act",marks:2},{text:"Role in acceptance: sorts worship from habit and for whom the act is",marks:2},{text:"Role in valuation: reward follows the intention",marks:1}], flags:["beyond"], flagNote:"From Ibn Rajab’s and the Zād commentary’s explanation (see the lesson)."},
+  "zad-h1-ikhlas": {answer:"- Niyya is the purpose behind an act. Ikhlāṣ is that purpose being for Allah alone (sincerity for His pleasure).\n- They are not identical: you can have a niyya without ikhlāṣ, e.g. praying to be seen still has an intention, just the wrong one.\n- Ikhlāṣ is the quality of the niyya.",
+    markPoints:[{text:"They are related but not identical",marks:2},{text:"Niyya = purpose; ikhlāṣ = that purpose being for Allah alone",marks:2}], flags:["beyond"], flagNote:"The distinction follows Ibn Rajab’s two senses of niyya."},
+  "zad-h1-two-meanings": {answer:"1) “Actions are VALID only by intentions” (Shāfiʿī): wuḍūʾ without niyya is invalid.\n2) “Actions are REWARDED by intentions” (Ḥanafī): wuḍūʾ without niyya still purifies but isn’t rewarded as worship; niyya is a condition in pure acts of worship like ṣalāh and fasting.\n- The jurists differed on what word is implied: validity or reward.",
+    markPoints:[{text:"Shāfiʿī: intention is a condition for validity",marks:3},{text:"Ḥanafī: intention is a condition for reward (wuḍūʾ still valid without it)",marks:3}], flags:["beyond"], flagNote:"The Ḥanafī position on wuḍūʾ without niyya matches the kit’s fiqh card on jabīra."},
+  "zad-h1-umm-qays": {answer:"- A man reportedly emigrated to Madīna to marry a woman named Umm Qays, and became known as “Muhājir Umm Qays.”\n- His story matches the clause “or a woman he would marry.”\n- But ḥadīth scholars don’t accept that the ḥadīth was said because of him. It is a general statement, and his story is one example of it.",
+    markPoints:[{text:"Who he was: emigrated to marry Umm Qays",marks:1},{text:"The link: his case fits “a woman he would marry”",marks:2},{text:"Not the cause (sabab) of the ḥadīth; it is general",marks:2}], flags:["beyond"], flagNote:"From the Zād commentary."},
+  "zad-h2-types": {answer:"1) To Allah: true belief in Him and His attributes, sincere worship, obedience, gratitude.\n2) To His Book: believe it is His word, recite it properly, act on it, defend it.\n3) To His Messenger ﷺ: affirm his prophethood, follow his Sunna, love and honour him and his family.\n4) To the leaders: political leaders (support in right, obey in good, advise politely) and scholars (accept their correct teaching, think well of them).\n5) To common Muslims: teach, guide, help, protect, and want for them what you want for yourself.",
+    markPoints:[{text:"To Allah: belief, sincere worship, obedience",marks:1},{text:"To His Book: believe, recite, act on it",marks:1},{text:"To the Messenger ﷺ: affirm, follow, honour",marks:1},{text:"To common Muslims: guide, help, protect",marks:1},{text:"Leaders = political leaders and scholars, with what each is owed",marks:1}], flags:["beyond"], flagNote:"Details from the Zād commentary and Ibn Bāz’s explanation."},
+  "zad-h3-meanings": {answer:"- Context: a man asked, “When is the Hour?” The Prophet ﷺ asked, “What have you prepared for it?” He said he hadn’t prepared much prayer, fasting or charity, but he loved Allah and His Messenger. “You are with those you love.” (al-Bukhārī)\n1) Glad tidings: love of the righteous raises you to them in the Hereafter even if your deeds fall short (al-Nisāʾ 4:69).\n2) Warning: admiring wrongdoers can gather you with them.\n3) In this life you become like those you love, so choose friends carefully.",
+    markPoints:[{text:"Glad tidings: with the righteous you love",marks:2},{text:"Warning: gathered with the wrongdoers you admire",marks:2},{text:"Choose your company; you become like those you love",marks:2}], flags:["beyond"], flagNote:"Context from Ṣaḥīḥ al-Bukhārī; meanings from the Zād commentary."},
+  "fq-wudu-makruh": {answer:"Ḥanafī makrūhāt of wuḍūʾ:\n1) Wasting water (isrāf), even at a river.\n2) Using too little water (taqtīr).\n3) Splashing or striking the face with water.\n4) Talking about worldly matters.\n5) Asking someone to help without need.\n- Stopping and restarting isn’t a separate makrūh; it falls under isrāf.",
+    markPoints:[{text:"Isrāf (wasting water)",marks:2},{text:"Taqtīr (too little water)",marks:2},{text:"Striking the face with water; worldly talk; help without need",marks:4},{text:"Stopping and restarting falls under isrāf, not a separate item",marks:2}], flags:["beyond"], flagNote:"Items 2–5 are from the Ḥanafī manuals (Marāqī al-Falāḥ), not the class notes. Check them against your copy of Ascent to Felicity."},
+  "zad-dua": {id:"zad-dua", subject:"zad", type:"recite", title:"Supplication is the marrow of worship", prompt:"Recite the ḥadīth about duʿāʾ and give its meaning.", answer:"“Al-duʿāʾu mukhkhu l-ʿibāda”: supplication is the marrow (essence) of worship. Mukhkh is bone marrow, the living core.", markPoints:[{text:"Recite: al-duʿāʾu mukhkhu l-ʿibāda",marks:2},{text:"Meaning: the essence/core of worship",marks:1}], marks:3, sources:["Class 11/17 memorisation test","Zād al-Ṭālibīn"], flags:[], flagNote:"", arabic:"الدُّعَاءُ مُخُّ الْعِبَادَةِ", arabicNote:"Standard vocalisation; confirm against Zād al-Ṭālibīn.", words:["الدُّعَاءُ","مُخُّ","الْعِبَادَةِ"], exam:"post", weak:false, examples:[], takeaway:"Duʿāʾ is the marrow, the living core, of worship."},
+  "zad-anat": {id:"zad-anat", subject:"zad", type:"recite", title:"Calm is from Allah, haste from Shayṭān", prompt:"Recite the ḥadīth about deliberateness and haste and give its meaning.", answer:"“Al-anātu mina llāhi wa l-ʿajalatu mina l-shayṭān”: deliberateness and calm are from Allah, and haste is from Shayṭān.", markPoints:[{text:"Recite the Arabic",marks:2},{text:"Meaning: calm from Allah, haste from Shayṭān",marks:1}], marks:3, sources:["Class 11/17 memorisation test","Zād al-Ṭālibīn"], flags:[], flagNote:"", arabic:"الْأَنَاةُ مِنَ اللَّهِ وَالْعَجَلَةُ مِنَ الشَّيْطَانِ", arabicNote:"Standard vocalisation; confirm against Zād al-Ṭālibīn.", words:["الْأَنَاةُ","مِنَ","اللَّهِ","وَالْعَجَلَةُ","مِنَ","الشَّيْطَانِ"], exam:"post", weak:false, examples:[], takeaway:"Calm is from Allah; haste is from Shayṭān."}
+};
+
+/* Cleaner model answers: the material itself, without Assessment I scoring talk. */
+Object.assign(window.CARD_PATCH, {
+  "aq-deviant-sects": {answer:"Muʿtazila, Khawārij and Jabriyya. Spell it Khawārij."},
+  "aq-huduth-argument": {answer:"1) Whatever begins to exist has a cause that brings it into existence. Reason: nothing that didn’t exist can give itself existence.\n2) The universe began to exist. Reason: it is made of changing things, and an endless past is impossible (infinite regress).\n3) Therefore the universe has a Creator.\n- Each premise needs its reason, and premise 2 is what lets you reach the conclusion.", flagNote:""},
+  "fq-def-hadath": {answer:"Ḥadath is a state of ritual impurity, not physical filth. Two types:\n- Al-ḥadath al-aṣghar (minor): lifted by wuḍūʾ. Causes include passing wind, urine or stool, deep sleep, losing consciousness.\n- Al-ḥadath al-akbar (major): lifted by ghusl. Causes: intercourse, ejaculation, the end of menstruation or post-natal bleeding.\n- Don’t confuse it with ḥadīth (a statement, action or tacit approval of the Prophet ﷺ).", flagNote:""},
+  "fq-def-najasah": {answer:"Najāsa is physical filth: an impure substance, as opposed to ḥadath, which is a state.", flags:[], flagNote:""},
+  "fq-def-fard-wajib": {answer:"Farḍ: mandatory, known by definitive proof; denying it is kufr. Wājib: mandatory, known by probable (ẓannī) proof; denying it is not kufr. Both must be done."},
+  "fq-wudu-faraid": {answer:"1) Wash the face (forehead to chin, earlobe to earlobe).\n2) Wash the arms up to and including the elbows.\n3) Wipe a quarter of the head.\n4) Wash the feet up to and including the ankles.\n- Washing the hands to the wrists is a sunna, not the first farḍ."},
+  "fq-wudu-face": {answer:"Forehead to chin, and earlobe to earlobe."},
+  "fq-wudu-sunan": {answer:"Niyya, basmala, siwāk, washing the hands to the wrists, keeping the order, not stopping between limbs, washing each limb three times, and starting from the tips of the fingers and toes.", flagNote:"Confirm the full list and order against the book."},
+  "fq-wudu-mustahabb": {answer:"Facing the qibla, saying the duʿāʾs, saying Allah’s name for each limb, and the shahādatayn. “Not talking” is not a mustaḥabb in the book; worldly talk is listed among the makrūhāt."},
+  "fq-sources": {answer:"Qurʾān, Sunna (ḥadīth), the practice of the Companions, ijmāʿ (consensus), qiyās (analogy), istiḥsān (juristic preference) and ʿurf (custom).", flagNote:"Confirm the book’s order."},
+  "fq-water": {answer:"Any natural, pure water: rain, sea, river, well, melted snow. Flowing water, or a body large enough that ripples don’t reach the other side, is fine, and even a small amount can be used as long as it is pure."},
+  "lg-a1-house": {answer:"This is a big house. Bayt has no al-, so it is the predicate: “This is a…,” not “this house…”."},
+  "lg-a6-madrasa": {answer:"That school is far. Al-madrasa has al-, so tilka l-madrasatu is one phrase (“that school”) and baʿīdatun is the predicate.", flags:[], flagNote:""},
+  "lg-hadha-kitab": {answer:"Hādhā kitābun: “This is a book,” a complete nominal sentence (mubtadaʾ + khabar). Hādhā l-kitābu: “this book…,” a phrase that still needs a khabar."},
+  "lg-rule-mubtada": {answer:"- Mubtadaʾ: the subject, what the sentence is about.\n- Khabar: the predicate, the information about the subject.\n- Two complete nominal sentences: al-baytu kabīrun; hādhā ṭālibun.\nIdentifications:\n1) al-baytu = mubtadaʾ, kabīrun = khabar.\n2) hādhā = mubtadaʾ (not ṭālib), ṭālibun = khabar.\n3) al-mudarrisu = mubtadaʾ, fī l-masjidi = khabar."},
+  "lg-def-nakira": {answer:"Maʿrifa (definite): usually has al- (al-kitābu); proper names and pronouns are definite too. Nakira (indefinite): no al-, usually tanwīn (kitābun). A ḍamma alone doesn’t make a noun definite."},
+  "lg-shamsiyya": {answer:"Sun letters: the lām of al- isn’t pronounced; it merges into the next letter. Moon letters: the lām is pronounced. Lām itself is a sun letter.\n- Sun: ت ث د ذ ر ز س ش ص ض ط ظ ل ن\n- Moon: ا ب ج ح خ ع غ ف ق ك م ه و ي"},
+  "lg-fix-1": {answer:"هَٰذِهِ سَيَّارَةٌ. Sayyāra is feminine, so the demonstrative must be hādhihi. Adding al- is not the fix."},
+  "lg-fix-2": {answer:"هَٰذَا بَيْتٌ. Bayt is masculine, so the demonstrative is hādhā."},
+  "lg-fix-3": {answer:"كِتَابُ الطَّالِبِ جَدِيدٌ. Al-ṭālib is the muḍāf ilayh, so it is majrūr: a kasra on the bāʾ."},
+  "lg-fix-4": {answer:"هَٰذَا الْبَيْتُ كَبِيرٌ. Bayt is masculine, so its khabar kabīr must be masculine too."},
+  "zad-h1-recite": {answer:"Actions are only by intentions, and a person has only what he intended. Whoever’s hijra was to Allah and His Messenger, his hijra is to Allah and His Messenger. Whoever’s hijra was to some worldly gain he would get, or a woman he would marry, his hijra is to what he migrated for.\n- Hijra means emigration / migration, not pilgrimage (that would be ḥajj).", flags:["uncertain"], flagNote:"Confirm the vowels against Zād al-Ṭālibīn."},
+  "zad-h3-recite": {answer:"A person is with whom he loves. Use “he,” not “they.”"}
+});
 </script>
 <script>
 {
-const K = window.AALIM_KIT, PK = K.meta.progressKey;
+const K = window.AALIM_KIT, PK = K.meta.progressKey, LS = window.LESSONS, REC = window.REC;
+for (const [id, p] of Object.entries(window.CARD_PATCH)) { const c = K.cards.find(x => x.id === id); if (c) Object.assign(c, p); else K.cards.push(p); }
 const ORDER = ["aqida","zad","lughah","sarf","fiqh"];
 const byId = Object.fromEntries(K.cards.map(c => [c.id, c]));
 const IDS = ORDER.flatMap(s => K.cards.filter(c => c.subject === s).map(c => c.id));
+const LID = Object.fromEntries(LS.map(l => [l.id, l]));
 const LET = {aqida:"ع",zad:"ز",lughah:"ل",sarf:"ص",fiqh:"ف"};
 const THEMES = [["auto","Auto","conic-gradient(#c084fc,#0ea5e9,#3b82f6,#f59e0b,#a855f7,#818cf8,#c084fc)"],["dawn","Dawn","#f3c4e8"],["morning","Morning","#0ea5e9"],["afternoon","Afternoon","#3b82f6"],["golden-hour","Golden hour","#f59e0b"],["dusk","Dusk","#2d1b4e"],["night","Night","#0d0f1a"]];
-const STEPS = {learn:"Learn → Understand",flash:"Master: flashcards",review:"Missed-card review",sarf:"Daily Ṣarf drill",write:"Write-out on paper",test:"Timed mixed practice"};
+const STEPS = {flash:"Day flashcards", review:"Missed-card review", sarf:"Ṣarf review", write:"Write-out on paper", test:"Timed mixed practice"};
+const DAYS = K.studyPlan.days.map(d => { const ld = window.LESSON_DAYS.find(x => x.n === d.n); return Object.assign({}, d, {lessons: ld ? ld.lessons : [], steps: ld ? [...ld.lessons, ...(d.n === 5 ? ["sarf"] : []), "flash", "review"] : d.steps.filter(s => s !== "sarf")}); });
+const DAYTXT = {1:"Foundations: the vocabulary of proofs, the sects, Allah’s uniqueness, the proof from origination and tamānuʿ.",2:"Objections, Allah and time, the twenty attributes, qadar, the problem of evil and the start of prophethood.",3:"All the Zād aḥādīth: text, meaning and commentary.",4:"Reading sentences correctly, iḍāfa and ṣifa, plurals and pronouns, plus derived nouns and verb patterns.",5:"Purification from start to finish, then a Ṣarf review.",6:"Write answers on paper, then tick the points you actually wrote. Weakest cards come first.",7:"A timed mix of questions and written recall across all five subjects. The clock pauses if you leave the tab."};
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const mmss = s => { s = Math.max(0, Math.round(s || 0)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = String(s%60).padStart(2,"0"); return h ? `${h}:${String(m).padStart(2,"0")}:${x}` : `${m}:${x}`; };
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const EXAM = /(scored|Assessment I|feedback|you wrote|your paper|instructor wrote|please review|marked insufficient|struck off|cost marks|\b\d+(\.\d+)?\/\d+\b)/i;
+const cleanPrompt = p => String(p).replace(/\s*\((This was )?Assessment I[^)]*\)/g, "").replace(/\s*\([^)]*\b\d+(\.\d+)?\/\d+[^)]*\)/g, "").replace(/\s*\(Commentary is 70% of the Zād marks\.\)/, "");
 
 /* ---------- progress (localStorage only, per device) ---------- */
 let P;
 try { P = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { P = {}; }
-P.c ||= {}; P.d ||= {}; P.r ||= {}; P.s = Object.assign({theme:"auto", z:1, hc:false, focus:false, spd:1}, P.s);
+P.c ||= {}; P.d ||= {}; P.r ||= {}; P.l ||= {}; P.q ||= {}; P.s = Object.assign({theme:"auto", z:1, hc:false, focus:false, spd:1}, P.s);
 const save = () => { try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} };
 const st = id => P.c[id] || (P.c[id] = {});
 const stage = id => { const s = P.c[id]; if (!s) return 0; if (s.n >= 2 && s.l >= .8) return 3; if (s.n >= 1) return 2; return s.seen ? 1 : 0; };
 const isMissed = id => { const s = P.c[id]; return !!(s && s.n && s.l < .8); };
 const STG = ["New","Learned","Understood","Mastered"];
 const total = c => c.markPoints.reduce((a, m) => a + m.marks, 0) || c.marks || 1;
+const lp = id => P.l[id] || (P.l[id] = {});
 function grade(id, got, of) { const s = st(id); s.n = (s.n || 0) + 1; s.l = got / of; s.best = Math.max(s.best || 0, s.l); s.seen = 1; s.t = Date.now(); save(); }
 
 /* ---------- display prefs ---------- */
@@ -6007,7 +6759,7 @@ function rose() {
   return `<svg class="rose" viewBox="0 0 300 300" aria-hidden="true"><defs><radialGradient id="rg"><stop offset="0" style="stop-color:var(--ds-accent)"/><stop offset="1" style="stop-color:var(--ds-accent-hover)"/></radialGradient></defs><circle cx="150" cy="150" r="146" fill="none" stroke="currentColor" stroke-opacity=".2"/>${sq}${st8}<circle cx="150" cy="150" r="30" fill="var(--ds-surface-raised)" stroke="currentColor" stroke-opacity=".5"/><text x="150" y="166" text-anchor="middle" font-size="44" fill="currentColor" style="font-family:var(--ak-arabic)">ع</text></svg>`;
 }
 
-/* ---------- card content ---------- */
+/* ---------- text + card content ---------- */
 function fmt(t) {
   let h = "", list = null;
   const close = () => { if (list) { h += `</${list}>`; list = null; } };
@@ -6016,13 +6768,9 @@ function fmt(t) {
     ln = ln.trim(); let m;
     if (!ln) { close(); continue; }
     if ((m = ln.match(/^[-•] (.*)/))) { open("ul"); h += `<li>${esc(m[1])}</li>`; }
-    else if ((m = ln.match(/^(\d+)[).] (.*)/))) { open("ol"); h += `<li value="${m[1]}">${esc(m[2])}</li>`; }
+    else if ((m = ln.match(/^(\d+)(?:–\d+)?[).] (.*)/))) { open("ol"); h += `<li value="${m[1]}">${esc(m[2])}</li>`; }
     else if (ln.endsWith(":") && ln.length < 70) { close(); h += `<h4>${esc(ln.slice(0, -1))}</h4>`; }
-    else {
-      const parts = ln.length > 190 ? ln.split(/(?<=[a-z\)”.]\.|”|\))\s+(?=[A-Z“])/) : [ln];
-      if (parts.length > 2) { open("ul"); h += parts.map(p => `<li>${esc(p)}</li>`).join(""); close(); }
-      else { close(); h += `<p>${esc(ln)}</p>`; }
-    }
+    else { close(); h += `<p>${esc(ln)}</p>`; }
   }
   close(); return h;
 }
@@ -6036,55 +6784,119 @@ function examples(c) {
   if (!c.examples || !c.examples.length) return "";
   return `<div class="exs">${c.examples.map(e => { let a, n; if (typeof e === "string") [a, n] = e.split(" — "); else ({arabic: a, note: n} = e); return `<div class="ex"><span class="ar" lang="ar">${esc(a)}</span>${n ? `<small>${esc(n)}</small>` : ""}</div>`; }).join("")}</div>`;
 }
-const head = (c, extra = "") => `${banner(c.subject, 64)}<div class="in"><div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center"><span class="tag">${esc(K.subjects[c.subject].short)}</span>${c.weak ? '<span class="tag" style="--sc:var(--ds-text-secondary);--sc2:var(--ds-text-secondary)">Assessment I weak spot</span>' : ""}<span class="stg">${STG[stage(c.id)]} · ${total(c)} marks</span></div>${extra}`;
-const flagBox = c => c.flagNote ? `<div class="flag"><b>${esc((c.flags[0] || "note").replace("-", " "))}:</b> ${esc(c.flagNote)}</div>` : "";
+const subjHead = (sid, extra = "") => `${banner(sid, 64)}<div class="in"><div class="lhead"><span class="tag">${esc(K.subjects[sid].short)}</span>${extra}</div>`;
+const head = (c, extra = "") => subjHead(c.subject, `<span class="stg">${STG[stage(c.id)]} · ${total(c)} marks</span>`) + extra;
+const flagBox = c => {
+  if (!c.flagNote || EXAM.test(c.flagNote)) return "";
+  const lab = (c.flags || []).includes("beyond") ? "Beyond class" : (c.flags[0] || "note").replace("-", " ");
+  return `<div class="flag"><b>${esc(lab)}:</b> ${esc(c.flagNote)}</div>`;
+};
 const take = c => `<div class="take"><small>Core takeaway</small>${esc(c.takeaway)}</div>`;
+const tip = m => m.tip && !EXAM.test(m.tip) ? `<em>${esc(m.tip)}</em>` : "";
 function body(c, check) {
   const mps = c.markPoints.map((m, i) => check
-    ? `<label class="mp"><input type="checkbox" data-i="${i}" data-m="${m.marks}"><span>${esc(m.text)}${m.tip ? `<em>${esc(m.tip)}</em>` : ""}</span><b>${m.marks} mk</b></label>`
-    : `<li class="mp"><span style="width:22px;text-align:center;font-weight:700">${i + 1}</span><span>${esc(m.text)}${m.tip ? `<em>${esc(m.tip)}</em>` : ""}</span><b>${m.marks} mk</b></li>`).join("");
-  return `${take(c)}<div class="ans">${fmt(c.answer)}</div>${arabic(c)}${examples(c)}${player(c)}<div><h4 style="margin:0 0 .4rem;font-size:.9rem;color:var(--ds-text-secondary)">${check ? "Tick the mark points you actually said or wrote" : "Mark points"}</h4>${check ? `<div class="mps">${mps}</div>` : `<ul class="mps">${mps}</ul>`}</div>${flagBox(c)}<div class="src">Sources: ${esc(c.sources.join(" · "))}</div>`;
+    ? `<label class="mp"><input type="checkbox" data-i="${i}" data-m="${m.marks}"><span>${esc(m.text)}${tip(m)}</span><b>${m.marks} mk</b></label>`
+    : `<li class="mp"><span style="width:22px;text-align:center;font-weight:700">${i + 1}</span><span>${esc(m.text)}${tip(m)}</span><b>${m.marks} mk</b></li>`).join("");
+  return `${take(c)}<div class="ans">${fmt(c.answer)}</div>${arabic(c)}${examples(c)}${cardClip(c)}<div><h4 style="margin:0 0 .4rem;font-size:.9rem;color:var(--ds-text-secondary)">${check ? "Tick what you actually said or wrote" : "A complete answer includes"}</h4>${check ? `<div class="mps">${mps}</div>` : `<ul class="mps">${mps}</ul>`}</div>${flagBox(c)}<div class="src">Sources: ${esc(c.sources.join(" · "))}</div>`;
 }
 
-/* ---------- voice-note player ---------- */
+/* ---------- in-kit player: streams the full class recording from Drive, only the excerpt ---------- */
 const ICON = {play: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>', pause: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>'};
-const audio = new Audio(); audio.preload = "metadata"; let cur = null;
+const audio = new Audio(); audio.preload = "none"; let cur = null;
+const dURL = id => `https://drive.google.com/uc?export=download&confirm=t&id=${encodeURIComponent(id)}`;
+function clipOfCard(c) { const l = c.listen; if (!l) return null; const d = (l.label.match(/Class (\d+\/\d+)/) || [])[1]; return d && REC[d] ? {d, a: l.start, b: l.end, l: l.label} : null; }
 function bars(id) { let x = [...id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7); return Array.from({length: 42}, () => { x = (x * 1103515245 + 12345) >>> 0; return `<i style="height:${22 + (x >>> 8) % 78}%"></i>`; }).join(""); }
-function player(c) {
-  const l = c.listen; if (!l) return "";
-  const id = l.clipDriveId || l.driveId, b = bars(id);
-  return `<div class="vn" data-id="${esc(id)}" data-est="0"><button class="vn-play" aria-label="Play teacher clip">${ICON.play}</button><div><div class="vn-wave" role="slider" tabindex="0" aria-label="Seek clip" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="vn-bars">${b}</div><div class="vn-bars on">${b}</div><span class="vn-dot"></span></div><div class="vn-meta"><span class="vn-time">0:00 / –:––</span><span class="vn-spd" role="group" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r => `<button data-r="${r}" aria-pressed="${r === P.s.spd}">${r}×</button>`).join("")}</span></div><div class="vn-lbl">Teacher excerpt · from ${esc(l.label)}</div></div></div>`;
+function player(k) {
+  if (!k || !REC[k.d]) return "";
+  const b = bars(k.d + k.a), dur = k.b - k.a;
+  return `<div class="vn" data-rec="${esc(REC[k.d])}" data-a="${k.a}" data-b="${k.b}"><button class="vn-play" aria-label="Play teacher excerpt">${ICON.play}</button><div><div class="vn-wave" role="slider" tabindex="0" aria-label="Seek within excerpt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="vn-bars">${b}</div><div class="vn-bars on">${b}</div><span class="vn-dot"></span></div><div class="vn-meta"><span class="vn-time">0:00 / ${mmss(dur)}</span><span class="vn-spd" role="group" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r => `<button data-r="${r}" aria-pressed="${r === P.s.spd}">${r}×</button>`).join("")}</span></div><div class="vn-lbl">${esc(k.l)} · from ${mmss(k.a)} in the class recording</div></div></div>`;
 }
-const durOf = el => isFinite(audio.duration) && cur === el ? audio.duration : +el.dataset.est;
+const cardClip = c => player(clipOfCard(c));
+const rel = el => cur === el ? Math.min(+el.dataset.b - +el.dataset.a, Math.max(0, audio.currentTime - +el.dataset.a)) : 0;
 function paint(el) {
-  const d = durOf(el), t = cur === el ? audio.currentTime : 0, p = d ? Math.min(100, t / d * 100) : 0;
+  const d = +el.dataset.b - +el.dataset.a, t = rel(el), p = d ? Math.min(100, t / d * 100) : 0, on = cur === el && !audio.paused;
   el.querySelector(".vn-bars.on").style.clipPath = `inset(0 ${100 - p}% 0 0)`;
   el.querySelector(".vn-dot").style.left = p + "%";
   el.querySelector(".vn-wave").setAttribute("aria-valuenow", Math.round(p));
-  el.querySelector(".vn-time").textContent = `${mmss(t)} / ${d ? mmss(d) : "–:––"}`;
-  el.querySelector(".vn-play").innerHTML = cur === el && !audio.paused ? ICON.pause : ICON.play;
-  el.querySelector(".vn-play").setAttribute("aria-label", cur === el && !audio.paused ? "Pause teacher clip" : "Play teacher clip");
+  el.querySelector(".vn-time").textContent = `${mmss(t)} / ${mmss(d)}`;
+  el.querySelector(".vn-play").innerHTML = on ? ICON.pause : ICON.play;
+  el.querySelector(".vn-play").setAttribute("aria-label", on ? "Pause teacher excerpt" : "Play teacher excerpt");
 }
+function seekTo(t) { const go = () => { try { audio.currentTime = t; } catch (e) {} if (cur) paint(cur); }; audio.readyState >= 1 ? go() : audio.addEventListener("loadedmetadata", go, {once: true}); }
 function load(el) {
   if (cur === el) return;
-  if (cur) { audio.pause(); const old = cur; cur = null; paint(old); }
-  cur = el; audio.src = `https://drive.google.com/uc?export=download&id=${encodeURIComponent(el.dataset.id)}`; audio.playbackRate = P.s.spd;
+  if (cur) { audio.pause(); const o = cur; cur = null; if (document.contains(o)) paint(o); }
+  cur = el;
+  if (audio.dataset.rec !== el.dataset.rec) { audio.dataset.rec = el.dataset.rec; audio.src = dURL(el.dataset.rec); }
+  audio.playbackRate = P.s.spd; seekTo(+el.dataset.a);
 }
 function toggle(el) {
   load(el);
-  if (audio.paused) audio.play().catch(() => fail(el)); else audio.pause();
+  if (audio.paused) { if (rel(el) >= +el.dataset.b - +el.dataset.a - .3) seekTo(+el.dataset.a); audio.play().then(() => { audio.playbackRate = P.s.spd; }).catch(() => fail(el)); }
+  else audio.pause();
 }
 function fail(el) {
-  if (el.querySelector(".vn-err")) return;
-  el.insertAdjacentHTML("beforeend", `<div class="vn-err">This clip can't stream in this window. <a href="https://drive.google.com/file/d/${esc(el.dataset.id)}/view" target="_blank" rel="noopener">Play it in Google Drive</a></div>`);
+  if (el.querySelector(".vn-frame")) return;
+  el.insertAdjacentHTML("beforeend", `<div class="vn-frame"><span>Streaming didn’t start here, so here is Drive’s own player. Skip to ${mmss(+el.dataset.a)}.</span><iframe src="https://drive.google.com/file/d/${esc(el.dataset.rec)}/preview" allow="autoplay" loading="lazy" title="Class recording"></iframe></div>`);
 }
-["timeupdate", "play", "pause", "loadedmetadata", "ended"].forEach(e => audio.addEventListener(e, () => cur && document.contains(cur) && paint(cur)));
+audio.addEventListener("timeupdate", () => { if (!cur || !document.contains(cur)) return; if (audio.currentTime >= +cur.dataset.b) { audio.pause(); try { audio.currentTime = +cur.dataset.b; } catch (e) {} } paint(cur); });
+["play", "pause", "loadedmetadata", "ended"].forEach(e => audio.addEventListener(e, () => cur && document.contains(cur) && paint(cur)));
 audio.addEventListener("error", () => cur && fail(cur));
 function seek(el, ev) {
   const r = el.querySelector(".vn-wave").getBoundingClientRect(), f = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width));
-  load(el);
-  const go = () => { audio.currentTime = f * audio.duration; paint(el); };
-  isFinite(audio.duration) ? go() : audio.addEventListener("loadedmetadata", go, {once: true});
+  load(el); seekTo(+el.dataset.a + f * (+el.dataset.b - +el.dataset.a));
+}
+
+/* ---------- lessons ---------- */
+const lessonCards = l => l.cards.filter(i => byId[i]);
+const lessonClips = l => { const out = [...(l.clips || [])], seen = new Set(out.map(k => k.d + k.a)); lessonCards(l).forEach(i => { const k = clipOfCard(byId[i]); if (k && !seen.has(k.d + k.a)) { seen.add(k.d + k.a); out.push(k); } }); return out; };
+const lessonItems = l => ["L:" + l.id, ...l.mcq.map((_, i) => `q:${l.id}:${i}`), ...(l.cue || []).map((_, i) => `c:${l.id}:${i}`), ...lessonCards(l)];
+const ladder = id => { const s = P.l[id] || {}; return `<span class="ladder">${[["Learn", s.learn], ["Recognise", s.mcq], ["Cue", s.cue], ["Recall", s.done]].map(([n, ok]) => `<span class="${ok ? "ok" : ""}">${ok ? "✓ " : ""}${n}</span>`).join("")}</span>`; };
+function lessonPage(l) {
+  const clips = lessonClips(l);
+  return subjHead(l.s, `<span class="stg">Lesson · ${lessonCards(l).length} cards</span>`) +
+    `<h3>${esc(l.t)}</h3><p class="why">${esc(l.why)}</p>` +
+    l.teach.map(([h, b]) => `<div class="sec2"><h4>${esc(h)}</h4><div class="ans">${fmt(b)}</div></div>`).join("") +
+    `<div class="hook"><small>Remember it</small>${esc(l.hook)}</div>` +
+    (clips.length ? `<div class="sec2"><h4>Hear it from the teacher</h4>${clips.map(player).join("")}</div>` : "") +
+    (l.beyond ? `<div class="beyond"><b>Beyond class: from outside reading</b>${l.beyond.map(x => `<div>${esc(x.text)} <a href="${esc(x.src[1])}" target="_blank" rel="noopener">${esc(x.src[0])}</a></div>`).join("")}</div>` : "") + "</div>";
+}
+const qOf = it => { const [, lid, i] = it.split(":"); return {l: LID[lid], q: LID[lid].mcq[+i], key: `${lid}:${i}`}; };
+const cOf = it => { const [, lid, i] = it.split(":"); return {l: LID[lid], c: LID[lid].cue[+i]}; };
+function mcqPage(it) {
+  const {l, q} = qOf(it); S.ord ||= shuffle(q.o.map((_, i) => i));
+  const done = S.pick != null;
+  return subjHead(l.s, `<span class="stg">Recognise · ${esc(l.t)}</span>`) + `<div class="q">${esc(q.q)}</div><div class="opts" role="group">${S.ord.map((oi, k) => `<button data-a="pick" data-k="${oi}" ${done ? "disabled" : ""} class="${done ? (oi === 0 ? "ok" : oi === S.pick ? "bad" : "") : ""}"><b>${"ABCD"[k]}</b><span ${/[\u0600-\u06FF]/.test(q.o[oi]) && !/[a-z]{3}/i.test(q.o[oi]) ? 'class="ar" lang="ar" style="font-size:1.4rem"' : ""}>${esc(q.o[oi])}</span></button>`).join("")}</div>` +
+    (done ? `<div class="fb ${S.pick === 0 ? "ok" : "bad"}"><b>${S.pick === 0 ? "Right." : "Not quite."}</b> ${esc(q.w)}</div>` : "") + "</div>";
+}
+function cuePage(it) {
+  const {l, c} = cOf(it), chk = S.chk;
+  let h = subjHead(l.s, `<span class="stg">Cue · ${esc(l.t)}</span>`) + `<div class="q">${esc(c.q)}</div>`;
+  if (c.k === "cloze") {
+    const parts = c.t.split(/\[(.+?)\]/), ans = parts.filter((_, i) => i % 2);
+    S.bank ||= shuffle([...ans, ...(c.x || [])]); S.fill ||= ans.map(() => null);
+    h += `<div class="cz">${parts.map((p, i) => i % 2 === 0 ? esc(p) : (() => { const j = (i - 1) / 2, v = S.fill[j]; return `<button class="slot ${v != null ? "on" : ""} ${chk ? (S.bank[v] === ans[j] ? "ok" : "bad") : ""}" data-a="unfill" data-k="${j}" ${chk ? "disabled" : ""}>${v != null ? esc(S.bank[v]) : "&nbsp;"}</button>`; })()).join("")}</div>`;
+    h += `<div class="bank">${S.bank.map((w, i) => `<button data-a="fill" data-k="${i}" ${S.fill.includes(i) || chk ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>`;
+    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "All right." : "Answer:"}</b> ${esc(ans.join(" · "))}</div>`;
+  } else if (c.k === "order") {
+    S.pool ||= shuffle(c.items.map((_, i) => i)); S.seq ||= [];
+    h += `<div class="ord"><div class="seq" aria-label="Your order">${S.seq.map((i, k) => `<button data-a="unseq" data-k="${k}" class="${chk ? (i === k ? "ok" : "bad") : ""}" ${chk ? "disabled" : ""}><i>${k + 1}</i>${esc(c.items[i])}</button>`).join("") || '<span class="stg">Tap the items below in order.</span>'}</div><div class="bank">${S.pool.filter(i => !S.seq.includes(i)).map(i => `<button data-a="seq" data-k="${i}" ${chk ? "disabled" : ""}>${esc(c.items[i])}</button>`).join("")}</div></div>`;
+    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "Right order." : "Correct order:"}</b> ${esc(c.items.join(" → "))}</div>`;
+  } else {
+    S.rt ||= shuffle(c.pairs.map((_, i) => i)); S.pr ||= {};
+    const usedR = new Set(Object.values(S.pr));
+    h += `<div class="pairs"><div class="col">${c.pairs.map((p, i) => `<button data-a="ml" data-k="${i}" class="${S.selL === i ? "sel" : ""} ${chk ? (c.pairs[S.pr[i]]?.[1] === p[1] ? "ok" : "bad") : ""}" ${S.pr[i] != null ? 'data-p="1"' : ""} ${chk ? "disabled" : ""}>${esc(p[0])}${S.pr[i] != null ? `<small>→ ${esc(c.pairs[S.pr[i]][1])}</small>` : ""}</button>`).join("")}</div><div class="col">${S.rt.map(j => `<button data-a="mr" data-k="${j}" ${usedR.has(j) || chk ? "disabled" : ""} style="${usedR.has(j) ? "opacity:.35" : ""}">${esc(c.pairs[j][1])}</button>`).join("")}</div></div>`;
+    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "All matched." : "Correct pairs:"}</b> ${esc(c.pairs.map(p => p[0] + " → " + p[1]).join(" · "))}</div>`;
+  }
+  return h + "</div>";
+}
+function cueReady() { const {c} = cOf(S.ids[S.i]); return c.k === "cloze" ? S.fill && !S.fill.includes(null) : c.k === "order" ? S.seq && S.seq.length === c.items.length : S.pr && Object.keys(S.pr).length === c.pairs.length; }
+function cueCheck() {
+  const {l, c} = cOf(S.ids[S.i]); let ok;
+  if (c.k === "cloze") { const ans = c.t.split(/\[(.+?)\]/).filter((_, i) => i % 2); ok = ans.every((a, j) => S.bank[S.fill[j]] === a); }
+  else if (c.k === "order") ok = S.seq.every((v, k) => v === k);
+  else ok = c.pairs.every((p, i) => c.pairs[S.pr[i]][1] === p[1]);
+  S.chk = 1; S.cueOk = ok; if (ok) lp(l.id).cue = 1; S.mq[0] += ok ? 1 : 0; S.mq[1]++; save();
 }
 
 /* ---------- views ---------- */
@@ -6095,110 +6907,132 @@ function render() {
   cur = null;
   app.innerHTML = view.v === "home" ? home() : view.v === "day" ? dayView(view.n) : view.v === "sub" ? subView(view.s) : view.v === "done" ? doneView() : sessView();
   window.scrollTo({top: 0});
-  const v = app.querySelector(".vn"); if (v) load(v);
-}
-function home() {
-  const m = IDS.filter(i => stage(i) === 3).length, u = IDS.filter(i => stage(i) >= 2).length, miss = IDS.filter(isMissed).length;
-  const next = K.studyPlan.days.find(d => !dayDone(d)) || K.studyPlan.days[6];
-  const a = K.meta.assessment;
-  return `<section class="hero"><div><h1>Seven days, <i>125 cards</i>, one calm plan.</h1><p>${esc(K.meta.subtitle)}. Every card moves from Learn to Understand to Master. There is no countdown: start the week when you are ready.</p><div class="ctas"><button class="btn pri big" data-go="day" data-n="${next.n}">${dayDone(K.studyPlan.days[0]) || P.d[1] ? "Continue" : "Start"} Day ${next.n}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>${rose()}</section>
-  <div class="stats"><div class="card stat"><b>${m}</b><span>Mastered of 125</span></div><div class="card stat"><b>${u}</b><span>Understood</span></div><div class="card stat"><b>${miss}</b><span>Missed, due for review</span></div><div class="card stat"><b>${K.studyPlan.days.filter(dayDone).length}/7</b><span>Days complete</span></div></div>
-  <h2 class="sec">The week</h2><div class="days">${K.studyPlan.days.map(d => `<button class="card day ${dayDone(d) ? "done" : ""}" data-go="day" data-n="${d.n}"><span class="n">${dayDone(d) ? "✓" : d.n}</span><span><h3>${esc(d.title)}</h3><p>${d.learn.length ? d.learn.length + " new cards · " : ""}about ${Math.round(d.estimateMin / 5) * 5} min</p><span class="chips">${d.steps.map(s => `<span class="chip ${P.d[d.n]?.[s] ? "ok" : ""}">${P.d[d.n]?.[s] ? "✓ " : ""}${STEPS[s]}</span>`).join("")}</span></span><span aria-hidden="true" style="font-size:1.4rem">›</span></button>`).join("")}</div>
-  <h2 class="sec">Subjects</h2><div class="subs">${ORDER.map(s => { const ids = IDS.filter(i => byId[i].subject === s), mm = ids.filter(i => stage(i) === 3).length, uu = ids.filter(i => stage(i) === 2).length; return `<button class="card sub s-${s}" data-go="sub" data-s="${s}">${banner(s, 96)}<div><h3>${esc(K.subjects[s].name)}</h3><small>${ids.length} cards · ${mm} mastered</small><div class="meter" role="img" aria-label="${mm} mastered, ${uu} understood"><i style="width:${mm / ids.length * 100}%"></i><i style="width:${uu / ids.length * 100}%"></i></div></div></button>`; }).join("")}</div>
-  <h2 class="sec">Where Assessment I left you</h2><div class="card ai">${ORDER.filter(s => a.subjects[s].score != null).map(s => { const x = a.subjects[s]; return `<div class="row s-${s}"><b>${esc(K.subjects[s].short)}</b><div class="meter" style="margin:0"><i style="width:${x.score}%"></i></div><span>${x.score}</span><em>${esc(x.note)}</em></div>`; }).join("")}<div class="row"><b>Total</b><span></span><span>${a.score}/${a.total}</span></div></div>
-  <h2 class="sec">Known gaps</h2><details class="card"><summary>${K.gaps.length} places where the notes, clips or paper don't settle the answer</summary>${K.gaps.map(g => `<div class="gap"><b>${esc(g.title)}</b>${esc(g.body)}</div>`).join("")}</details>
-  <p class="foot">Progress, self-grades and theme are stored only in this browser (no account, no cloud). ${esc(K.sources.rule)}</p>`;
 }
 const dayDone = d => d.steps.every(s => P.d[d.n]?.[s]);
-function stepInfo(d, s) {
-  return {learn: `${d.learn.length} cards: study each one, then recall it and grade yourself.`, flash: "Today's cards as flashcards. 80% or more on a second pass makes a card mastered.", review: `Every card under 80% so far (${IDS.filter(isMissed).length} now).`, sarf: `${d.sarf.length} pattern set${d.sarf.length > 1 ? "s" : ""}, recited aloud.`, write: "All 125 on paper, missed and weak cards first. Reveal, then tick what you actually wrote.", test: `${d.testMinutes} minutes, mixed across all five subjects. The clock pauses when you leave the tab and never locks you out.`}[s];
+const doneLessons = () => LS.filter(l => P.l[l.id]?.done).length;
+function home() {
+  const m = IDS.filter(i => stage(i) === 3).length, miss = IDS.filter(isMissed).length;
+  const next = DAYS.find(d => !dayDone(d)) || DAYS[6];
+  return `<section class="hero"><div><h1>Seven days to <i>really know</i> it.</h1><p>Each lesson teaches the topic first, with the teacher’s own words, then checks it gently: pick the answer, fill the gaps, and only then recall it on your own.</p><div class="ctas"><button class="btn pri big" data-go="day" data-n="${next.n}">${doneLessons() ? "Continue" : "Start"} Day ${next.n}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>${rose()}</section>
+  <div class="stats"><div class="card stat"><b>${doneLessons()}/${LS.length}</b><span>Lessons finished</span></div><div class="card stat"><b>${m}/${IDS.length}</b><span>Cards mastered</span></div><div class="card stat"><b>${miss}</b><span>Cards to revisit</span></div><div class="card stat"><b>${DAYS.filter(dayDone).length}/7</b><span>Days complete</span></div></div>
+  <h2 class="sec">The week</h2><div class="days">${DAYS.map(d => `<button class="card day ${dayDone(d) ? "done" : ""}" data-go="day" data-n="${d.n}"><span class="n">${dayDone(d) ? "✓" : d.n}</span><span><h3>${esc(d.title)}</h3><p>${esc(DAYTXT[d.n])}</p><span class="chips">${d.lessons.length ? `<span class="chip ${d.lessons.every(x => P.l[x]?.done) ? "ok" : ""}">${d.lessons.filter(x => P.l[x]?.done).length}/${d.lessons.length} lessons</span>` : ""}${d.steps.filter(s => STEPS[s]).map(s => `<span class="chip ${P.d[d.n]?.[s] ? "ok" : ""}">${P.d[d.n]?.[s] ? "✓ " : ""}${STEPS[s]}</span>`).join("")}</span></span><span aria-hidden="true" style="font-size:1.4rem">›</span></button>`).join("")}</div>
+  <h2 class="sec">Subjects</h2><div class="subs">${ORDER.map(s => { const ids = IDS.filter(i => byId[i].subject === s), ls = LS.filter(l => l.s === s), mm = ids.filter(i => stage(i) === 3).length, ld = ls.filter(l => P.l[l.id]?.done).length; return `<button class="card sub s-${s}" data-go="sub" data-s="${s}">${banner(s, 96)}<div><h3>${esc(K.subjects[s].name)}</h3><small>${ls.length} lessons · ${ids.length} cards · ${mm} mastered</small><div class="meter" role="img" aria-label="${ld} of ${ls.length} lessons finished"><i style="width:${ld / ls.length * 100}%"></i></div></div></button>`; }).join("")}</div>
+  <p class="foot">Progress, answers and theme are saved only in this browser: no account, nothing sent anywhere. Teacher clips stream from the class recordings in Google Drive and play inside the kit. Anything not covered in class is marked “beyond class” with its source.</p>`;
+}
+function stepRow(n, s, i) {
+  const ok = P.d[n]?.[s], r = P.r[`${n}-${s}`], l = LID[s];
+  const title = l ? esc(l.t) : STEPS[s];
+  const info = l ? `${esc(K.subjects[l.s].short)} · ${lessonCards(l).length} cards` : {flash: "Every card from today, as flashcards. Two passes at 80% or more marks a card mastered.", review: `Every card under 80% so far (${IDS.filter(isMissed).length} now).`, sarf: "All Ṣarf cards, recited aloud.", write: "All cards on paper, the ones you find hardest first. Reveal, then tick what you actually wrote.", test: "About 12 questions and 24 written answers, mixed. 2½ hours, pausing when you leave the tab."}[s];
+  return `<div class="card day ${ok ? "done" : ""}" style="cursor:default"><span class="n">${ok ? "✓" : i + 1}</span><span><h3>${title}</h3><p>${info}</p>${l ? ladder(s) : ""}${r && !ok ? `<p>Paused at ${r.i + 1} of ${r.ids.length}</p>` : ""}</span><button class="btn ${ok ? "" : "pri"}" data-go="step" data-n="${n}" data-s="${s}">${ok ? "Again" : r ? "Resume" : "Start"}</button></div>`;
 }
 function dayView(n) {
-  const d = K.studyPlan.days[n - 1];
-  return `<div class="sess"><button class="btn" data-go="home">‹ All days</button><h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin:1rem 0 .5rem">${esc(d.title)}</h2><p style="color:var(--ds-text-secondary)">${esc(d.blurb)} About ${Math.round(d.estimateMin / 5) * 5} minutes in total.</p><div class="days">${d.steps.map((s, i) => { const ok = P.d[n]?.[s], r = P.r[`${n}-${s}`]; return `<div class="card day ${ok ? "done" : ""}" style="cursor:default"><span class="n">${ok ? "✓" : i + 1}</span><span><h3>${STEPS[s]}</h3><p>${esc(stepInfo(d, s))}</p>${r && !ok ? `<p>Paused at ${r.i + 1} of ${r.ids.length}</p>` : ""}</span><button class="btn ${ok ? "" : "pri"}" data-go="step" data-n="${n}" data-s="${s}">${ok ? "Again" : r ? "Resume" : "Start"}</button></div>`; }).join("")}</div></div>`;
+  const d = DAYS[n - 1];
+  return `<div class="sess"><button class="btn" data-go="home">‹ All days</button><h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin:1rem 0 .5rem">${esc(d.title)}</h2><p style="color:var(--ds-text-secondary)">${esc(DAYTXT[n])} Each lesson runs Learn → Recognise → Cue → Recall, so the easy checks come first.</p><div class="days">${d.steps.map((s, i) => stepRow(n, s, i)).join("")}</div></div>`;
 }
 function subView(s) {
-  const ids = IDS.filter(i => byId[i].subject === s);
-  return `<div class="sess s-${s}"><button class="btn" data-go="home">‹ Home</button><div class="card" style="overflow:hidden;margin:1rem 0">${banner(s, 110)}<div style="padding:1rem 1.2rem"><h2 style="font-size:2.4rem">${esc(K.subjects[s].name)}</h2><p style="margin:.3rem 0 0;color:var(--ds-text-secondary)">${esc(K.subjects[s].blurb)}</p></div></div><div class="ctas" style="margin:0 0 1rem"><button class="btn pri" data-go="subflash" data-s="${s}">Flashcards: all ${ids.length}</button></div><div class="days">${ids.map((i, k) => `<button class="card day" data-go="one" data-s="${s}" data-k="${k}"><span class="n" style="font-size:1rem">${["○", "◔", "◑", "●"][stage(i)]}</span><span><h3>${esc(byId[i].title)}</h3><p>${STG[stage(i)]}${P.c[i]?.n ? ` · last ${Math.round(P.c[i].l * 100)}%` : ""}${byId[i].weak ? " · weak spot" : ""}</p></span><span aria-hidden="true">›</span></button>`).join("")}</div></div>`;
+  const ls = LS.filter(l => l.s === s), ids = IDS.filter(i => byId[i].subject === s);
+  return `<div class="sess s-${s}"><button class="btn" data-go="home">‹ Home</button><div class="card" style="overflow:hidden;margin:1rem 0">${banner(s, 110)}<div style="padding:1rem 1.2rem"><h2 style="font-size:2.4rem">${esc(K.subjects[s].name)}</h2><p style="margin:.3rem 0 0;color:var(--ds-text-secondary)">${ls.length} lessons, ${ids.length} cards.</p></div></div><div class="ctas" style="margin:0 0 1rem"><button class="btn pri" data-go="subflash" data-s="${s}">Flashcards: all ${ids.length}</button></div><div class="days">${ls.map(l => `<button class="card day" data-go="lesson" data-l="${l.id}"><span class="n" style="font-size:1rem">${P.l[l.id]?.done ? "✓" : "○"}</span><span><h3>${esc(l.t)}</h3><p>${esc(l.why)}</p>${ladder(l.id)}</span><span aria-hidden="true">›</span></button>`).join("")}</div></div>`;
 }
 
 /* ---------- sessions ---------- */
-function prio() { const sc = i => isMissed(i) ? 0 : byId[i].weak && stage(i) < 3 ? 1 : stage(i) === 2 ? 2 : stage(i) < 2 ? 3 : 4; return shuffle(IDS).sort((a, b) => sc(a) - sc(b)); }
-function testSet() { const q = {aqida: 8, zad: 8, lughah: 6, sarf: 3, fiqh: 5}; return shuffle(ORDER.flatMap(s => shuffle(IDS.filter(i => byId[i].subject === s)).slice(0, q[s]))); }
+function prio() { const sc = i => isMissed(i) ? 0 : stage(i) === 2 ? 1 : stage(i) === 1 ? 2 : stage(i) === 0 ? 3 : 4; return shuffle(IDS).sort((a, b) => sc(a) - sc(b)); }
+const allQ = (only) => LS.filter(l => !only || P.l[l.id]?.learn).flatMap(l => l.mcq.map((_, i) => `q:${l.id}:${i}`));
+function testSet() { const q = {aqida: 7, zad: 7, lughah: 5, sarf: 2, fiqh: 3}; return shuffle([...shuffle(allQ()).slice(0, 12), ...ORDER.flatMap(s => shuffle(IDS.filter(i => byId[i].subject === s)).slice(0, q[s]))]); }
 function startStep(n, s) {
-  const d = K.studyPlan.days[n - 1], key = `${n}-${s}`, saved = P.r[key];
-  let ids, mode = "grade", secs = 0;
-  if (saved && !P.d[n]?.[s]) ({ids} = saved);
-  else ids = s === "learn" ? d.learn : s === "flash" ? shuffle(d.learn) : s === "review" ? IDS.filter(isMissed) : s === "sarf" ? d.sarf : s === "write" ? prio() : testSet();
-  if (s === "learn" || (s === "sarf" && ids.some(i => !P.c[i]?.seen))) mode = "learn";
+  const d = DAYS[n - 1], key = `${n}-${s}`, saved = P.r[key], resume = saved && !P.d[n]?.[s], l = LID[s];
+  let ids, secs = 0;
+  if (resume) ids = saved.ids;
+  else ids = l ? lessonItems(l) : s === "flash" ? shuffle(d.lessons.flatMap(x => lessonCards(LID[x]))) : s === "review" ? IDS.filter(isMissed) : s === "sarf" ? IDS.filter(i => byId[i].subject === "sarf") : s === "write" ? prio() : testSet();
   if (s === "test") secs = saved?.t ?? d.testMinutes * 60;
-  begin({title: `Day ${n} · ${STEPS[s]}`, ids, mode, key, n, s, i: saved && !P.d[n]?.[s] ? saved.i : 0, secs, paper: s === "write" || s === "test"});
+  begin({title: l ? l.t : `Day ${n} · ${STEPS[s]}`, ids, mode: "grade", key, n, s, lid: l?.id, i: resume ? saved.i : 0, secs, paper: s === "write" || s === "test"});
 }
 function begin(o) {
-  if (!o.ids.length) { S = Object.assign({res: []}, o); markDone(); view = {v: "done"}; return render(); }
-  S = Object.assign({phase: o.mode === "learn" ? "study" : "front", res: [], hint: 0}, o);
-  swStart();
-  view = {v: "sess"}; render();
+  if (!o.ids.length) { S = Object.assign({res: [], mq: [0, 0]}, o); markDone(); view = {v: "done"}; return render(); }
+  S = Object.assign({res: [], mq: [0, 0], hint: 0}, o); resetItem();
+  view = {v: "sess"}; swStart?.(); render();
   if (S.secs) { clearInterval(timer); timer = setInterval(tick, 1000); tick(true); }
 }
+function resetItem() { const it = S.ids[S.i]; S.phase = S.mode === "learn" && !/^[Lqc]:/.test(it) ? "study" : "front"; S.hint = 0; ["ord", "pick", "bank", "fill", "pool", "seq", "rt", "pr", "selL", "chk", "cueOk"].forEach(k => delete S[k]); }
 function tick(first) {
   if (!S || !S.secs) return;
   if (!first && !document.hidden) { S.secs--; if (S.key) { P.r[S.key] = {ids: S.ids, i: S.i, t: S.secs}; if (S.secs % 15 === 0) save(); } }
   const c = $("#sprintChip"); c.hidden = false;
-  c.textContent = S.secs > 0 ? `${document.hidden ? "Paused · " : ""}${mmss(S.secs)} left` : "Time's up · keep going if you like";
+  c.textContent = S.secs > 0 ? `${document.hidden ? "Paused · " : ""}${mmss(S.secs)} left` : "Time’s up · keep going if you like";
 }
-function markDone() { if (S.n) { (P.d[S.n] ||= {})[S.s] = 1; delete P.r[S.key]; save(); } }
+function markDone() { if (S.lid) lp(S.lid).done = 1; if (S.n) { (P.d[S.n] ||= {})[S.s] = 1; delete P.r[S.key]; } save(); }
 function sessView() {
-  const c = byId[S.ids[S.i]], pct = S.i / S.ids.length * 100;
-  if (P.tm?.sw.start) P.tm.sw.subs[c.subject] = (P.tm.sw.subs[c.subject] || 0) + 1;
-  let inner, acts;
-  if (S.phase === "study") {
-    st(c.id).seen = 1; save();
-    inner = head(c, `<h3>${esc(c.title)}</h3><div class="q">${esc(c.prompt)}</div>`) + body(c, false) + "</div>";
-    acts = `<button class="btn pri big" id="primary" data-a="front">Test me →</button>`;
-  } else if (S.phase === "front") {
-    const w = c.words || [];
-    inner = head(c, `<div class="q">${esc(c.prompt)}</div>${w.length ? `<div class="words" lang="ar" aria-label="Word hints">${w.map((x, i) => `<span class="${i < S.hint ? "" : "h"}">${i < S.hint ? esc(x) : "·"}</span>`).join("")}</div>` : ""}<p class="stg" style="margin:0">${S.paper ? "Write your answer on paper first." : "Say your answer aloud, or in your head, before you reveal."}</p>`) + "</div>";
-    acts = `${w.length && S.hint < w.length ? `<button class="btn" data-a="hint">Hint: next word</button>` : ""}<button class="btn pri big" id="primary" data-a="back">Reveal answer</button>`;
+  const it = S.ids[S.i], pct = S.i / S.ids.length * 100;
+  let inner, acts, sid;
+  if (it.startsWith("L:")) {
+    const l = LID[it.slice(2)]; sid = l.s; lp(l.id).learn = 1; save();
+    inner = lessonPage(l); acts = `<button class="btn pri big" id="primary" data-a="next">I’ve read it · check me →</button>`;
+  } else if (it.startsWith("q:")) {
+    sid = qOf(it).l.s; inner = mcqPage(it);
+    acts = S.pick != null ? `<button class="btn pri big" id="primary" data-a="next">Next →</button>` : `<span class="stg">Pick the best answer. Some choices are close on purpose.</span>`;
+  } else if (it.startsWith("c:")) {
+    sid = cOf(it).l.s; inner = cuePage(it);
+    acts = S.chk ? `<button class="btn pri big" id="primary" data-a="next">Next →</button>` : `<button class="btn" data-a="cuereset">Clear</button><button class="btn pri big" id="primary" data-a="cuecheck" ${cueReady() ? "" : "disabled"}>Check</button>`;
   } else {
-    inner = head(c, `<div class="q" style="font-size:1rem;color:var(--ds-text-secondary)">${esc(c.prompt)}</div>`) + body(c, true) + "</div>";
-    acts = `<span class="sc" id="score">0/${total(c)}</span><button class="btn" data-a="all">Tick all</button><button class="btn pri big" id="primary" data-a="save">Save & next</button>`;
+    const c = byId[it]; sid = c.subject;
+    if (P.tm?.sw.start) P.tm.sw.subs[c.subject] = (P.tm.sw.subs[c.subject] || 0) + 1;
+    if (S.phase === "study") {
+      st(c.id).seen = 1; save();
+      inner = head(c, `<h3>${esc(c.title)}</h3><div class="q">${esc(cleanPrompt(c.prompt))}</div>`) + body(c, false) + "</div>";
+      acts = `<button class="btn pri big" id="primary" data-a="front">Test me →</button>`;
+    } else if (S.phase === "front") {
+      const w = c.words || [];
+      inner = head(c, `<div class="stg" style="margin:0">Recall · say or write the full answer</div><div class="q">${esc(cleanPrompt(c.prompt))}</div>${w.length ? `<div class="words" lang="ar" aria-label="Word hints">${w.map((x, i) => `<span class="${i < S.hint ? "" : "h"}">${i < S.hint ? esc(x) : "·"}</span>`).join("")}</div>` : ""}<p class="stg" style="margin:0">${S.paper ? "Write your answer on paper first." : "Answer aloud or in your head before you reveal."}</p>`) + "</div>";
+      acts = `${w.length && S.hint < w.length ? `<button class="btn" data-a="hint">Hint: next word</button>` : ""}<button class="btn pri big" id="primary" data-a="back">Reveal answer</button>`;
+    } else {
+      inner = head(c, `<div class="q" style="font-size:1rem;color:var(--ds-text-secondary)">${esc(cleanPrompt(c.prompt))}</div>`) + body(c, true) + "</div>";
+      acts = `<span class="sc" id="score">0/${total(c)}</span><button class="btn" data-a="all">Tick all</button><button class="btn pri big" id="primary" data-a="save">Save & next</button>`;
+    }
   }
-  return `<div class="sess s-${c.subject}"><div class="shead"><button class="btn" data-a="exit">‹ Exit</button><h2>${esc(S.title)}</h2><span class="stg">${S.i + 1} of ${S.ids.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div><article class="card fc">${inner}</article><div class="acts">${acts}</div></div>`;
+  return `<div class="sess s-${sid}"><div class="shead"><button class="btn" data-a="exit">‹ Exit</button><h2>${esc(S.title)}</h2><span class="stg">${S.i + 1} of ${S.ids.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div><article class="card fc">${inner}</article><div class="acts">${acts}</div></div>`;
 }
 function scoreNow() { const c = byId[S.ids[S.i]]; let g = 0; app.querySelectorAll(".mp input:checked").forEach(x => g += +x.dataset.m); return [g, total(c)]; }
 function next() {
-  S.i++; S.hint = 0;
+  S.i++;
   if (S.key) { P.r[S.key] = {ids: S.ids, i: S.i, t: S.secs}; save(); }
-  const timeUp = S.quick && S.secs <= 0;
-  if (S.i >= S.ids.length || timeUp) { markDone(); clearInterval(timer); view = {v: "done"}; return render(); }
-  S.phase = S.mode === "learn" ? "study" : "front"; render();
+  if (S.i >= S.ids.length || (S.quick && S.secs <= 0)) { markDone(); clearInterval(timer); view = {v: "done"}; return render(); }
+  resetItem(); render();
 }
 function doneView() {
-  const r = S.res, g = r.reduce((a, x) => a + x.g, 0), m = r.reduce((a, x) => a + x.m, 0);
-  const bySub = ORDER.map(s => { const x = r.filter(y => byId[y.id].subject === s); return x.length ? `<div class="row s-${s}"><b>${esc(K.subjects[s].short)}</b><div class="meter" style="margin:0"><i style="width:${x.reduce((a, y) => a + y.g, 0) / x.reduce((a, y) => a + y.m, 0) * 100}%"></i></div><span>${x.reduce((a, y) => a + y.g, 0)}/${x.reduce((a, y) => a + y.m, 0)}</span></div>` : ""; }).join("");
+  const r = S.res, g = r.reduce((a, x) => a + x.g, 0), m = r.reduce((a, x) => a + x.m, 0), [qg, qn] = S.mq;
+  const bySub = ORDER.map(s => { const x = r.filter(y => byId[y.id].subject === s); if (!x.length) return ""; const a = x.reduce((u, y) => u + y.g, 0), b = x.reduce((u, y) => u + y.m, 0); return `<div class="row s-${s}"><b>${esc(K.subjects[s].short)}</b><div class="meter" style="margin:0"><i style="width:${a / b * 100}%"></i></div><span>${a}/${b}</span></div>`; }).join("");
   const miss = r.filter(x => x.g / x.m < .8);
-  return `<div class="sess"><h2 style="font-size:clamp(2.4rem,6vw,3.6rem);margin:1rem 0">${r.length ? `${m ? Math.round(g / m * 100) : 0}%, <i style="color:var(--ds-accent-hover)">${g} of ${m} marks</i>` : "Nothing due here"}</h2><p style="color:var(--ds-text-secondary)">${r.length ? `${esc(S.title)} complete. ${miss.length} card${miss.length === 1 ? "" : "s"} under 80% will come back in review.` : "No missed cards yet. Grade some cards first, then come back."}</p>${bySub ? `<div class="card ai res">${bySub}</div>` : ""}${miss.length ? `<h2 class="sec">To revisit</h2><div class="days">${miss.map(x => `<div class="card day" style="cursor:default"><span class="n" style="font-size:1rem">${Math.round(x.g / x.m * 100)}</span><span><h3>${esc(byId[x.id].title)}</h3><p>${esc(byId[x.id].takeaway)}</p></span><span></span></div>`).join("")}</div>` : ""}<div class="ctas"><button class="btn pri big" data-go="${S.n ? "day" : "home"}" data-n="${S.n || ""}">${S.n ? `Back to Day ${S.n}` : "Home"}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>`;
+  const headline = r.length ? `${m ? Math.round(g / m * 100) : 0}% on recall` : qn ? `${qg} of ${qn} checks right` : "Nothing due here";
+  return `<div class="sess"><h2 style="font-size:clamp(2.4rem,6vw,3.6rem);margin:1rem 0">${esc(headline)}</h2><p style="color:var(--ds-text-secondary)">${esc(S.title)} complete.${qn && r.length ? ` Questions: ${qg} of ${qn} right.` : ""} ${miss.length ? `${miss.length} card${miss.length === 1 ? "" : "s"} under 80% will come back in review.` : r.length || qn ? "" : "Grade some cards first, then come back."}</p>${bySub ? `<div class="card ai res">${bySub}</div>` : ""}${miss.length ? `<h2 class="sec">To revisit</h2><div class="days">${miss.map(x => `<div class="card day" style="cursor:default"><span class="n" style="font-size:1rem">${Math.round(x.g / x.m * 100)}</span><span><h3>${esc(byId[x.id].title)}</h3><p>${esc(byId[x.id].takeaway)}</p></span><span></span></div>`).join("")}</div>` : ""}<div class="ctas"><button class="btn pri big" data-go="${S.n ? "day" : "home"}" data-n="${S.n || ""}">${S.n ? `Back to Day ${S.n}` : "Home"}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>`;
 }
 
 /* ---------- events ---------- */
 document.addEventListener("click", e => {
-  const t = e.target.closest("button,[data-go]"); if (!t) return;
+  const t = e.target.closest("button,[data-go]"); if (!t || t.closest("#tw")) return;
   const vn = t.closest(".vn");
   if (vn) { if (t.classList.contains("vn-play")) toggle(vn); else if (t.dataset.r) { P.s.spd = +t.dataset.r; audio.playbackRate = P.s.spd; save(); document.querySelectorAll(".vn-spd button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.r === P.s.spd)); } return; }
-  const g = t.dataset.go, a = t.dataset.a;
+  const g = t.dataset.go, a = t.dataset.a, k = +t.dataset.k;
   if (g === "home") { view = {v: "home"}; render(); }
   else if (g === "day") { view = {v: "day", n: +t.dataset.n}; render(); }
   else if (g === "sub") { view = {v: "sub", s: t.dataset.s}; render(); }
   else if (g === "step") startStep(+t.dataset.n, t.dataset.s);
-  else if (g === "quick") begin({title: "10-minute sprint", ids: prio(), mode: "grade", secs: K.meta.sessionMinutes * 60, quick: true, i: 0});
+  else if (g === "lesson") { const l = LID[t.dataset.l]; begin({title: l.t, ids: lessonItems(l), mode: "grade", lid: l.id, i: 0}); }
+  else if (g === "quick") begin({title: "10-minute sprint", ids: [...shuffle(allQ(true).length ? allQ(true) : allQ()).slice(0, 4), ...prio()], mode: "grade", secs: K.meta.sessionMinutes * 60, quick: true, i: 0});
   else if (g === "subflash") { const s = t.dataset.s; begin({title: `${K.subjects[s].short} flashcards`, ids: shuffle(IDS.filter(i => byId[i].subject === s)), mode: "grade", i: 0}); }
-  else if (g === "one") { const s = t.dataset.s; begin({title: K.subjects[s].short, ids: IDS.filter(i => byId[i].subject === s), mode: "learn", i: +t.dataset.k}); }
+  else if (a === "next") next();
+  else if (a === "pick") { S.pick = k; const {l, key} = qOf(S.ids[S.i]); P.q[key] = k === 0 ? 1 : 0; S.mq[0] += k === 0 ? 1 : 0; S.mq[1]++; if (l.mcq.every((_, i) => P.q[`${l.id}:${i}`] != null)) lp(l.id).mcq = 1; save(); render(); }
+  else if (a === "fill") { const j = S.fill.indexOf(null); if (j > -1) S.fill[j] = k; render(); }
+  else if (a === "unfill") { S.fill[k] = null; render(); }
+  else if (a === "seq") { S.seq.push(k); render(); }
+  else if (a === "unseq") { S.seq.splice(k, 1); render(); }
+  else if (a === "ml") { S.selL = k; delete S.pr[k]; render(); }
+  else if (a === "mr") { if (S.selL == null) { const free = cOf(S.ids[S.i]).c.pairs.findIndex((_, i) => S.pr[i] == null); if (free < 0) return; S.selL = free; } S.pr[S.selL] = k; S.selL = null; render(); }
+  else if (a === "cuereset") { ["bank", "fill", "pool", "seq", "rt", "pr", "selL"].forEach(x => delete S[x]); render(); }
+  else if (a === "cuecheck") { cueCheck(); render(); }
   else if (a === "front" || a === "back") { S.phase = a; render(); }
   else if (a === "hint") { S.hint++; render(); }
   else if (a === "all") { app.querySelectorAll(".mp input").forEach(x => x.checked = true); upd(); }
   else if (a === "save") { const [gg, m] = scoreNow(); grade(S.ids[S.i], gg, m); S.res.push({id: S.ids[S.i], g: gg, m}); next(); }
-  else if (a === "exit") { clearInterval(timer); if (S.key) { P.r[S.key] = {ids: S.ids, i: S.i, t: S.secs}; save(); } view = S.n ? {v: "day", n: S.n} : {v: "home"}; render(); }
+  else if (a === "exit") { clearInterval(timer); if (S.key) { P.r[S.key] = {ids: S.ids, i: S.i, t: S.secs}; save(); } view = S.n ? {v: "day", n: S.n} : S.lid ? {v: "sub", s: LID[S.lid].s} : {v: "home"}; render(); }
   else if (t.id === "home") { view = {v: "home"}; render(); }
   else if (t.id === "dispBtn") { const p = $("#panel"), o = p.classList.toggle("open"); t.setAttribute("aria-expanded", o); }
   else if (t.dataset.t) { P.s.theme = t.dataset.t; save(); applyPrefs(); }
@@ -6206,7 +7040,7 @@ document.addEventListener("click", e => {
   else if (t.id === "hcBtn") { P.s.hc = !P.s.hc; save(); applyPrefs(); }
   else if (t.id === "fcBtn") { P.s.focus = !P.s.focus; save(); applyPrefs(); }
   else if (t.id === "resetBtn") {
-    if (t.dataset.arm) { P.c = {}; P.d = {}; P.r = {}; save(); t.textContent = "Progress erased"; delete t.dataset.arm; if (view.v !== "sess") render(); }
+    if (t.dataset.arm) { P.c = {}; P.d = {}; P.r = {}; P.l = {}; P.q = {}; save(); t.textContent = "Progress erased"; delete t.dataset.arm; if (view.v !== "sess") render(); }
     else { t.dataset.arm = 1; t.textContent = "Tap again to erase everything"; setTimeout(() => { if (t.dataset.arm) { delete t.dataset.arm; t.textContent = "Reset my progress"; } }, 4000); }
   }
 });
@@ -6218,14 +7052,13 @@ document.addEventListener("pointermove", e => drag && seek(drag, e));
 document.addEventListener("pointerup", () => drag = null);
 document.addEventListener("keydown", e => {
   const w = e.target.closest?.(".vn-wave");
-  if (w && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const el = w.closest(".vn"); load(el); audio.currentTime = Math.max(0, audio.currentTime + (e.key === "ArrowRight" ? 5 : -5)); paint(el); e.preventDefault(); return; }
+  if (w && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { const el = w.closest(".vn"); load(el); seekTo(Math.min(+el.dataset.b, Math.max(+el.dataset.a, audio.currentTime + (e.key === "ArrowRight" ? 5 : -5)))); e.preventDefault(); return; }
   if (view.v !== "sess" || /INPUT|BUTTON|SELECT/.test(e.target.tagName) && e.key !== "Enter") return;
   if (e.key === "Enter" && e.target.tagName !== "BUTTON") { $("#primary")?.click(); e.preventDefault(); }
-  else if (/^[1-9]$/.test(e.key)) { const x = app.querySelector(`.mp input[data-i="${+e.key - 1}"]`); if (x) { x.checked = !x.checked; upd(); } }
+  else if (/^[1-9]$/.test(e.key)) { const it = S.ids[S.i]; if (it.startsWith("q:") && S.pick == null) { const b = app.querySelectorAll('.opts button')[+e.key - 1]; b?.click(); } else { const x = app.querySelector(`.mp input[data-i="${+e.key - 1}"]`); if (x) { x.checked = !x.checked; upd(); } } }
 });
 document.addEventListener("visibilitychange", () => S && S.secs && tick(true));
-addEventListener("claude:export", e => e.detail.setRows("#app", IDS.map(i => ({Subject: K.subjects[byId[i].subject].short, Card: byId[i].title, Question: byId[i].prompt, "Core takeaway": byId[i].takeaway, Stage: STG[stage(i)], "Last score": P.c[i]?.n ? Math.round(P.c[i].l * 100) + "%" : ""}))));
-
+addEventListener("claude:export", e => e.detail.setRows("#app", LS.map(l => ({Subject: K.subjects[l.s].short, Lesson: l.t, "Why it matters": l.why, "Remember it": l.hook, Finished: P.l[l.id]?.done ? "Yes" : ""}))));
 /* ---------- side clock: study stopwatch (logs sessions) + Apple-style timer ---------- */
 P.tm = Object.assign({sw: {first: null, start: null, acc: 0, subs: {}}, cd: {dur: 600, end: null, left: 600}, tab: "sw"}, P.tm);
 P.log ||= [];
