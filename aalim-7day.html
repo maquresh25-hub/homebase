@@ -56,7 +56,7 @@ body.hc .seg button[aria-pressed=true]{color:var(--ds-bg)}
   <div><h4>Theme</h4><div class="seg" id="themes"></div></div>
   <div><h4>Text size</h4><div class="seg"><button id="zm" aria-label="Smaller text">A−</button><button id="zv" disabled style="opacity:1">100%</button><button id="zp" aria-label="Larger text">A+</button></div></div>
   <div><h4>Reading</h4><div class="seg"><button id="hcBtn" aria-pressed="false">High contrast</button><button id="fcBtn" aria-pressed="false">Focus mode</button></div></div>
-  <div><h4>Your progress</h4><p style="margin:0 0 .5rem;font-size:.85rem;color:var(--ds-text-secondary)">Saved only in this browser. Anyone you share the kit with keeps their own.</p><div class="seg"><button id="expBtn">Copy my progress</button><button id="impBtn">Load progress</button><button id="resetBtn">Reset my progress</button></div><div id="xfer" hidden style="margin-top:.6rem;display:grid;gap:.4rem"><label for="xferTxt" id="xferLbl" style="font-size:.82rem">Paste a progress code</label><textarea id="xferTxt" rows="3" style="width:100%;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--ds-border-strong);background:var(--ds-surface);color:inherit;padding:.5rem"></textarea><div class="seg"><button id="xferGo">Load it</button></div><span id="xferMsg" style="font-size:.82rem"></span></div></div>
+  <div><h4>Your progress</h4><p style="margin:0 0 .5rem;font-size:.85rem;color:var(--ds-text-secondary)">Saved only in this browser. Anyone you share the kit with keeps their own.</p><div class="seg"><button id="expBtn">Copy my progress</button><button id="impBtn">Load progress</button><button id="resetBtn">Reset my progress</button></div><div id="xfer" hidden style="margin-top:.6rem;display:grid;gap:.4rem"><label for="xferTxt" id="xferLbl" style="font-size:.82rem">Paste one or more progress codes</label><textarea id="xferTxt" rows="3" style="width:100%;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--ds-border-strong);background:var(--ds-surface);color:inherit;padding:.5rem"></textarea><div class="seg"><button id="xferGo">Load it</button></div><span id="xferMsg" style="font-size:.82rem"></span></div></div>
 </div>
 
 <style>
@@ -7167,9 +7167,9 @@ document.addEventListener("click", e => {
     navigator.clipboard?.writeText(code).then(() => $("#xferMsg").textContent = "Copied. Open the kit in the other place, tap Load progress, and paste.", () => $("#xferMsg").textContent = "Select the code above and copy it.").catch?.(() => {});
     if (!navigator.clipboard) $("#xferMsg").textContent = "Select the code above and copy it.";
   }
-  else if (t.id === "impBtn") { $("#xfer").hidden = false; $("#xferGo").hidden = false; $("#xferLbl").textContent = "Paste a progress code"; $("#xferTxt").value = ""; $("#xferMsg").textContent = ""; $("#xferTxt").focus(); }
+  else if (t.id === "impBtn") { $("#xfer").hidden = false; $("#xferGo").hidden = false; $("#xferLbl").textContent = "Paste one or more progress codes"; $("#xferTxt").value = ""; $("#xferMsg").textContent = ""; $("#xferTxt").focus(); }
   else if (t.id === "xferGo") {
-    try { const v = $("#xferTxt").value.trim(); if (!v.startsWith("ALIM1:")) throw 0; const d = JSON.parse(decodeURIComponent(escape(atob(v.slice(6))))); ["c","d","r","l","q","log"].forEach(k => { if (d[k]) P[k] = d[k]; }); if (d.tm) P.tm = Object.assign(P.tm || {}, d.tm); save(); $("#xferMsg").textContent = "Progress loaded."; if (view.v !== "sess") render(); }
+    try { const ds = readCodes($("#xferTxt").value); if (!ds.length) throw 0; ds.forEach(mergeP); save(); $("#xferMsg").textContent = ds.length > 1 ? `All ${ds.length} codes added together.` : "Progress added. Paste another code to add that too."; if (view.v !== "sess") render(); }
     catch (e) { $("#xferMsg").textContent = "That code didn’t work. Copy it again from the other kit and paste the whole thing."; }
   }
   else if (t.id === "resetBtn") {
@@ -7177,6 +7177,15 @@ document.addEventListener("click", e => {
     else { t.dataset.arm = 1; t.textContent = "Tap again to erase everything"; setTimeout(() => { if (t.dataset.arm) { delete t.dataset.arm; t.textContent = "Reset my progress"; } }, 4000); }
   }
 });
+/* Merge progress: keeps the best of both, never loses anything. */
+function mergeP(d) {
+  const mx = (a, b) => (a == null ? b : b == null ? a : typeof a === "number" && typeof b === "number" ? Math.max(a, b) : a || b);
+  for (const k of ["c", "d", "l"]) for (const id in d[k] || {}) { const a = P[k][id] ||= {}; for (const f in d[k][id]) a[f] = mx(a[f], d[k][id][f]); }
+  for (const id in d.q || {}) P.q[id] = mx(P.q[id], d.q[id]);
+  for (const id in d.r || {}) if (!P.r[id] || (d.r[id].i || 0) > (P.r[id].i || 0)) P.r[id] = d.r[id];
+  if (Array.isArray(d.log)) { const seen = new Set((P.log ||= []).map(x => JSON.stringify(x))); d.log.forEach(x => { if (!seen.has(JSON.stringify(x))) P.log.push(x); }); }
+}
+const readCodes = v => (v.match(/ALIM1:[A-Za-z0-9+/=]+/g) || []).map(c => JSON.parse(decodeURIComponent(escape(atob(c.slice(6))))));
 const upd = () => { const s = $("#score"); if (s) { const [g, m] = scoreNow(); s.textContent = `${g}/${m}`; } };
 document.addEventListener("change", e => e.target.matches(".mp input") && upd());
 let drag = null;
@@ -7273,11 +7282,11 @@ applyPrefs(); render(); twTick();
 /* A link ending in #load=ALIM1:… offers to load that progress (nothing changes until you tap Load). */
 { const h = decodeURIComponent(location.hash || ""); const m = h.match(/^#load=(ALIM1:[A-Za-z0-9+/=]+)$/);
   if (m) { const bar = document.createElement("div"); bar.className = "card"; bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:200;padding:1rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;max-width:calc(100vw - 24px)";
-    bar.innerHTML = '<b style="flex:1 1 220px">Load the progress from this link? It replaces what this browser has saved.</b><button class="btn pri" id="hlYes">Load progress</button><button class="btn" id="hlNo">Not now</button>';
+    bar.innerHTML = '<b style="flex:1 1 220px">Add the progress from this link? Nothing you’ve done here is lost.</b><button class="btn pri" id="hlYes">Load progress</button><button class="btn" id="hlNo">Not now</button>';
     document.body.appendChild(bar);
     const done = msg => { bar.innerHTML = "<b>" + msg + "</b>"; history.replaceState(null, "", location.pathname); setTimeout(() => bar.remove(), 2500); };
     bar.querySelector("#hlNo").onclick = () => done("Left as it was.");
-    bar.querySelector("#hlYes").onclick = () => { try { const d = JSON.parse(decodeURIComponent(escape(atob(m[1].slice(6))))); ["c","d","r","l","q","log"].forEach(k => { if (d[k]) P[k] = d[k]; }); if (d.tm) P.tm = Object.assign(P.tm || {}, d.tm); save(); render(); twTick(); done("Progress loaded."); } catch (e) { done("That link’s progress code didn’t work."); } };
+    bar.querySelector("#hlYes").onclick = () => { try { readCodes(m[1]).forEach(mergeP); save(); render(); twTick(); done("Progress loaded."); } catch (e) { done("That link’s progress code didn’t work."); } };
   } }
 }
 </script>
