@@ -7270,6 +7270,15 @@ setInterval(twTick, 1000);
 if (P.tm.sw.start && Date.now() - P.la > 2 * 3600e3) { P.tm.tab = "sw"; twOpen(true); }
 
 applyPrefs(); render(); twTick();
+/* A link ending in #load=ALIM1:… offers to load that progress (nothing changes until you tap Load). */
+{ const h = decodeURIComponent(location.hash || ""); const m = h.match(/^#load=(ALIM1:[A-Za-z0-9+/=]+)$/);
+  if (m) { const bar = document.createElement("div"); bar.className = "card"; bar.style.cssText = "position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:200;padding:1rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;max-width:calc(100vw - 24px)";
+    bar.innerHTML = '<b style="flex:1 1 220px">Load the progress from this link? It replaces what this browser has saved.</b><button class="btn pri" id="hlYes">Load progress</button><button class="btn" id="hlNo">Not now</button>';
+    document.body.appendChild(bar);
+    const done = msg => { bar.innerHTML = "<b>" + msg + "</b>"; history.replaceState(null, "", location.pathname); setTimeout(() => bar.remove(), 2500); };
+    bar.querySelector("#hlNo").onclick = () => done("Left as it was.");
+    bar.querySelector("#hlYes").onclick = () => { try { const d = JSON.parse(decodeURIComponent(escape(atob(m[1].slice(6))))); ["c","d","r","l","q","log"].forEach(k => { if (d[k]) P[k] = d[k]; }); if (d.tm) P.tm = Object.assign(P.tm || {}, d.tm); save(); render(); twTick(); done("Progress loaded."); } catch (e) { done("That link’s progress code didn’t work."); } };
+  } }
 }
 </script>
 </body>
