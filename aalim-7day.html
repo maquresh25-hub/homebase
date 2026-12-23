@@ -56,7 +56,7 @@ body.hc .seg button[aria-pressed=true]{color:var(--ds-bg)}
   <div><h4>Theme</h4><div class="seg" id="themes"></div></div>
   <div><h4>Text size</h4><div class="seg"><button id="zm" aria-label="Smaller text">A−</button><button id="zv" disabled style="opacity:1">100%</button><button id="zp" aria-label="Larger text">A+</button></div></div>
   <div><h4>Reading</h4><div class="seg"><button id="hcBtn" aria-pressed="false">High contrast</button><button id="fcBtn" aria-pressed="false">Focus mode</button></div></div>
-  <div><h4>Your progress</h4><p style="margin:0 0 .5rem;font-size:.85rem;color:var(--ds-text-secondary)">Saved only in this browser. Anyone you share the kit with keeps their own.</p><div class="seg"><button id="resetBtn">Reset my progress</button></div></div>
+  <div><h4>Your progress</h4><p style="margin:0 0 .5rem;font-size:.85rem;color:var(--ds-text-secondary)">Saved only in this browser. Anyone you share the kit with keeps their own.</p><div class="seg"><button id="expBtn">Copy my progress</button><button id="impBtn">Load progress</button><button id="resetBtn">Reset my progress</button></div><div id="xfer" hidden style="margin-top:.6rem;display:grid;gap:.4rem"><label for="xferTxt" id="xferLbl" style="font-size:.82rem">Paste a progress code</label><textarea id="xferTxt" rows="3" style="width:100%;font:14px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--ds-border-strong);background:var(--ds-surface);color:inherit;padding:.5rem"></textarea><div class="seg"><button id="xferGo">Load it</button></div><span id="xferMsg" style="font-size:.82rem"></span></div></div>
 </div>
 
 <style>
@@ -173,7 +173,7 @@ body.focus main{padding-top:2rem}
 .vn-spd button[aria-pressed=true]{background:var(--ds-accent-hover);color:#fff}
 .vn-lbl{font-size:.75rem;color:var(--ds-text-secondary)}
 .vn-err{grid-column:1/-1;font-size:.82rem}
-.vn-err a{color:var(--ds-accent-hover);font-weight:600}
+.vn-err a,.vn-open{color:var(--ds-accent-hover);font-weight:700}
 </style>
 
 <style>
@@ -6813,7 +6813,7 @@ function bars(id) { let x = [...id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)
 function player(k) {
   if (!k || !REC[k.d]) return "";
   const b = bars(k.d + k.a), dur = k.b - k.a;
-  return `<div class="vn" data-rec="${esc(REC[k.d])}" data-a="${k.a}" data-b="${k.b}"><button class="vn-play" aria-label="Play teacher excerpt">${ICON.play}</button><div><div class="vn-wave" role="slider" tabindex="0" aria-label="Seek within excerpt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="vn-bars">${b}</div><div class="vn-bars on">${b}</div><span class="vn-dot"></span></div><div class="vn-meta"><span class="vn-time">0:00 / ${mmss(dur)}</span><span class="vn-spd" role="group" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r => `<button data-r="${r}" aria-pressed="${r === P.s.spd}">${r}×</button>`).join("")}</span></div><div class="vn-lbl">${esc(k.l)} · from ${mmss(k.a)} in the class recording</div></div></div>`;
+  return `<div class="vn" data-rec="${esc(REC[k.d])}" data-a="${k.a}" data-b="${k.b}"><button class="vn-play" aria-label="Play teacher excerpt">${ICON.play}</button><div><div class="vn-wave" role="slider" tabindex="0" aria-label="Seek within excerpt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="vn-bars">${b}</div><div class="vn-bars on">${b}</div><span class="vn-dot"></span></div><div class="vn-meta"><span class="vn-time">0:00 / ${mmss(dur)}</span><span class="vn-spd" role="group" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r => `<button data-r="${r}" aria-pressed="${r === P.s.spd}">${r}×</button>`).join("")}</span></div><div class="vn-lbl">${esc(k.l)} · <a class="vn-open" href="https://drive.google.com/file/d/${esc(REC[k.d])}/view?t=${k.a}" target="_blank" rel="noopener">Open in Google Drive ↗</a> · skip to ${mmss(k.a)}</div></div></div>`;
 }
 const cardClip = c => player(clipOfCard(c));
 const rel = el => cur === el ? Math.min(+el.dataset.b - +el.dataset.a, Math.max(0, audio.currentTime - +el.dataset.a)) : 0;
@@ -6840,8 +6840,9 @@ function toggle(el) {
   else audio.pause();
 }
 function fail(el) {
+  try { audio.pause(); } catch (e) {} paint(el);
   if (el.querySelector(".vn-frame")) return;
-  el.insertAdjacentHTML("beforeend", `<div class="vn-frame"><span>Streaming didn’t start here, so here is Drive’s own player. Skip to ${mmss(+el.dataset.a)}.</span><iframe src="https://drive.google.com/file/d/${esc(el.dataset.rec)}/preview" allow="autoplay" loading="lazy" title="Class recording"></iframe></div>`);
+  el.insertAdjacentHTML("beforeend", `<div class="vn-frame"><span>This clip can’t play inside the kit. <a class="vn-open" href="https://drive.google.com/file/d/${esc(el.dataset.rec)}/view?t=${el.dataset.a}" target="_blank" rel="noopener">Open it in Google Drive ↗</a> and skip to <b>${mmss(+el.dataset.a)}</b>; the teaching ends at ${mmss(+el.dataset.b)}.</span></div>`);
 }
 audio.addEventListener("timeupdate", () => { if (!cur || !document.contains(cur)) return; if (audio.currentTime >= +cur.dataset.b) { audio.pause(); try { audio.currentTime = +cur.dataset.b; } catch (e) {} } paint(cur); });
 ["play", "pause", "loadedmetadata", "ended"].forEach(e => audio.addEventListener(e, () => cur && document.contains(cur) && paint(cur)));
@@ -7043,6 +7044,17 @@ document.addEventListener("click", e => {
   else if (t.id === "zm" || t.id === "zp") { P.s.z = Math.min(1.6, Math.max(.85, Math.round((P.s.z + (t.id === "zp" ? .1 : -.1)) * 100) / 100)); save(); applyPrefs(); }
   else if (t.id === "hcBtn") { P.s.hc = !P.s.hc; save(); applyPrefs(); }
   else if (t.id === "fcBtn") { P.s.focus = !P.s.focus; save(); applyPrefs(); }
+  else if (t.id === "expBtn") {
+    const code = "ALIM1:" + btoa(unescape(encodeURIComponent(JSON.stringify({c: P.c, d: P.d, r: P.r, l: P.l, q: P.q, log: P.log, tm: P.tm}))));
+    $("#xfer").hidden = false; $("#xferGo").hidden = true; $("#xferLbl").textContent = "Your progress code"; $("#xferTxt").value = code; $("#xferTxt").select();
+    navigator.clipboard?.writeText(code).then(() => $("#xferMsg").textContent = "Copied. Open the kit in the other place, tap Load progress, and paste.", () => $("#xferMsg").textContent = "Select the code above and copy it.").catch?.(() => {});
+    if (!navigator.clipboard) $("#xferMsg").textContent = "Select the code above and copy it.";
+  }
+  else if (t.id === "impBtn") { $("#xfer").hidden = false; $("#xferGo").hidden = false; $("#xferLbl").textContent = "Paste a progress code"; $("#xferTxt").value = ""; $("#xferMsg").textContent = ""; $("#xferTxt").focus(); }
+  else if (t.id === "xferGo") {
+    try { const v = $("#xferTxt").value.trim(); if (!v.startsWith("ALIM1:")) throw 0; const d = JSON.parse(decodeURIComponent(escape(atob(v.slice(6))))); ["c","d","r","l","q","log"].forEach(k => { if (d[k]) P[k] = d[k]; }); if (d.tm) P.tm = Object.assign(P.tm || {}, d.tm); save(); $("#xferMsg").textContent = "Progress loaded."; if (view.v !== "sess") render(); }
+    catch (e) { $("#xferMsg").textContent = "That code didn’t work. Copy it again from the other kit and paste the whole thing."; }
+  }
   else if (t.id === "resetBtn") {
     if (t.dataset.arm) { P.c = {}; P.d = {}; P.r = {}; P.l = {}; P.q = {}; save(); t.textContent = "Progress erased"; delete t.dataset.arm; if (view.v !== "sess") render(); }
     else { t.dataset.arm = 1; t.textContent = "Tap again to erase everything"; setTimeout(() => { if (t.dataset.arm) { delete t.dataset.arm; t.textContent = "Reset my progress"; } }, 4000); }
