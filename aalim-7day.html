@@ -258,6 +258,8 @@ body.focus main{padding-top:2rem}
 .vn-frame{grid-column:1/-1;display:grid;gap:.3rem;font-size:.8rem;color:var(--ds-text-secondary)}
 .vn-frame iframe{width:100%;height:84px;border:0;border-radius:12px;background:var(--ds-surface)}
 .lhead{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.arw{font-family:var(--ak-arabic);font-size:1.15em;line-height:1.5;font-style:normal;letter-spacing:0}
+h1 .arw,h2 .arw,h3 .arw{font-size:.9em}
 </style>
 <script>
 /* ʿAlim exam kit data. Derived from Muhammad’s class notes, Assessment I feedback, and class-clip summaries through 12/17/2026. Raw transcripts and audio are not in this file. */
@@ -6481,7 +6483,7 @@ window.LESSONS = [
   {q:"“Don’t do (you, feminine singular)” is:", o:["لَا تَفْعَلِي","لَا تَفْعَلِينَ","لَا تَفْعَلْنَ","لَا تَفْعَلِ"], w:"Jazm drops the nūn of tafʿalīna. Lā tafʿalna is feminine plural."},
   {q:"Which of these is a broken plural?", o:["عُلَمَاءُ","عَالِمُونَ","عَالِمَاتٌ","عَالِمَانِ"], w:"ʿUlamāʾ changes the form of ʿālim."}
  ],
- cue:[{k:"cloze", q:"Fill in the endings", t:"Dual: ʿābid[āni] in rafʿ, ʿābid[ayni] in naṣb and jarr. Sound plural: ʿābid[ūna], ʿābid[īna].", x:["ātun","īni","ūni"]}],
+ cue:[{k:"match", q:"Match each form to its state", pairs:[["Dual, rafʿ","عَابِدَانِ"],["Dual, naṣb and jarr","عَابِدَيْنِ"],["Sound plural, rafʿ","عَابِدُونَ"],["Sound plural, naṣb and jarr","عَابِدِينَ"]]}],
  cards:["sf-l11-fail","sf-l11-states","sf-l11-dual-plural","sf-daily-oral"]},
 
 {id:"sf-tafdil", s:"sarf", t:"Ṣarf 2: the comparative (ism al-tafḍīl)",
@@ -6501,7 +6503,7 @@ window.LESSONS = [
 {id:"sf-mafuul", s:"sarf", t:"Ṣarf 3: the one acted on (ism al-mafʿūl)",
  why:"Same endings as the doer, one new pattern.",
  teach:[
-  ["Pattern","- Mafʿūl, “that which was done.” Put the three root letters into ma- … -ū-: ḍ-r-b → maḍrūb (struck). Feminine maḍrūba.\n- Endings are exactly like ism al-fāʿil: mafʿūlun, mafʿūlāni, mafʿūlūna; mafʿūlatun…; naṣb mafʿūlan, mafʿūlayni, mafʿūlīna…"],
+  ["Pattern","- Mafʿūl, “that which was done.” Put the three root letters into the pattern مَفْعُول: ḍ-r-b → maḍrūb (struck). Feminine maḍrūba.\n- Endings are exactly like ism al-fāʿil: mafʿūlun, mafʿūlāni, mafʿūlūna; mafʿūlatun…; naṣb mafʿūlan, mafʿūlayni, mafʿūlīna…"],
   ["Plurals","- Passive participles mostly don’t take broken plurals; they use the sound plurals."]
  ],
  hook:"Fāʿil does it; mafʿūl gets it done to it: kātib writes, maktūb is written.",
@@ -6707,6 +6709,108 @@ Object.assign(window.CARD_PATCH, {
   "zad-h3-recite": {answer:"A person is with whom he loves. Use “he,” not “they.”"}
 });
 </script>
+<script>/* Transliteration → Arabic script. Phrases are matched before single words. Keys are lower-case. */
+window.AR_PHRASES = {
+"al-dunyā sijn al-muʾmin wa jannat al-kāfir":"الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ","al-bādiʾu bi-l-salāmi barīʾun min al-kibr":"الْبَادِئُ بِالسَّلَامِ بَرِيءٌ مِنَ الْكِبْرِ","al-ghībatu ashaddu min al-zinā":"الْغِيبَةُ أَشَدُّ مِنَ الزِّنَا","al-khamr jimāʿ al-ithm":"الْخَمْرُ جِمَاعُ الْإِثْمِ","ʿajaban li-amri al-muʾmin":"عَجَبًا لِأَمْرِ الْمُؤْمِنِ","dhahaba bi":"ذَهَبَ بِـ","al-siwāku maṭharatun (or miṭharatun) li-l-fami marḍātun li-l-rabb":"السِّوَاكُ مَطْهَرَةٌ (أو مِطْهَرَةٌ) لِلْفَمِ مَرْضَاةٌ لِلرَّبِّ","al-yadu al-ʿulyā khayrun min al-yadi al-suflā":"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى","al-jarasu mazāmīru al-shayṭān":"الْجَرَسُ مَزَامِيرُ الشَّيْطَانِ","al-ṭuhūru shaṭru al-īmān":"الطُّهُورُ شَطْرُ الْإِيمَانِ","al-marʾu maʿa man aḥabb":"الْمَرْءُ مَعَ مَنْ أَحَبَّ",
+"abū jaʿfar aḥmad":"أبو جعفر أحمد","abū jaʿfar":"أبو جعفر","abū ḥanīfa":"أبو حنيفة","abū hurayra":"أبو هريرة",
+"al-bādiʾu bi-l-salāmi barīʾun mina l-kibr":"الْبَادِئُ بِالسَّلَامِ بَرِيءٌ مِنَ الْكِبْرِ","al-bādiʾu bi-l-salāmi barīʾun":"الْبَادِئُ بِالسَّلَامِ بَرِيءٌ",
+"al-duʿāʾu mukhkhu l-ʿibāda":"الدُّعَاءُ مُخُّ الْعِبَادَةِ","al-duʿāʾu huwa l-ʿibāda":"الدُّعَاءُ هُوَ الْعِبَادَةُ",
+"al-dīnu l-naṣīḥa":"الدِّينُ النَّصِيحَةُ","al-dīnu al-naṣīḥah":"الدِّينُ النَّصِيحَةُ","al-dīnu al-naṣīḥa":"الدِّينُ النَّصِيحَةُ",
+"al-muʾminu gharrun karīm wa l-fājiru khibbun laʾīm":"الْمُؤْمِنُ غِرٌّ كَرِيمٌ وَالْفَاجِرُ خِبٌّ لَئِيمٌ","al-muʾminu gharrun karīm":"الْمُؤْمِنُ غِرٌّ كَرِيمٌ","al-fājiru khibbun laʾīm":"الْفَاجِرُ خِبٌّ لَئِيمٌ",
+"al-majālisu bi-l-amāna":"الْمَجَالِسُ بِالْأَمَانَةِ","al-majālis bi-l-amāna":"الْمَجَالِسُ بِالْأَمَانَةِ",
+"al-marʾu maʿa man aḥabba":"الْمَرْءُ مَعَ مَنْ أَحَبَّ","al-marʾu maʿa man aḥabb":"الْمَرْءُ مَعَ مَنْ أَحَبَّ",
+"al-mukhālafa li-l-ḥawādith":"المخالفة للحوادث","mukhālafa li-l-ḥawādith":"مخالفة للحوادث",
+"al-siwāku maṭharatun li-l-fami marḍātun li-l-rabb":"السِّوَاكُ مَطْهَرَةٌ لِلْفَمِ مَرْضَاةٌ لِلرَّبِّ","al-siwāku maṭharatun":"السِّوَاكُ مَطْهَرَةٌ",
+"al-waʿd wa-l-waʿīd":"الوعد والوعيد","al-ḥadath al-aṣghar":"الحدث الأصغر","al-ḥadath al-akbar":"الحدث الأكبر",
+"al-ḥayāʾ al-sharʿī":"الحياء الشرعي","al-ḥayāʾ al-ṭabīʿī":"الحياء الطبيعي","al-ḥayāʾ al-fiṭrī":"الحياء الفطري","al-ḥayāʾ min allāh":"الحياء من الله","min allāh":"من الله",
+"al-ḥayāʾu shuʿbatun mina l-īmān":"الْحَيَاءُ شُعْبَةٌ مِنَ الْإِيمَانِ","al-ḥayāʾu shuʿbatun":"الْحَيَاءُ شُعْبَةٌ",
+"al-ṭuhūru shaṭru l-īmān":"الطُّهُورُ شَطْرُ الْإِيمَانِ","al-ṭuhūru shaṭru al-īmān":"الطُّهُورُ شَطْرُ الْإِيمَانِ",
+"al-ẓulmu ẓulumātun yawma l-qiyāma":"الظُّلْمُ ظُلُمَاتٌ يَوْمَ الْقِيَامَةِ","al-ẓulmu ẓulumātun":"الظُّلْمُ ظُلُمَاتٌ","al-ẓulmu ẓulumāt":"الظُّلْمُ ظُلُمَاتٌ",
+"al-khamru jimāʿu l-ithm":"الْخَمْرُ جِمَاعُ الْإِثْمِ","al-dunyā sijnu l-muʾmin wa jannatu l-kāfir":"الدُّنْيَا سِجْنُ الْمُؤْمِنِ وَجَنَّةُ الْكَافِرِ",
+"al-yadu l-ʿulyā khayrun mina l-yadi l-suflā":"الْيَدُ الْعُلْيَا خَيْرٌ مِنَ الْيَدِ السُّفْلَى","al-yadu l-ʿulyā":"الْيَدُ الْعُلْيَا","al-aʿlā":"الأعلى",
+"al-jarasu mazāmīru l-shayṭān":"الْجَرَسُ مَزَامِيرُ الشَّيْطَانِ","mazāmīru l-shayṭān":"مزامير الشيطان","mazāmīru al-shayṭān":"مزامير الشيطان",
+"al-ghībatu ashaddu mina l-zinā":"الْغِيبَةُ أَشَدُّ مِنَ الزِّنَا","al-anātu mina llāhi wa l-ʿajalatu mina l-shayṭān":"الْأَنَاةُ مِنَ اللَّهِ وَالْعَجَلَةُ مِنَ الشَّيْطَانِ",
+"innamā l-aʿmālu bi-l-niyyāt":"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ","innamā al-aʿmālu bi-l-niyyāt":"إِنَّمَا الْأَعْمَالُ بِالنِّيَّاتِ","al-aʿmālu bi-l-niyyāt":"الْأَعْمَالُ بِالنِّيَّاتِ",
+"wa innamā li-kulli mriʾin mā nawā":"وَإِنَّمَا لِكُلِّ امْرِئٍ مَا نَوَى","li-kulli mriʾin mā nawā":"لِكُلِّ امْرِئٍ مَا نَوَى",
+"ilā allāh wa rasūlihi":"إلى الله ورسوله","ilā mā hājara ilayhi":"إلى ما هاجر إليه","ilā mā hājara":"إلى ما هاجر","dunyā yuṣībuhā":"دنيا يصيبها","imraʾatin yatazawwajuhā":"امرأة يتزوجها","imraʾa yatazawwajuhā":"امرأة يتزوجها",
+"law kāna fīhimā ālihatun illā allāhu la-fasadatā":"لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا",
+"laysa ka-mithlihī shayʾ":"لَيْسَ كَمِثْلِهِ شَيْءٌ","wa huwa l-samīʿu l-baṣīr":"وَهُوَ السَّمِيعُ الْبَصِيرُ","wa huwa ahwanu ʿalayh":"وَهُوَ أَهْوَنُ عَلَيْهِ","qul huwa allāhu aḥad":"قُلْ هُوَ اللَّهُ أَحَدٌ",
+"lahū maʿnā l-rubūbiyya wa lā marbūb":"لَهُ مَعْنَى الرُّبُوبِيَّةِ وَلَا مَرْبُوبَ","laysa baʿda khalqi l-khalqi stafāda sma l-khāliq":"لَيْسَ بَعْدَ خَلْقِ الْخَلْقِ اسْتَفَادَ اسْمَ الْخَالِقِ",
+"mā zāla bi-ṣifātihi qadīman qabla khalqihi":"مَا زَالَ بِصِفَاتِهِ قَدِيمًا قَبْلَ خَلْقِهِ","mā zāla bi-ṣifātihi qadīman":"مَا زَالَ بِصِفَاتِهِ قَدِيمًا",
+"khalaqa l-khalqa bi-ʿilmihi, wa qaddara lahum aqdāran, wa ḍaraba lahum ājālan":"خَلَقَ الْخَلْقَ بِعِلْمِهِ، وَقَدَّرَ لَهُمْ أَقْدَارًا، وَضَرَبَ لَهُمْ آجَالًا",
+"wa ʿalima mā hum ʿāmilūna qabla an yakhluqahum":"وَعَلِمَ مَا هُمْ عَامِلُونَ قَبْلَ أَنْ يَخْلُقَهُمْ","wa kullu shayʾin yajrī bi-taqdīrihi wa mashīʾatihi…":"وَكُلُّ شَيْءٍ يَجْرِي بِتَقْدِيرِهِ وَمَشِيئَتِهِ…",
+"mutaʿālin ʿan al-aḍdād wa-l-andād":"مُتَعَالٍ عَنِ الْأَضْدَادِ وَالْأَنْدَادِ","āmannā bi-dhālika kullihi wa ayqannā anna kullan min ʿindihi":"آمَنَّا بِذَلِكَ كُلِّهِ وَأَيْقَنَّا أَنَّ كُلًّا مِنْ عِنْدِهِ",
+"wa llāhu khalaqakum wa mā taʿmalūn":"وَاللَّهُ خَلَقَكُمْ وَمَا تَعْمَلُونَ","bi-mā kuntum taksibūn":"بِمَا كُنْتُمْ تَكْسِبُونَ",
+"wa mā yanṭiqu ʿani l-hawā, in huwa illā waḥyun yūḥā":"وَمَا يَنْطِقُ عَنِ الْهَوَى، إِنْ هُوَ إِلَّا وَحْيٌ يُوحَى","wa mā yanṭiqu ʿani l-hawā in huwa illā waḥyun yūḥā":"وَمَا يَنْطِقُ عَنِ الْهَوَى إِنْ هُوَ إِلَّا وَحْيٌ يُوحَى",
+"al-ḥadīthu yufassiru baʿḍuhū baʿḍan":"الْحَدِيثُ يُفَسِّرُ بَعْضُهُ بَعْضًا","lā taʾkhudhuhū sinatun wa lā nawm":"لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ",
+"lā huwa wa lā ghayruhū":"لا هو ولا غيره","lā ilāha illā allāh":"لا إله إلا الله","kullu muskirin ḥarām":"كُلُّ مُسْكِرٍ حَرَامٌ","dhikruka akhāka bi-mā yakrah":"ذِكْرُكَ أَخَاكَ بِمَا يَكْرَهُ",
+"ʿajaban li-amri l-muʾmin":"عَجَبًا لِأَمْرِ الْمُؤْمِنِ","biḍʿun wa sabʿūn":"بِضْعٌ وَسَبْعُونَ","al-ḥajju ʿarafa":"الْحَجُّ عَرَفَةُ",
+"khāliqun bi-lā ḥāja":"خَالِقٌ بِلَا حَاجَةٍ","rāziqun bi-lā muʾna":"رَازِقٌ بِلَا مُؤْنَةٍ","mumītun bi-lā makhāfa":"مُمِيتٌ بِلَا مَخَافَةٍ","bāʿithun bi-lā mashaqqa":"بَاعِثٌ بِلَا مَشَقَّةٍ",
+"ṣallā llāhu ʿalayhi wa sallam":"صلى الله عليه وسلم","ṣallallāhu ʿalayhi wa sallam":"صلى الله عليه وسلم","ahl al-ʿadl wa-l-tawḥīd":"أهل العدل والتوحيد","ahl al-ʿadl wa l-tawḥīd":"أهل العدل والتوحيد",
+"al-manzila bayna al-manzilatayn":"المنزلة بين المنزلتين","al-amr bi-l-maʿrūf wa-l-nahy ʿan al-munkar":"الأمر بالمعروف والنهي عن المنكر","al-amr bi-l-maʿrūf":"الأمر بالمعروف","amr bi-l-maʿrūf":"الأمر بالمعروف",
+"al-uṣūl al-khamsa":"الأصول الخمسة","ahl al-sunna":"أهل السنة","ahl al-sunna wa jamaʿa":"أهل السنة والجماعة",
+"wājib al-wujūd":"واجب الوجود","mumkin al-wujūd":"ممكن الوجود","mustaḥīl al-wujūd":"مستحيل الوجود","dalīl al-ḥudūth":"دليل الحدوث","dalīl al-imkān":"دليل الإمكان","burhān al-tamānuʿ":"برهان التمانع",
+"kāf zāʾida":"كاف زائدة","jāmiʿ al-ʿulūm wa-l-ḥikam":"جامع العلوم والحكم","shuʿab al-īmān":"شعب الإيمان","zād al-ṭālibīn":"زاد الطالبين","al-ʿaqīda al-ṭaḥāwiyya":"العقيدة الطحاوية",
+"mirqāt al-mafātīḥ":"مرقاة المفاتيح","marāqī al-falāḥ":"مراقي الفلاح","masʾalat al-taqdīr":"مسألة التقدير","ṣaḥīḥ al-bukhārī":"صحيح البخاري","ṣaḥīḥ muslim":"صحيح مسلم","uṣūl al-ḥadīth":"أصول الحديث",
+"al-lawḥ al-maḥfūẓ":"اللوح المحفوظ","al-ghaniyy al-muṭlaq":"الغني المطلق","ḥujjat al-islām":"حجة الإسلام","al-ḥasan al-baṣrī":"الحسن البصري","wāṣil ibn ʿaṭāʾ":"واصل بن عطاء",
+"ibn muḥammad ibn salāma":"ابن محمد بن سلامة","aḥmad ibn ḥanbal":"أحمد بن حنبل","ʿabd allāh ibn ʿumar":"عبد الله بن عمر","ibn ʿumar":"ابن عمر","ʿabd allāh":"عبد الله","imām aḥmad":"الإمام أحمد",
+"jumla fiʿliyya":"جملة فعلية","jumla ismiyya":"جملة اسمية","ism al-fāʿil":"اسم الفاعل","ism al-mafʿūl":"اسم المفعول","ism al-ẓarf":"اسم الظرف","ism al-āla":"اسم الآلة","ism al-tafḍīl":"اسم التفضيل","ism ishārah":"اسم إشارة",
+"asmāʾ mushtaqqa":"أسماء مشتقة","fiʿl al-nahy":"فعل النهي","lā al-nāhiya":"لا الناهية","nūn al-tawkīd":"نون التوكيد","tāʾ marbūṭa":"تاء مربوطة","maṣdar mīmī":"مصدر ميمي","ghayr munṣarif":"غير منصرف","ghayr ʿāqil":"غير عاقل",
+"jamʿ mukassar":"جمع مكسر","jamʿ sālim":"جمع سالم","muḍāf ilayh":"مضاف إليه","muḍāf ilayhi":"مضاف إليه","mafʿūl bihi":"مفعول به","ḥurūf shamsiyya":"حروف شمسية","ḥurūf qamariyya":"حروف قمرية","mushār ilayh":"مشار إليه",
+"ṣifa nafsiyya":"صفة نفسية","ṣifāt salbiyya":"صفات سلبية","ṣifāt al-maʿānī":"صفات المعاني","ṣifāt maʿnawiyya":"صفات معنوية","al-qiyām bi-nafsihi":"القيام بنفسه","qiyām bi-nafsihi":"القيام بنفسه",
+"khāliq bi-l-quwwa":"خالق بالقوة","bi-l-quwwa":"بالقوة","bi-l-fiʿl":"بالفعل","makrūh taḥrīmī":"مكروه تحريمي","makrūh tanzīhī":"مكروه تنزيهي","sunna muʾakkada":"سنة مؤكدة",
+"al-masḥ ʿalā al-khuffayn":"المسح على الخفين","al-ḥadath":"الحدث","sajdat al-tilāwa":"سجدة التلاوة","radd al-salām":"رد السلام","fiqh":"الفقه",
+"thulāthī mujarrad":"ثلاثي مجرد","bāb faʿula":"باب فَعُلَ","kawnuhu ḥayyan":"كونه حيًّا","kawnuhu ʿalīman":"كونه عليمًا","kawnuhu murīdan":"كونه مريدًا","kawnuhu qādiran":"كونه قادرًا","kawnuhu mutakalliman":"كونه متكلمًا","kawnuhu samīʿan":"كونه سميعًا","kawnuhu baṣīran":"كونه بصيرًا",
+"hādhā kitābun jadīdun, huwa min baljīkā":"هَٰذَا كِتَابٌ جَدِيدٌ، هُوَ مِنْ بَلْجِيكَا","hādhihi kutubun jadīdatun, hiya min baljīkā":"هَٰذِهِ كُتُبٌ جَدِيدَةٌ، هِيَ مِنْ بَلْجِيكَا","hāʾulāʾi ṭullābun jududun, hum min baljīkā":"هَٰؤُلَاءِ طُلَّابٌ جُدُدٌ، هُمْ مِنْ بَلْجِيكَا",
+"hādhā kitābun jadīdun":"هَٰذَا كِتَابٌ جَدِيدٌ","hādhihi kutubun jadīdatun":"هَٰذِهِ كُتُبٌ جَدِيدَةٌ","hāʾulāʾi ṭullābun judud":"هَٰؤُلَاءِ طُلَّابٌ جُدُدٌ","hāʾulāʾi ṭullābun jududun":"هَٰؤُلَاءِ طُلَّابٌ جُدُدٌ","hāʾulāʾi ṭullābun":"هَٰؤُلَاءِ طُلَّابٌ","ulāʾika ṭullābun":"أُولَٰئِكَ طُلَّابٌ","ulāʾika ṭullāb":"أُولَٰئِكَ طُلَّاب","tilka ṭullāb":"تِلْكَ طُلَّاب",
+"hādhihi sayyāratun jadīdatun":"هَٰذِهِ سَيَّارَةٌ جَدِيدَةٌ","hādhā sayyāratun":"هَٰذَا سَيَّارَةٌ","hādhihi sayyāratun":"هَٰذِهِ سَيَّارَةٌ","hādhā kitābun":"هَٰذَا كِتَابٌ","hādhā l-kitābu":"هَٰذَا الْكِتَابُ","hādhā al-kitābu":"هَٰذَا الْكِتَابُ","hādhā ṭālibun":"هَٰذَا طَالِبٌ","hādhā ṭālibun jadīdun":"هَٰذَا طَالِبٌ جَدِيدٌ",
+"hādhā baytun":"هَٰذَا بَيْتٌ","hādhihi baytun":"هَٰذِهِ بَيْتٌ","hādhā l-baytu kabīratun":"هَٰذَا الْبَيْتُ كَبِيرَةٌ","hādhā l-baytu kabīrun":"هَٰذَا الْبَيْتُ كَبِيرٌ","hādhihi madrasatun":"هَٰذِهِ مَدْرَسَةٌ","hādhihi anhārun":"هَٰذِهِ أَنْهَارٌ","tilka sayyārātun":"تِلْكَ سَيَّارَاتٌ","al-nujūmu jamīlatun":"النُّجُومُ جَمِيلَةٌ",
+"dhālika l-bābu maftūḥun":"ذَٰلِكَ الْبَابُ مَفْتُوحٌ","dhālika l-bāb":"ذَٰلِكَ الْبَاب","al-waladu l-ṣaghīru khalfa l-bayti":"الْوَلَدُ الصَّغِيرُ خَلْفَ الْبَيْتِ","al-waladu l-ṣaghīru":"الْوَلَدُ الصَّغِيرُ","tilka l-madrasatu":"تِلْكَ الْمَدْرَسَةُ",
+"li-man hādhihi l-aqlāmu":"لِمَنْ هَٰذِهِ الْأَقْلَامُ","li-man hādhihi l-aqlāmu yā muḥammadu":"لِمَنْ هَٰذِهِ الْأَقْلَامُ يَا مُحَمَّدُ","hādhihi l-aqlām":"هَٰذِهِ الْأَقْلَام","hādhihi l-aqlāmu":"هَٰذِهِ الْأَقْلَامُ","hādhihi al-aqlāmu":"هَٰذِهِ الْأَقْلَامُ",
+"kitābu l-ṭālibi":"كِتَابُ الطَّالِبِ","kitābu al-ṭālibi":"كِتَابُ الطَّالِبِ","kitābu l-ṭālibu":"كِتَابُ الطَّالِبُ","kitābu al-ṭālibu":"كِتَابُ الطَّالِبُ","bābu l-masjidi":"بَابُ الْمَسْجِدِ","bābu al-masjidi":"بَابُ الْمَسْجِدِ","maktabu l-mudarrisi":"مَكْتَبُ الْمُدَرِّسِ","maktabu al-mudarrisi":"مَكْتَبُ الْمُدَرِّسِ",
+"al-baytu kabīrun":"الْبَيْتُ كَبِيرٌ","al-baytu l-kabīru":"الْبَيْتُ الْكَبِيرُ","al-baytu al-kabīru":"الْبَيْتُ الْكَبِيرُ","al-mudarrisu fī l-masjidi":"الْمُدَرِّسُ فِي الْمَسْجِدِ","fī l-masjidi":"فِي الْمَسْجِدِ","fī l-masjid":"فِي الْمَسْجِدِ",
+"lī ukhtun wāḥidatun":"لِي أُخْتٌ وَاحِدَةٌ","lī ukhtun wāḥida":"لِي أُخْتٌ وَاحِدَةٌ","a-ʿindaka qalamun yā muḥammad":"أَعِنْدَكَ قَلَمٌ يَا مُحَمَّدُ","a-ʿindaka qalamun":"أَعِنْدَكَ قَلَمٌ","ʿindaka qalamun":"عِنْدَكَ قَلَمٌ","qalamun laka":"قَلَمٌ لَكَ","hal laka akh":"هَلْ لَكَ أَخٌ","lā, laysa lī akh":"لَا، لَيْسَ لِي أَخٌ","a-laki akhun aw ukht":"أَلَكِ أَخٌ أَوْ أُخْتٌ",
+"ayna akhūkunna":"أَيْنَ أَخُوكُنَّ","ayna dhahabtum yā ikhwānu":"أَيْنَ ذَهَبْتُمْ يَا إِخْوَانُ","dhahabnā ilā al-sūqi":"ذَهَبْنَا إِلَى السُّوقِ","uḥibbu allāha":"أُحِبُّ اللَّهَ","uḥibbu l-nabiyya":"أُحِبُّ النَّبِيَّ","uḥibbu l-lughata l-ʿarabiyya":"أُحِبُّ اللُّغَةَ الْعَرَبِيَّةَ",
+"fī masājida":"فِي مَسَاجِدَ","fī masājidin":"فِي مَسَاجِدٍ","lā tafʿalanna":"لَا تَفْعَلَنَّ","lā tafʿalna":"لَا تَفْعَلْنَ","lā tafʿalā":"لَا تَفْعَلَا","lā tafʿalū":"لَا تَفْعَلُوا","lā tafʿalī":"لَا تَفْعَلِي","lā tafʿal":"لَا تَفْعَلْ",
+"ḍ-r-b":"ض ر ب","ẓ-l-m":"ظ ل م","s-j-d":"س ج د","k-t-b":"ك ت ب","a-t-y-n":"أ ت ي ن",
+"kalām al-nās":"كلام الناس","bholā-bhālā":"بھولا بھالا","sharīʿa-based":"شرعي"
+};
+window.AR_WORDS = {
+"āni":"ـَانِ","ayni":"ـَيْنِ","ūna":"ـُونَ","īna":"ـِينَ","ātun":"ـَاتٌ","ātin":"ـَاتٍ","āt":"ـَات","īni":"ـِينِ","ūni":"ـُونِ","ū":"ـُو","ī":"ـِي","nafsī":"نفسي","khayrān":"خيران","uḥibbu":"أُحِبُّ","waḥḥada":"وَحَّدَ","fī":"في","al-ʿilm":"العلم","al-kitāba":"الكتابة","al-mashīʾa":"المشيئة","al-aʿmāl":"الأعمال","bi-l-niyyāt":"بالنيات","aʿmāl":"الأعمال","al-fiṭrī":"الفطري","bābu":"بَابُ","tilāwa":"التلاوة","ʿajaban":"عجبًا","al-muʾmin":"المؤمن","āmannā":"آمنّا","bi-dhālika":"بذلك","al-kāfir":"الكافر","al-bādiʾu":"الْبَادِئُ","bi-l-salāmi":"بِالسَّلَامِ","barīʾun":"بَرِيءٌ","al-ālah":"الآلة","al-ghībatu":"الْغِيبَةُ","al-zinā":"الزنا","yā":"يا","al-aqlāmu":"الْأَقْلَامُ","wa-l-waʿīd":"والوعيد",
+"allāh":"الله","allāha":"اللَّهَ","allāhu":"اللَّهُ","llāhi":"اللَّهِ","llāhu":"اللَّهُ","abū":"أبو","aḥmad":"أحمد","muḥammad":"محمد","muḥammadu":"مُحَمَّدُ","muḥammadun":"مُحَمَّدٌ","jaʿfar":"جعفر","salāma":"سلامة","ḥanbal":"حنبل","ḥanīfa":"حنيفة","ʿumar":"عمر","ʿabd":"عبد","ʿaṭāʾ":"عطاء","wāṣil":"واصل",
+"al-bukhārī":"البخاري","bukhārī":"البخاري","al-ghazālī":"الغزالي","al-khaṭṭābī":"الخطابي","al-bayhaqī":"البيهقي","bayhaqī":"البيهقي","al-tirmidhī":"الترمذي","al-ṭaḥāwī":"الطحاوي","al-baṣrī":"البصري","al-maʾmūn":"المأمون","al-mutawakkil":"المتوكل","bāz":"باز","imām":"الإمام",
+"mūsā":"موسى","al-khiḍr":"الخضر","khiḍr":"الخضر","jibrīl":"جبريل","firʿawn":"فرعون","shayṭān":"الشيطان","al-shayṭān":"الشيطان","l-shayṭān":"الشيطان","ṭaḥā":"طحا","baljīkā":"بلجيكا","madīna":"المدينة","makka":"مكة","ʿarafa":"عرفة","kaʿba":"الكعبة",
+"qurʾān":"القرآن","qurʾānic":"القرآني","sunna":"السنة","sunnas":"السنن","sunan":"السنن","ḥadīth":"الحديث","aḥādīth":"الأحاديث","āyah":"آية","ṣaḥāba":"الصحابة","ṣaḥābī":"صحابي","taʿlīq":"تعليق","tafsīr":"تفسير","muṣḥaf":"مصحف","rūm":"الروم","anbiyāʾ":"الأنبياء","shūrā":"الشورى","ṣāffāt":"الصافات","al-nisāʾ":"النساء","al-baqara":"البقرة",
+"ʿaqīda":"العقيدة","zād":"زاد الطالبين","lughah":"اللغة","ṣarf":"الصرف","fiqh":"الفقه","ṭaḥāwiyya":"الطحاوية","al-ṭaḥāwiyya":"الطحاوية","al-ʿaqīda":"العقيدة","shuʿab":"شعب","jāmiʿ":"جامع","marāqī":"مراقي","mirqāt":"مرقاة","uṣūl":"أصول",
+"tawḥīd":"التوحيد","l-tawḥīd":"التوحيد","waḥda":"الوحدة","wājib":"واجب","mumkin":"ممكن","mustaḥīl":"مستحيل","wujūd":"الوجود","al-wujūd":"الوجود","ʿadam":"العدم","ḥudūth":"الحدوث","al-ḥudūth":"الحدوث","imkān":"الإمكان","al-imkān":"الإمكان","ḥādith":"حادث","muḥdith":"محدث","dalīl":"دليل","burhān":"برهان","tamānuʿ":"التمانع","al-tamānuʿ":"التمانع","tasalsul":"التسلسل","murajjiḥ":"مرجِّح","amkana":"أمكن",
+"ism":"اسم","kunya":"كنية","kunyah":"كنية","nasab":"نسب","nisba":"نسبة","laqab":"لقب","ibn":"ابن",
+"muʿtazila":"المعتزلة","muʿtazilī":"معتزلي","khawārij":"الخوارج","khārijī":"خارجي","jabriyya":"الجبرية","jabrī":"جبري","jabr":"الجبر","qadariyya":"القدرية","ashʿarī":"الأشعري","ashʿarīs":"الأشاعرة","māturīdī":"الماتريدي","ḥanafī":"الحنفي","ḥanafīs":"الحنفية","shāfiʿī":"الشافعي","shāfiʿīs":"الشافعية","murjiʾa":"المرجئة","iʿtazala":"اعتزل","miḥna":"المحنة",
+"ʿadl":"العدل","al-ʿadl":"العدل","waʿd":"الوعد","waʿīd":"الوعيد","manzila":"المنزلة","dhāt":"الذات","ṣifāt":"الصفات","afʿāl":"الأفعال","qidam":"القدم","baqāʾ":"البقاء","al-baqāʾ":"البقاء","mukhālafa":"المخالفة","al-mukhālafa":"المخالفة","qiyām":"القيام","al-qiyām":"القيام","waḥdāniyya":"الوحدانية","al-waḥdāniyya":"الوحدانية","al-qidam":"القدم",
+"nafsiyya":"النفسية","salbiyya":"السلبية","salbī":"سلبي","maʿānī":"المعاني","al-maʿānī":"المعاني","maʿnawiyya":"المعنوية","fiʿliyya":"فعلية","dhātiyya":"ذاتية","ḥayāh":"الحياة","ʿilm":"العلم","irāda":"الإرادة","qudra":"القدرة","kalām":"الكلام","samʿ":"السمع","baṣar":"البصر",
+"ḥayy":"الحي","qayyūm":"القيوم","ʿalīm":"العليم","al-ʿalīm":"العليم","murīd":"المريد","qādir":"القادر","al-qādir":"القادر","mutakallim":"المتكلم","samīʿ":"السميع","baṣīr":"البصير","al-raḥmān":"الرحمن","khāliq":"الخالق","al-khāliq":"الخالق","rāziq":"الرازق","kawnuhu":"كونه","ḥayyan":"حيًّا","ʿalīman":"عليمًا","murīdan":"مريدًا","qādiran":"قادرًا","mutakalliman":"متكلمًا","samīʿan":"سميعًا","baṣīran":"بصيرًا",
+"ḥāja":"حاجة","muʾna":"مؤنة","makhāfa":"مخافة","mashaqqa":"مشقة","ahwanu":"أهون","ʿalayh":"عليه","ḍidd":"ضد","nidd":"ند","aḍdād":"الأضداد","andād":"الأنداد","ḥukm":"الحكم","amr":"الأمر","ghālib":"غالب",
+"qadar":"القدر","taqdīr":"التقدير","kitāba":"الكتابة","mashīʾa":"المشيئة","khalq":"الخلق","kasb":"الكسب","ḍaraba":"ضرب","faḍl":"الفضل","hidāya":"الهداية","hidāyah":"الهداية","iḍlāl":"الإضلال","khidhlān":"الخذلان","yuḍillu":"يضل","raḥma":"الرحمة","raḥmah":"الرحمة","diya":"الدية","ʿabduhu":"عبده",
+"nabī":"نبي","rasūl":"رسول","rusul":"رسل","anbiyāʾ":"أنبياء","sharīʿa":"الشريعة","sharīʿah":"الشريعة","kitāb":"كتاب","ṣuḥuf":"صحف","muṣṭafā":"مصطفى","mujtabā":"مجتبى","murtaḍā":"مرتضى","ṣallā":"صلى","ṣilah":"صلة","dhahaba":"ذهب","walī":"ولي","waḥyun":"وحي",
+"niyya":"النية","niyyah":"النية","niyyāt":"النيات","ikhlāṣ":"الإخلاص","riyāʾ":"الرياء","hijra":"الهجرة","hijrah":"الهجرة","ḥajj":"الحج","istighfār":"الاستغفار","muhājir":"مهاجر","umm":"أم","qays":"قيس","qaṣd":"القصد",
+"naṣīḥa":"النصيحة","naṣīḥah":"النصيحة","ḥaṣr":"الحصر","innamā":"إنما","al-dīn":"الدين","al-naṣīḥa":"النصيحة","aḥabba":"أحبَّ","duʿāʾ":"الدعاء","duʿāʾs":"الأدعية","duʿās":"الأدعية","mukhkh":"مخ","anāt":"الأناة","al-anāt":"الأناة","ʿajala":"العجلة",
+"amāna":"الأمانة","ḥayāʾ":"الحياء","al-ḥayāʾ":"الحياء","ṭabʿī":"طبعي","ṭabīʿī":"طبيعي","fiṭrī":"فطري","fiṭra":"الفطرة","sharʿī":"شرعي","īmān":"الإيمان","al-īmān":"الإيمان","nifāq":"النفاق","kufr":"الكفر","biḍʿ":"بضع","dhikr":"الذكر",
+"khamr":"الخمر","nabīdh":"النبيذ","muskir":"مسكر","jimāʿ":"جماع","gharr":"غِرّ","karīm":"كريم","fājir":"فاجر","khibb":"خِبّ","laʾīm":"لئيم","ẓulm":"الظلم","ẓulumāt":"ظلمات","jinās":"جناس","shirk":"الشرك","muḥarram":"محرم",
+"dunyā":"الدنيا","al-dunyā":"الدنيا","ākhirah":"الآخرة","jannah":"الجنة","yad":"يد","al-ʿulyā":"العليا","ʿulyā":"العليا","al-suflā":"السفلى","suflā":"السفلى","khayr":"خير","sharr":"شر","akhyar":"أخير","asharr":"أشر","shaṭr":"شطر","ṭuhūr":"الطهور",
+"jaras":"الجرس","salām":"السلام","siwāk":"السواك","miṭhara":"مِطْهَرَة","miṭharah":"مِطْهَرَة","miṭharatun":"مِطْهَرَةٌ","maṭhara":"مَطْهَرَة","maṭharah":"مَطْهَرَة","maṭharatun":"مَطْهَرَةٌ","mi-ṭhara":"مِطْهَرَة","mirḍātun":"مِرْضَاةٌ","marḍātun":"مَرْضَاةٌ","ghība":"الغيبة","ghībah":"الغيبة","buhtān":"البهتان","namīma":"النميمة","namīmah":"النميمة","zinā":"الزنا","kibr":"الكبر","barīʾ":"بريء","al-bādiʾ":"البادئ",
+"hādhā":"هَٰذَا","hādhihi":"هَٰذِهِ","dhālika":"ذَٰلِكَ","tilka":"تِلْكَ","hāʾulāʾi":"هَٰؤُلَاءِ","ulāʾika":"أُولَٰئِكَ","mubtadaʾ":"المبتدأ","khabar":"الخبر","iḍāfa":"الإضافة","muḍāf":"المضاف","ṣifa":"الصفة","ṣifah":"الصفة","mawṣūf":"الموصوف","maʿrifa":"المعرفة","nakira":"النكرة","iʿrāb":"الإعراب",
+"fiʿl":"الفعل","fāʿil":"الفاعل","fāʿila":"فاعلة","mafʿūl":"مفعول","mafʿūla":"مفعولة","rafʿ":"الرفع","naṣb":"النصب","jarr":"الجر","jazm":"الجزم","marfūʿ":"مرفوع","manṣūb":"منصوب","majrūr":"مجرور","majhūl":"مجهول","tanwīn":"التنوين","ḍamma":"الضمة","ḍammas":"ضمتان","fatḥa":"الفتحة","fatḥah":"الفتحة","fatḥas":"فتحتان","kasra":"الكسرة","alif-lām":"الألف واللام","lām":"اللام","nūn":"النون","bāʾ":"الباء","mīm":"الميم","kāf":"الكاف","tāʾ":"التاء","harakat":"الحركات",
+"lī":"لِي","ʿinda":"عِنْد","ʿindaka":"عِنْدَكَ","lām":"اللام","jamʿ":"جمع","sālim":"سالم","mukassar":"مكسر","taksīr":"تكسير","samāʿī":"سماعي","ḍamāʾir":"الضمائر","huwa":"هُوَ","hiya":"هِيَ","hum":"هُمْ","hunna":"هُنَّ","anta":"أَنْتَ","anti":"أَنْتِ","antum":"أَنْتُمْ","antunna":"أَنْتُنَّ","anā":"أَنَا","naḥnu":"نَحْنُ","-kunna":"ـكُنَّ","dhahabtum":"ذَهَبْتُمْ","dhahabnā":"ذَهَبْنَا",
+"kitābun":"كِتَابٌ","kitābu":"كِتَابُ","al-kitābu":"الْكِتَابُ","bayt":"بيت","baytun":"بَيْتٌ","al-bayt":"البيت","sayyāra":"سيارة","sayyāratun":"سَيَّارَةٌ","madrasa":"مدرسة","al-madrasa":"المدرسة","ṭālib":"طالب","ṭāliba":"طالبة","ṭālibun":"طَالِبٌ","ṭullāb":"طلاب","ṭullābun":"طُلَّابٌ","ṭalaba":"طلبة","ṭālibūn":"طالبون","al-ṭālib":"الطالب","al-ṭālibi":"الطَّالِبِ","al-ṭālibu":"الطَّالِبُ","l-ṭālibi":"الطَّالِبِ","al-bāb":"الباب","al-bābu":"الْبَابُ","kabīr":"كبير","kabīra":"كبيرة","kabīrun":"كَبِيرٌ","kabīratun":"كَبِيرَةٌ","al-kabīru":"الْكَبِيرُ","jadīda":"جديدة","jadīdatun":"جَدِيدَةٌ","jadīdun":"جَدِيدٌ","judud":"جدد","maftūḥ":"مفتوح","maftūḥun":"مَفْتُوحٌ","baʿīdatun":"بَعِيدَةٌ","qalam":"قلم","aqlām":"أقلام","kutub":"كتب","rajul":"رجل","rijāl":"رجال","mudarris":"مدرس","mudarrisūna":"مُدَرِّسُونَ","ukht":"أخت","akh":"أخ","masjid":"مسجد",
+"ṭālibāt":"طَالِبَاتٌ","mudarrisāt":"مُدَرِّسَاتٌ","ṭabībāt":"طَبِيبَاتٌ","muslimāt":"مُسْلِمَاتٌ","zawjāt":"زَوْجَاتٌ","zawja":"زوجة","zawj":"زوج","akhawāt":"أَخَوَاتٌ","fatayāt":"فَتَيَاتٌ","jadīdāt":"جديدات","qadīmāt":"قديمات","kibār":"كبار","ṭiwāl":"طوال",
+"ʿābid":"عابد","ʿābidun":"عَابِدٌ","ʿābidan":"عَابِدًا","ʿābidin":"عَابِدٍ","ʿābidāni":"عَابِدَانِ","ʿābidayni":"عَابِدَيْنِ","ʿābidūna":"عَابِدُونَ","ʿābidīna":"عَابِدِينَ","ʿālim":"عالم","ʿālimūna":"عالمون","ʿālī":"عالٍ","ʿulamāʾ":"علماء","sājid":"ساجد","kātib":"كاتب","qāriʾ":"قارئ","maktūb":"مكتوب","maktab":"مكتب","miktāb":"مكتاب","maḍrūb":"مضروب","maḍrūba":"مضروبة","miftāḥ":"مفتاح","masājid":"مساجد","maṭlaʿ":"مطلع","maghrib":"مغرب",
+"faʿala":"فَعَلَ","faʿila":"فَعِلَ","faʿula":"فَعُلَ","yafʿalu":"يَفْعَلُ","yafʿilu":"يَفْعِلُ","yafʿulu":"يَفْعُلُ","yufʿalu":"يُفْعَلُ","karuma":"كَرُمَ","abwāb":"الأبواب","bāb":"باب","muḍāriʿ":"المضارع","maṣdar":"مصدر","ataynā":"أتين",
+"afʿal":"أَفْعَل","afʿalu":"أَفْعَلُ","afʿalāni":"أَفْعَلَانِ","afʿalūna":"أَفْعَلُونَ","afāʿilu":"أَفَاعِلُ","fuʿlā":"فُعْلَى","fuʿlayāni":"فُعْلَيَانِ","fuʿlayātun":"فُعْلَيَاتٌ","akbar":"أكبر","kubrā":"كبرى","mafʿal":"مَفْعَل","mafʿil":"مَفْعِل","mafāʿil":"مَفَاعِل","mifʿal":"مِفْعَل","mifʿala":"مِفْعَلَة","mifʿalah":"مِفْعَلَة","mifʿāl":"مِفْعَال","mafʿūlun":"مَفْعُولٌ","mafʿūlāni":"مَفْعُولَانِ","mafʿūlūna":"مَفْعُولُونَ","mafʿūlatun":"مَفْعُولَةٌ","mafʿūlan":"مَفْعُولًا","mafʿūlayni":"مَفْعُولَيْنِ","mafʿūlīna":"مَفْعُولِينَ","tafʿalīna":"تَفْعَلِينَ",
+"ḥadath":"الحدث","aṣghar":"الأصغر","akbar":"الأكبر","najāsa":"النجاسة","farḍ":"فرض","farāʾiḍ":"الفرائض","wājib":"واجب","ẓannī":"ظني","mustaḥabb":"مستحب","mustaḥabbāt":"المستحبات","mandūb":"مندوب","makrūh":"مكروه","makrūhāt":"المكروهات","taḥrīmī":"تحريمي","tanzīhī":"تنزيهي","muʾakkada":"مؤكدة","ijmāʿ":"الإجماع","qiyās":"القياس","istiḥsān":"الاستحسان","ʿurf":"العرف",
+"wuḍūʾ":"الوضوء","ghusl":"الغسل","ghusls":"الأغسال","tayammum":"التيمم","masḥ":"المسح","khuff":"الخف","khuffs":"الخفين","khuffayn":"الخفين","jabīra":"الجبيرة","jabīrah":"الجبيرة","isrāf":"الإسراف","taqtīr":"التقتير","qibla":"القبلة","basmala":"البسملة","shahādatayn":"الشهادتين","maḍmaḍa":"المضمضة","janāba":"الجنابة","janāza":"الجنازة","janāzah":"الجنازة","manī":"المني","madhy":"المذي","wady":"الودي","mudd":"مد","ṣāʿ":"صاع","iḥrām":"الإحرام",
+"ṣalāh":"الصلاة","ṭawāf":"الطواف","rukūʿ":"الركوع","sujūd":"السجود","jumuʿa":"الجمعة","jumuʿah":"الجمعة","ʿīd":"العيد","ʿīds":"العيدين","ẓuhr":"الظهر","ʿaṣr":"العصر","qaḍāʾ":"القضاء","masbūq":"مسبوق","lāḥiq":"لاحق","muqīm":"مقيم","musāfir":"مسافر","hāshimī":"هاشمي","rakʿahs":"ركعات",
+"ḥayḍ":"الحيض","nifās":"النفاس","istiḥāḍa":"الاستحاضة","istiḥāḍah":"الاستحاضة","ṭuhr":"الطهر","maʿdhūr":"المعذور","ḥarām":"حرام","iḥsān":"الإحسان","istighfār":"الاستغفار","ḥāḍir":"حاضر"
+};
+</script>
 <script>
 {
 const K = window.AALIM_KIT, PK = K.meta.progressKey, LS = window.LESSONS, REC = window.REC;
@@ -6720,6 +6824,19 @@ const THEMES = [["auto","Auto","conic-gradient(#c084fc,#0ea5e9,#3b82f6,#f59e0b,#
 const STEPS = {flash:"Day flashcards", review:"Missed-card review", sarf:"Ṣarf review", write:"Write-out on paper", test:"Timed mixed practice"};
 const DAYS = K.studyPlan.days.map(d => { const ld = window.LESSON_DAYS.find(x => x.n === d.n); return Object.assign({}, d, {lessons: ld ? ld.lessons : [], steps: ld ? [...ld.lessons, ...(d.n === 5 ? ["sarf"] : []), "flash", "review"] : d.steps.filter(s => s !== "sarf")}); });
 const DAYTXT = {1:"Foundations: the vocabulary of proofs, the sects, Allah’s uniqueness, the proof from origination and tamānuʿ.",2:"Objections, Allah and time, the twenty attributes, qadar, the problem of evil and the start of prophethood.",3:"All the Zād aḥādīth: text, meaning and commentary.",4:"Reading sentences correctly, iḍāfa and ṣifa, plurals and pronouns, plus derived nouns and verb patterns.",5:"Purification from start to finish, then a Ṣarf review.",6:"Write answers on paper, then tick the points you actually wrote. Weakest cards come first.",7:"A timed mix of questions and written recall across all five subjects. The clock pauses if you leave the tab."};
+const AR_L = "A-Za-zāīūḥṣḍṭẓʿʾĀĪŪḤṢḌṬẒ";
+const arEsc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const AR_PK = Object.keys(window.AR_PHRASES).sort((a, b) => b.length - a.length);
+const AR_PRX = new RegExp(`(?<![${AR_L}-])(?:${AR_PK.map(k => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![${AR_L}])`, "gi");
+const AR_WRX = new RegExp(`[${AR_L}]+(?:-[${AR_L}]+)*`, "g");
+function ar(s) {
+  s = String(s ?? ""); const bits = [];
+  s = s.replace(AR_PRX, m => { bits.push(window.AR_PHRASES[m.toLowerCase()]); return `\u0001${bits.length - 1}\u0002`; });
+  s = s.replace(AR_WRX, m => { const v = window.AR_WORDS[m.toLowerCase()]; if (v == null) return m; bits.push(v); return `\u0001${bits.length - 1}\u0002`; });
+  let h = arEsc(s).replace(/\u0001(\d+)\u0002/g, (_, i) => `<span class="arw" dir="rtl" lang="ar">${arEsc(bits[+i])}</span>`);
+  return h.replace(/<\/span>(\s+|,\s*)<span class="arw" dir="rtl" lang="ar">/g, (_, sep) => sep.includes(",") ? "، " : " ").replace(/\b[Tt]he (<span class="arw" dir="rtl" lang="ar">[\u0627]\u0644)/g, "$1");
+}
+
 const $ = s => document.querySelector(s), app = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const mmss = s => { s = Math.max(0, Math.round(s || 0)); const h = Math.floor(s/3600), m = Math.floor(s%3600/60), x = String(s%60).padStart(2,"0"); return h ? `${h}:${String(m).padStart(2,"0")}:${x}` : `${m}:${x}`; };
@@ -6771,37 +6888,37 @@ function fmt(t) {
   for (let ln of String(t || "").split("\n")) {
     ln = ln.trim(); let m;
     if (!ln) { close(); continue; }
-    if ((m = ln.match(/^[-•] (.*)/))) { open("ul"); h += `<li>${esc(m[1])}</li>`; }
-    else if ((m = ln.match(/^(\d+)(?:–\d+)?[).] (.*)/))) { open("ol"); h += `<li value="${m[1]}">${esc(m[2])}</li>`; }
-    else if (ln.endsWith(":") && ln.length < 70) { close(); h += `<h4>${esc(ln.slice(0, -1))}</h4>`; }
-    else { close(); h += `<p>${esc(ln)}</p>`; }
+    if ((m = ln.match(/^[-•] (.*)/))) { open("ul"); h += `<li>${ar(m[1])}</li>`; }
+    else if ((m = ln.match(/^(\d+)(?:–\d+)?[).] (.*)/))) { open("ol"); h += `<li value="${m[1]}">${ar(m[2])}</li>`; }
+    else if (ln.endsWith(":") && ln.length < 70) { close(); h += `<h4>${ar(ln.slice(0, -1))}</h4>`; }
+    else { close(); h += `<p>${ar(ln)}</p>`; }
   }
   close(); return h;
 }
 function arabic(c) {
   if (!c.arabic) return "";
   const multi = /[·|]/.test(c.arabic);
-  const body = multi ? c.arabic.split("|").map(r => `<div class="grid">${r.split("·").map(x => x.trim()).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join("")}</div>`).join('<div style="height:.5rem"></div>') : `<div class="ar" lang="ar">${esc(c.arabic)}</div>`;
-  return `<div class="spot">${body}${c.arabicNote ? `<small>${esc(c.arabicNote)}</small>` : ""}</div>`;
+  const body = multi ? c.arabic.split("|").map(r => `<div class="grid">${r.split("·").map(x => x.trim()).filter(Boolean).map(x => `<span>${ar(x)}</span>`).join("")}</div>`).join('<div style="height:.5rem"></div>') : `<div class="ar" lang="ar">${ar(c.arabic)}</div>`;
+  return `<div class="spot">${body}${c.arabicNote ? `<small>${ar(c.arabicNote)}</small>` : ""}</div>`;
 }
 function examples(c) {
   if (!c.examples || !c.examples.length) return "";
-  return `<div class="exs">${c.examples.map(e => { let a, n; if (typeof e === "string") [a, n] = e.split(" — "); else ({arabic: a, note: n} = e); return `<div class="ex"><span class="ar" lang="ar">${esc(a)}</span>${n ? `<small>${esc(n)}</small>` : ""}</div>`; }).join("")}</div>`;
+  return `<div class="exs">${c.examples.map(e => { let a, n; if (typeof e === "string") [a, n] = e.split(" — "); else ({arabic: a, note: n} = e); return `<div class="ex"><span class="ar" lang="ar">${ar(a)}</span>${n ? `<small>${ar(n)}</small>` : ""}</div>`; }).join("")}</div>`;
 }
-const subjHead = (sid, extra = "") => `${banner(sid, 64)}<div class="in"><div class="lhead"><span class="tag">${esc(K.subjects[sid].short)}</span>${extra}</div>`;
+const subjHead = (sid, extra = "") => `${banner(sid, 64)}<div class="in"><div class="lhead"><span class="tag">${ar(K.subjects[sid].short)}</span>${extra}</div>`;
 const head = (c, extra = "") => subjHead(c.subject, `<span class="stg">${STG[stage(c.id)]} · ${total(c)} marks</span>`) + extra;
 const flagBox = c => {
   if (!c.flagNote || EXAM.test(c.flagNote)) return "";
   const lab = (c.flags || []).includes("beyond") ? "Beyond class" : (c.flags[0] || "note").replace("-", " ");
-  return `<div class="flag"><b>${esc(lab)}:</b> ${esc(c.flagNote)}</div>`;
+  return `<div class="flag"><b>${ar(lab)}:</b> ${ar(c.flagNote)}</div>`;
 };
-const take = c => `<div class="take"><small>Core takeaway</small>${esc(c.takeaway)}</div>`;
-const tip = m => m.tip && !EXAM.test(m.tip) ? `<em>${esc(m.tip)}</em>` : "";
+const take = c => `<div class="take"><small>Core takeaway</small>${ar(c.takeaway)}</div>`;
+const tip = m => m.tip && !EXAM.test(m.tip) ? `<em>${ar(m.tip)}</em>` : "";
 function body(c, check) {
   const mps = c.markPoints.map((m, i) => check
-    ? `<label class="mp"><input type="checkbox" data-i="${i}" data-m="${m.marks}"><span>${esc(m.text)}${tip(m)}</span><b>${m.marks} mk</b></label>`
-    : `<li class="mp"><span style="width:22px;text-align:center;font-weight:700">${i + 1}</span><span>${esc(m.text)}${tip(m)}</span><b>${m.marks} mk</b></li>`).join("");
-  return `${take(c)}<div class="ans">${fmt(c.answer)}</div>${arabic(c)}${examples(c)}${cardClip(c)}<div><h4 style="margin:0 0 .4rem;font-size:.9rem;color:var(--ds-text-secondary)">${check ? "Tick what you actually said or wrote" : "A complete answer includes"}</h4>${check ? `<div class="mps">${mps}</div>` : `<ul class="mps">${mps}</ul>`}</div>${flagBox(c)}<div class="src">Sources: ${esc(c.sources.map(s => s.replace(/\s*\(\d+(\.\d+)?\/\d+\)/g, "").replace(/^Instructor feedback$/, "Teacher’s model answer")).join(" · "))}</div>`;
+    ? `<label class="mp"><input type="checkbox" data-i="${i}" data-m="${m.marks}"><span>${ar(m.text)}${tip(m)}</span><b>${m.marks} mk</b></label>`
+    : `<li class="mp"><span style="width:22px;text-align:center;font-weight:700">${i + 1}</span><span>${ar(m.text)}${tip(m)}</span><b>${m.marks} mk</b></li>`).join("");
+  return `${take(c)}<div class="ans">${fmt(c.answer)}</div>${arabic(c)}${examples(c)}${cardClip(c)}<div><h4 style="margin:0 0 .4rem;font-size:.9rem;color:var(--ds-text-secondary)">${check ? "Tick what you actually said or wrote" : "A complete answer includes"}</h4>${check ? `<div class="mps">${mps}</div>` : `<ul class="mps">${mps}</ul>`}</div>${flagBox(c)}<div class="src">Sources: ${ar(c.sources.map(s => s.replace(/\s*\(\d+(\.\d+)?\/\d+\)/g, "").replace(/^Instructor feedback$/, "Teacher’s model answer")).join(" · "))}</div>`;
 }
 
 /* ---------- in-kit player: streams the full class recording from Drive, only the excerpt ---------- */
@@ -6813,7 +6930,7 @@ function bars(id) { let x = [...id].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)
 function player(k) {
   if (!k || !REC[k.d]) return "";
   const b = bars(k.d + k.a), dur = k.b - k.a;
-  return `<div class="vn" data-rec="${esc(REC[k.d])}" data-a="${k.a}" data-b="${k.b}"><button class="vn-play" aria-label="Play teacher excerpt">${ICON.play}</button><div><div class="vn-wave" role="slider" tabindex="0" aria-label="Seek within excerpt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="vn-bars">${b}</div><div class="vn-bars on">${b}</div><span class="vn-dot"></span></div><div class="vn-meta"><span class="vn-time">0:00 / ${mmss(dur)}</span><span class="vn-spd" role="group" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r => `<button data-r="${r}" aria-pressed="${r === P.s.spd}">${r}×</button>`).join("")}</span></div><div class="vn-lbl">${esc(k.l)} · <a class="vn-open" href="https://drive.google.com/file/d/${esc(REC[k.d])}/view?t=${k.a}" target="_blank" rel="noopener">Open in Google Drive ↗</a> · skip to ${mmss(k.a)}</div></div></div>`;
+  return `<div class="vn" data-rec="${esc(REC[k.d])}" data-a="${k.a}" data-b="${k.b}"><button class="vn-play" aria-label="Play teacher excerpt">${ICON.play}</button><div><div class="vn-wave" role="slider" tabindex="0" aria-label="Seek within excerpt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="vn-bars">${b}</div><div class="vn-bars on">${b}</div><span class="vn-dot"></span></div><div class="vn-meta"><span class="vn-time">0:00 / ${mmss(dur)}</span><span class="vn-spd" role="group" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r => `<button data-r="${r}" aria-pressed="${r === P.s.spd}">${r}×</button>`).join("")}</span></div><div class="vn-lbl">${ar(k.l)} · <a class="vn-open" href="https://drive.google.com/file/d/${esc(REC[k.d])}/view?t=${k.a}" target="_blank" rel="noopener">Open in Google Drive ↗</a> · skip to ${mmss(k.a)}</div></div></div>`;
 }
 const cardClip = c => player(clipOfCard(c));
 const rel = el => cur === el ? Math.min(+el.dataset.b - +el.dataset.a, Math.max(0, audio.currentTime - +el.dataset.a)) : 0;
@@ -6860,38 +6977,38 @@ const ladder = id => { const s = P.l[id] || {}; return `<span class="ladder">${[
 function lessonPage(l) {
   const clips = lessonClips(l);
   return subjHead(l.s, `<span class="stg">Lesson · ${lessonCards(l).length} cards</span>`) +
-    `<h3>${esc(l.t)}</h3><p class="why">${esc(l.why)}</p>` +
-    l.teach.map(([h, b]) => `<div class="sec2"><h4>${esc(h)}</h4><div class="ans">${fmt(b)}</div></div>`).join("") +
-    `<div class="hook"><small>Remember it</small>${esc(l.hook)}</div>` +
+    `<h3>${ar(l.t)}</h3><p class="why">${ar(l.why)}</p>` +
+    l.teach.map(([h, b]) => `<div class="sec2"><h4>${ar(h)}</h4><div class="ans">${fmt(b)}</div></div>`).join("") +
+    `<div class="hook"><small>Remember it</small>${ar(l.hook)}</div>` +
     (clips.length ? `<div class="sec2"><h4>Hear it from the teacher</h4>${clips.map(player).join("")}</div>` : "") +
-    (l.beyond ? `<div class="beyond"><b>Beyond class: from outside reading</b>${l.beyond.map(x => `<div>${esc(x.text)} <a href="${esc(x.src[1])}" target="_blank" rel="noopener">${esc(x.src[0])}</a></div>`).join("")}</div>` : "") + "</div>";
+    (l.beyond ? `<div class="beyond"><b>Beyond class: from outside reading</b>${l.beyond.map(x => `<div>${ar(x.text)} <a href="${esc(x.src[1])}" target="_blank" rel="noopener">${ar(x.src[0])}</a></div>`).join("")}</div>` : "") + "</div>";
 }
 const qOf = it => { const [, lid, i] = it.split(":"); return {l: LID[lid], q: LID[lid].mcq[+i], key: `${lid}:${i}`}; };
 const cOf = it => { const [, lid, i] = it.split(":"); return {l: LID[lid], c: LID[lid].cue[+i]}; };
 function mcqPage(it) {
   const {l, q} = qOf(it); S.ord ||= shuffle(q.o.map((_, i) => i));
   const done = S.pick != null;
-  return subjHead(l.s, `<span class="stg">Recognise · ${esc(l.t)}</span>`) + `<div class="q">${esc(q.q)}</div><div class="opts" role="group">${S.ord.map((oi, k) => `<button data-a="pick" data-k="${oi}" ${done ? "disabled" : ""} class="${done ? (oi === 0 ? "ok" : oi === S.pick ? "bad" : "") : ""}"><b>${"ABCD"[k]}</b><span ${/[\u0600-\u06FF]/.test(q.o[oi]) && !/[a-z]{3}/i.test(q.o[oi]) ? 'class="ar" lang="ar" style="font-size:1.4rem"' : ""}>${esc(q.o[oi])}</span></button>`).join("")}</div>` +
-    (done ? `<div class="fb ${S.pick === 0 ? "ok" : "bad"}"><b>${S.pick === 0 ? "Right." : "Not quite."}</b> ${esc(q.w)}</div>` : "") + "</div>";
+  return subjHead(l.s, `<span class="stg">Recognise · ${ar(l.t)}</span>`) + `<div class="q">${ar(q.q)}</div><div class="opts" role="group">${S.ord.map((oi, k) => `<button data-a="pick" data-k="${oi}" ${done ? "disabled" : ""} class="${done ? (oi === 0 ? "ok" : oi === S.pick ? "bad" : "") : ""}"><b>${"ABCD"[k]}</b><span ${/[\u0600-\u06FF]/.test(q.o[oi]) && !/[a-z]{3}/i.test(q.o[oi]) ? 'class="ar" lang="ar" style="font-size:1.4rem"' : ""}>${ar(q.o[oi])}</span></button>`).join("")}</div>` +
+    (done ? `<div class="fb ${S.pick === 0 ? "ok" : "bad"}"><b>${S.pick === 0 ? "Right." : "Not quite."}</b> ${ar(q.w)}</div>` : "") + "</div>";
 }
 function cuePage(it) {
   const {l, c} = cOf(it), chk = S.chk;
-  let h = subjHead(l.s, `<span class="stg">Cue · ${esc(l.t)}</span>`) + `<div class="q">${esc(c.q)}</div>`;
+  let h = subjHead(l.s, `<span class="stg">Cue · ${ar(l.t)}</span>`) + `<div class="q">${ar(c.q)}</div>`;
   if (c.k === "cloze") {
     const parts = c.t.split(/\[(.+?)\]/), ans = parts.filter((_, i) => i % 2);
     S.bank ||= shuffle([...ans, ...(c.x || [])]); S.fill ||= ans.map(() => null);
-    h += `<div class="cz">${parts.map((p, i) => i % 2 === 0 ? esc(p) : (() => { const j = (i - 1) / 2, v = S.fill[j]; return `<button class="slot ${v != null ? "on" : ""} ${chk ? (S.bank[v] === ans[j] ? "ok" : "bad") : ""}" data-a="unfill" data-k="${j}" ${chk ? "disabled" : ""}>${v != null ? esc(S.bank[v]) : "&nbsp;"}</button>`; })()).join("")}</div>`;
-    h += `<div class="bank">${S.bank.map((w, i) => `<button data-a="fill" data-k="${i}" ${S.fill.includes(i) || chk ? "disabled" : ""}>${esc(w)}</button>`).join("")}</div>`;
-    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "All right." : "Answer:"}</b> ${esc(ans.join(" · "))}</div>`;
+    h += `<div class="cz">${parts.map((p, i) => i % 2 === 0 ? ar(p) : (() => { const j = (i - 1) / 2, v = S.fill[j]; return `<button class="slot ${v != null ? "on" : ""} ${chk ? (S.bank[v] === ans[j] ? "ok" : "bad") : ""}" data-a="unfill" data-k="${j}" ${chk ? "disabled" : ""}>${v != null ? ar(S.bank[v]) : "&nbsp;"}</button>`; })()).join("")}</div>`;
+    h += `<div class="bank">${S.bank.map((w, i) => `<button data-a="fill" data-k="${i}" ${S.fill.includes(i) || chk ? "disabled" : ""}>${ar(w)}</button>`).join("")}</div>`;
+    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "All right." : "Answer:"}</b> ${ar(ans.join(" · "))}</div>`;
   } else if (c.k === "order") {
     S.pool ||= shuffle(c.items.map((_, i) => i)); S.seq ||= [];
-    h += `<div class="ord"><div class="seq" aria-label="Your order">${S.seq.map((i, k) => `<button data-a="unseq" data-k="${k}" class="${chk ? (i === k ? "ok" : "bad") : ""}" ${chk ? "disabled" : ""}><i>${k + 1}</i>${esc(c.items[i])}</button>`).join("") || '<span class="stg">Tap the items below in order.</span>'}</div><div class="bank">${S.pool.filter(i => !S.seq.includes(i)).map(i => `<button data-a="seq" data-k="${i}" ${chk ? "disabled" : ""}>${esc(c.items[i])}</button>`).join("")}</div></div>`;
-    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "Right order." : "Correct order:"}</b> ${esc(c.items.join(" → "))}</div>`;
+    h += `<div class="ord"><div class="seq" aria-label="Your order">${S.seq.map((i, k) => `<button data-a="unseq" data-k="${k}" class="${chk ? (i === k ? "ok" : "bad") : ""}" ${chk ? "disabled" : ""}><i>${k + 1}</i>${ar(c.items[i])}</button>`).join("") || '<span class="stg">Tap the items below in order.</span>'}</div><div class="bank">${S.pool.filter(i => !S.seq.includes(i)).map(i => `<button data-a="seq" data-k="${i}" ${chk ? "disabled" : ""}>${ar(c.items[i])}</button>`).join("")}</div></div>`;
+    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "Right order." : "Correct order:"}</b> ${ar(c.items.join(" → "))}</div>`;
   } else {
     S.rt ||= shuffle(c.pairs.map((_, i) => i)); S.pr ||= {};
     const usedR = new Set(Object.values(S.pr));
-    h += `<div class="pairs"><div class="col">${c.pairs.map((p, i) => `<button data-a="ml" data-k="${i}" class="${S.selL === i ? "sel" : ""} ${chk ? (c.pairs[S.pr[i]]?.[1] === p[1] ? "ok" : "bad") : ""}" ${S.pr[i] != null ? 'data-p="1"' : ""} ${chk ? "disabled" : ""}>${esc(p[0])}${S.pr[i] != null ? `<small>→ ${esc(c.pairs[S.pr[i]][1])}</small>` : ""}</button>`).join("")}</div><div class="col">${S.rt.map(j => `<button data-a="mr" data-k="${j}" ${usedR.has(j) || chk ? "disabled" : ""} style="${usedR.has(j) ? "opacity:.35" : ""}">${esc(c.pairs[j][1])}</button>`).join("")}</div></div>`;
-    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "All matched." : "Correct pairs:"}</b> ${esc(c.pairs.map(p => p[0] + " → " + p[1]).join(" · "))}</div>`;
+    h += `<div class="pairs"><div class="col">${c.pairs.map((p, i) => `<button data-a="ml" data-k="${i}" class="${S.selL === i ? "sel" : ""} ${chk ? (c.pairs[S.pr[i]]?.[1] === p[1] ? "ok" : "bad") : ""}" ${S.pr[i] != null ? 'data-p="1"' : ""} ${chk ? "disabled" : ""}>${ar(p[0])}${S.pr[i] != null ? `<small>→ ${ar(c.pairs[S.pr[i]][1])}</small>` : ""}</button>`).join("")}</div><div class="col">${S.rt.map(j => `<button data-a="mr" data-k="${j}" ${usedR.has(j) || chk ? "disabled" : ""} style="${usedR.has(j) ? "opacity:.35" : ""}">${ar(c.pairs[j][1])}</button>`).join("")}</div></div>`;
+    if (chk) h += `<div class="fb ${S.cueOk ? "ok" : "bad"}"><b>${S.cueOk ? "All matched." : "Correct pairs:"}</b> ${ar(c.pairs.map(p => p[0] + " → " + p[1]).join(" · "))}</div>`;
   }
   return h + "</div>";
 }
@@ -6920,23 +7037,23 @@ function home() {
   const next = DAYS.find(d => !dayDone(d)) || DAYS[6];
   return `<section class="hero"><div><h1>Seven days to <i>really know</i> it.</h1><p>Each lesson teaches the topic first, with the teacher’s own words, then checks it gently: pick the answer, fill the gaps, and only then recall it on your own.</p><div class="ctas"><button class="btn pri big" data-go="day" data-n="${next.n}">${doneLessons() ? "Continue" : "Start"} Day ${next.n}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>${rose()}</section>
   <div class="stats"><div class="card stat"><b>${doneLessons()}/${LS.length}</b><span>Lessons finished</span></div><div class="card stat"><b>${m}/${IDS.length}</b><span>Cards mastered</span></div><div class="card stat"><b>${miss}</b><span>Cards to revisit</span></div><div class="card stat"><b>${DAYS.filter(dayDone).length}/7</b><span>Days complete</span></div></div>
-  <h2 class="sec">The week</h2><div class="days">${DAYS.map(d => `<button class="card day ${dayDone(d) ? "done" : ""}" data-go="day" data-n="${d.n}"><span class="n">${dayDone(d) ? "✓" : d.n}</span><span><h3>${esc(d.title)}</h3><p>${esc(DAYTXT[d.n])}</p><span class="chips">${d.lessons.length ? `<span class="chip ${d.lessons.every(x => P.l[x]?.done) ? "ok" : ""}">${d.lessons.filter(x => P.l[x]?.done).length}/${d.lessons.length} lessons</span>` : ""}${d.steps.filter(s => STEPS[s]).map(s => `<span class="chip ${P.d[d.n]?.[s] ? "ok" : ""}">${P.d[d.n]?.[s] ? "✓ " : ""}${STEPS[s]}</span>`).join("")}</span></span><span aria-hidden="true" style="font-size:1.4rem">›</span></button>`).join("")}</div>
-  <h2 class="sec">Subjects</h2><div class="subs">${ORDER.map(s => { const ids = IDS.filter(i => byId[i].subject === s), ls = LS.filter(l => l.s === s), mm = ids.filter(i => stage(i) === 3).length, ld = ls.filter(l => P.l[l.id]?.done).length; return `<button class="card sub s-${s}" data-go="sub" data-s="${s}">${banner(s, 96)}<div><h3>${esc(K.subjects[s].name)}</h3><small>${ls.length} lessons · ${ids.length} cards · ${mm} mastered</small><div class="meter" role="img" aria-label="${ld} of ${ls.length} lessons finished"><i style="width:${ld / ls.length * 100}%"></i></div></div></button>`; }).join("")}</div>
+  <h2 class="sec">The week</h2><div class="days">${DAYS.map(d => `<button class="card day ${dayDone(d) ? "done" : ""}" data-go="day" data-n="${d.n}"><span class="n">${dayDone(d) ? "✓" : d.n}</span><span><h3>${ar(d.title)}</h3><p>${ar(DAYTXT[d.n])}</p><span class="chips">${d.lessons.length ? `<span class="chip ${d.lessons.every(x => P.l[x]?.done) ? "ok" : ""}">${d.lessons.filter(x => P.l[x]?.done).length}/${d.lessons.length} lessons</span>` : ""}${d.steps.filter(s => STEPS[s]).map(s => `<span class="chip ${P.d[d.n]?.[s] ? "ok" : ""}">${P.d[d.n]?.[s] ? "✓ " : ""}${STEPS[s]}</span>`).join("")}</span></span><span aria-hidden="true" style="font-size:1.4rem">›</span></button>`).join("")}</div>
+  <h2 class="sec">Subjects</h2><div class="subs">${ORDER.map(s => { const ids = IDS.filter(i => byId[i].subject === s), ls = LS.filter(l => l.s === s), mm = ids.filter(i => stage(i) === 3).length, ld = ls.filter(l => P.l[l.id]?.done).length; return `<button class="card sub s-${s}" data-go="sub" data-s="${s}">${banner(s, 96)}<div><h3>${ar(K.subjects[s].name)}</h3><small>${ls.length} lessons · ${ids.length} cards · ${mm} mastered</small><div class="meter" role="img" aria-label="${ld} of ${ls.length} lessons finished"><i style="width:${ld / ls.length * 100}%"></i></div></div></button>`; }).join("")}</div>
   <p class="foot">Progress, answers and theme are saved only in this browser: no account, nothing sent anywhere. Teacher clips stream from the class recordings in Google Drive and play inside the kit. Anything not covered in class is marked “beyond class” with its source.</p>`;
 }
 function stepRow(n, s, i) {
   const ok = P.d[n]?.[s], r = P.r[`${n}-${s}`], l = LID[s];
-  const title = l ? esc(l.t) : STEPS[s];
-  const info = l ? `${esc(K.subjects[l.s].short)} · ${lessonCards(l).length} cards` : {flash: "Every card from today, as flashcards. Two passes at 80% or more marks a card mastered.", review: `Every card under 80% so far (${IDS.filter(isMissed).length} now).`, sarf: "All Ṣarf cards, recited aloud.", write: "All cards on paper, the ones you find hardest first. Reveal, then tick what you actually wrote.", test: "About 12 questions and 24 written answers, mixed. 2½ hours, pausing when you leave the tab."}[s];
+  const title = l ? ar(l.t) : STEPS[s];
+  const info = l ? `${ar(K.subjects[l.s].short)} · ${lessonCards(l).length} cards` : {flash: "Every card from today, as flashcards. Two passes at 80% or more marks a card mastered.", review: `Every card under 80% so far (${IDS.filter(isMissed).length} now).`, sarf: "All Ṣarf cards, recited aloud.", write: "All cards on paper, the ones you find hardest first. Reveal, then tick what you actually wrote.", test: "About 12 questions and 24 written answers, mixed. 2½ hours, pausing when you leave the tab."}[s];
   return `<div class="card day ${ok ? "done" : ""}" style="cursor:default"><span class="n">${ok ? "✓" : i + 1}</span><span><h3>${title}</h3><p>${info}</p>${l ? ladder(s) : ""}${r && !ok ? `<p>Paused at ${r.i + 1} of ${r.ids.length}</p>` : ""}</span><button class="btn ${ok ? "" : "pri"}" data-go="step" data-n="${n}" data-s="${s}">${ok ? "Again" : r ? "Resume" : "Start"}</button></div>`;
 }
 function dayView(n) {
   const d = DAYS[n - 1];
-  return `<div class="sess"><button class="btn" data-go="home">‹ All days</button><h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin:1rem 0 .5rem">${esc(d.title)}</h2><p style="color:var(--ds-text-secondary)">${esc(DAYTXT[n])} Each lesson runs Learn → Recognise → Cue → Recall, so the easy checks come first.</p><div class="days">${d.steps.map((s, i) => stepRow(n, s, i)).join("")}</div></div>`;
+  return `<div class="sess"><button class="btn" data-go="home">‹ All days</button><h2 style="font-size:clamp(2.2rem,5vw,3.2rem);margin:1rem 0 .5rem">${ar(d.title)}</h2><p style="color:var(--ds-text-secondary)">${ar(DAYTXT[n])} Each lesson runs Learn → Recognise → Cue → Recall, so the easy checks come first.</p><div class="days">${d.steps.map((s, i) => stepRow(n, s, i)).join("")}</div></div>`;
 }
 function subView(s) {
   const ls = LS.filter(l => l.s === s), ids = IDS.filter(i => byId[i].subject === s);
-  return `<div class="sess s-${s}"><button class="btn" data-go="home">‹ Home</button><div class="card" style="overflow:hidden;margin:1rem 0">${banner(s, 110)}<div style="padding:1rem 1.2rem"><h2 style="font-size:2.4rem">${esc(K.subjects[s].name)}</h2><p style="margin:.3rem 0 0;color:var(--ds-text-secondary)">${ls.length} lessons, ${ids.length} cards.</p></div></div><div class="ctas" style="margin:0 0 1rem"><button class="btn pri" data-go="subflash" data-s="${s}">Flashcards: all ${ids.length}</button></div><div class="days">${ls.map(l => `<button class="card day" data-go="lesson" data-l="${l.id}"><span class="n" style="font-size:1rem">${P.l[l.id]?.done ? "✓" : "○"}</span><span><h3>${esc(l.t)}</h3><p>${esc(l.why)}</p>${ladder(l.id)}</span><span aria-hidden="true">›</span></button>`).join("")}</div></div>`;
+  return `<div class="sess s-${s}"><button class="btn" data-go="home">‹ Home</button><div class="card" style="overflow:hidden;margin:1rem 0">${banner(s, 110)}<div style="padding:1rem 1.2rem"><h2 style="font-size:2.4rem">${ar(K.subjects[s].name)}</h2><p style="margin:.3rem 0 0;color:var(--ds-text-secondary)">${ls.length} lessons, ${ids.length} cards.</p></div></div><div class="ctas" style="margin:0 0 1rem"><button class="btn pri" data-go="subflash" data-s="${s}">Flashcards: all ${ids.length}</button></div><div class="days">${ls.map(l => `<button class="card day" data-go="lesson" data-l="${l.id}"><span class="n" style="font-size:1rem">${P.l[l.id]?.done ? "✓" : "○"}</span><span><h3>${ar(l.t)}</h3><p>${ar(l.why)}</p>${ladder(l.id)}</span><span aria-hidden="true">›</span></button>`).join("")}</div></div>`;
 }
 
 /* ---------- sessions ---------- */
@@ -6982,18 +7099,18 @@ function sessView() {
     if (P.tm?.sw.start) P.tm.sw.subs[c.subject] = (P.tm.sw.subs[c.subject] || 0) + 1;
     if (S.phase === "study") {
       st(c.id).seen = 1; save();
-      inner = head(c, `<h3>${esc(c.title)}</h3><div class="q">${esc(cleanPrompt(c.prompt))}</div>`) + body(c, false) + "</div>";
+      inner = head(c, `<h3>${ar(c.title)}</h3><div class="q">${ar(cleanPrompt(c.prompt))}</div>`) + body(c, false) + "</div>";
       acts = `<button class="btn pri big" id="primary" data-a="front">Test me →</button>`;
     } else if (S.phase === "front") {
       const w = c.words || [];
-      inner = head(c, `<div class="stg" style="margin:0">Recall · say or write the full answer</div><div class="q">${esc(cleanPrompt(c.prompt))}</div>${w.length ? `<div class="words" lang="ar" aria-label="Word hints">${w.map((x, i) => `<span class="${i < S.hint ? "" : "h"}">${i < S.hint ? esc(x) : "·"}</span>`).join("")}</div>` : ""}<p class="stg" style="margin:0">${S.paper ? "Write your answer on paper first." : "Answer aloud or in your head before you reveal."}</p>`) + "</div>";
+      inner = head(c, `<div class="stg" style="margin:0">Recall · say or write the full answer</div><div class="q">${ar(cleanPrompt(c.prompt))}</div>${w.length ? `<div class="words" lang="ar" aria-label="Word hints">${w.map((x, i) => `<span class="${i < S.hint ? "" : "h"}">${i < S.hint ? ar(x) : "·"}</span>`).join("")}</div>` : ""}<p class="stg" style="margin:0">${S.paper ? "Write your answer on paper first." : "Answer aloud or in your head before you reveal."}</p>`) + "</div>";
       acts = `${w.length && S.hint < w.length ? `<button class="btn" data-a="hint">Hint: next word</button>` : ""}<button class="btn pri big" id="primary" data-a="back">Reveal answer</button>`;
     } else {
-      inner = head(c, `<div class="q" style="font-size:1rem;color:var(--ds-text-secondary)">${esc(cleanPrompt(c.prompt))}</div>`) + body(c, true) + "</div>";
+      inner = head(c, `<div class="q" style="font-size:1rem;color:var(--ds-text-secondary)">${ar(cleanPrompt(c.prompt))}</div>`) + body(c, true) + "</div>";
       acts = `<span class="sc" id="score">0/${total(c)}</span><button class="btn" data-a="all">Tick all</button><button class="btn pri big" id="primary" data-a="save">Save & next</button>`;
     }
   }
-  return `<div class="sess s-${sid}"><div class="shead"><button class="btn" data-a="exit">‹ Exit</button><h2>${esc(S.title)}</h2><span class="stg">${S.i + 1} of ${S.ids.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div><article class="card fc">${inner}</article><div class="acts">${acts}</div></div>`;
+  return `<div class="sess s-${sid}"><div class="shead"><button class="btn" data-a="exit">‹ Exit</button><h2>${ar(S.title)}</h2><span class="stg">${S.i + 1} of ${S.ids.length}</span></div><div class="prog"><i style="width:${pct}%"></i></div><article class="card fc">${inner}</article><div class="acts">${acts}</div></div>`;
 }
 function scoreNow() { const c = byId[S.ids[S.i]]; let g = 0; app.querySelectorAll(".mp input:checked").forEach(x => g += +x.dataset.m); return [g, total(c)]; }
 function next() {
@@ -7004,10 +7121,10 @@ function next() {
 }
 function doneView() {
   const r = S.res, g = r.reduce((a, x) => a + x.g, 0), m = r.reduce((a, x) => a + x.m, 0), [qg, qn] = S.mq;
-  const bySub = ORDER.map(s => { const x = r.filter(y => byId[y.id].subject === s); if (!x.length) return ""; const a = x.reduce((u, y) => u + y.g, 0), b = x.reduce((u, y) => u + y.m, 0); return `<div class="row s-${s}"><b>${esc(K.subjects[s].short)}</b><div class="meter" style="margin:0"><i style="width:${a / b * 100}%"></i></div><span>${a}/${b}</span></div>`; }).join("");
+  const bySub = ORDER.map(s => { const x = r.filter(y => byId[y.id].subject === s); if (!x.length) return ""; const a = x.reduce((u, y) => u + y.g, 0), b = x.reduce((u, y) => u + y.m, 0); return `<div class="row s-${s}"><b>${ar(K.subjects[s].short)}</b><div class="meter" style="margin:0"><i style="width:${a / b * 100}%"></i></div><span>${a}/${b}</span></div>`; }).join("");
   const miss = r.filter(x => x.g / x.m < .8);
   const headline = r.length ? `${m ? Math.round(g / m * 100) : 0}% on recall` : qn ? `${qg} of ${qn} checks right` : "Nothing due here";
-  return `<div class="sess"><h2 style="font-size:clamp(2.4rem,6vw,3.6rem);margin:1rem 0">${esc(headline)}</h2><p style="color:var(--ds-text-secondary)">${esc(S.title)} complete.${qn && r.length ? ` Questions: ${qg} of ${qn} right.` : ""} ${miss.length ? `${miss.length} card${miss.length === 1 ? "" : "s"} under 80% will come back in review.` : r.length || qn ? "" : "Grade some cards first, then come back."}</p>${bySub ? `<div class="card ai res">${bySub}</div>` : ""}${miss.length ? `<h2 class="sec">To revisit</h2><div class="days">${miss.map(x => `<div class="card day" style="cursor:default"><span class="n" style="font-size:1rem">${Math.round(x.g / x.m * 100)}</span><span><h3>${esc(byId[x.id].title)}</h3><p>${esc(byId[x.id].takeaway)}</p></span><span></span></div>`).join("")}</div>` : ""}<div class="ctas"><button class="btn pri big" data-go="${S.n ? "day" : "home"}" data-n="${S.n || ""}">${S.n ? `Back to Day ${S.n}` : "Home"}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>`;
+  return `<div class="sess"><h2 style="font-size:clamp(2.4rem,6vw,3.6rem);margin:1rem 0">${ar(headline)}</h2><p style="color:var(--ds-text-secondary)">${ar(S.title)} complete.${qn && r.length ? ` Questions: ${qg} of ${qn} right.` : ""} ${miss.length ? `${miss.length} card${miss.length === 1 ? "" : "s"} under 80% will come back in review.` : r.length || qn ? "" : "Grade some cards first, then come back."}</p>${bySub ? `<div class="card ai res">${bySub}</div>` : ""}${miss.length ? `<h2 class="sec">To revisit</h2><div class="days">${miss.map(x => `<div class="card day" style="cursor:default"><span class="n" style="font-size:1rem">${Math.round(x.g / x.m * 100)}</span><span><h3>${ar(byId[x.id].title)}</h3><p>${ar(byId[x.id].takeaway)}</p></span><span></span></div>`).join("")}</div>` : ""}<div class="ctas"><button class="btn pri big" data-go="${S.n ? "day" : "home"}" data-n="${S.n || ""}">${S.n ? `Back to Day ${S.n}` : "Home"}</button><button class="btn big" data-go="quick">10-minute sprint</button></div></div>`;
 }
 
 /* ---------- events ---------- */
