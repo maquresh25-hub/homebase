@@ -6848,7 +6848,11 @@ const cleanPrompt = p => String(p).replace(/\s*\((This was )?Assessment I[^)]*\)
 let P;
 try { P = JSON.parse(localStorage.getItem(PK)) || {}; } catch (e) { P = {}; }
 P.c ||= {}; P.d ||= {}; P.r ||= {}; P.l ||= {}; P.q ||= {}; P.s = Object.assign({theme:"auto", z:1, hc:false, focus:false, spd:1}, P.s);
-const save = () => { try { localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} };
+/* Save merges with what other open tabs saved, so two copies of the kit can't wipe each other's progress. */
+let noMerge = false;
+const save = () => { try { if (!noMerge) { const s = JSON.parse(localStorage.getItem(PK) || "null"); if (s) mergeP(s); } noMerge = false; localStorage.setItem(PK, JSON.stringify(P)); } catch (e) {} };
+window.__hbTest = f => f(P, save);
+addEventListener("storage", e => { if (e.key === PK && e.newValue) { try { mergeP(JSON.parse(e.newValue)); if (typeof view !== "undefined" && view.v !== "sess") render(); } catch (x) {} } });
 const st = id => P.c[id] || (P.c[id] = {});
 const stage = id => { const s = P.c[id]; if (!s) return 0; if (s.n >= 2 && s.l >= .8) return 3; if (s.n >= 1) return 2; return s.seen ? 1 : 0; };
 const isMissed = id => { const s = P.c[id]; return !!(s && s.n && s.l < .8); };
@@ -7173,7 +7177,7 @@ document.addEventListener("click", e => {
     catch (e) { $("#xferMsg").textContent = "That code didn’t work. Copy it again from the other kit and paste the whole thing."; }
   }
   else if (t.id === "resetBtn") {
-    if (t.dataset.arm) { P.c = {}; P.d = {}; P.r = {}; P.l = {}; P.q = {}; save(); t.textContent = "Progress erased"; delete t.dataset.arm; if (view.v !== "sess") render(); }
+    if (t.dataset.arm) { P.c = {}; P.d = {}; P.r = {}; P.l = {}; P.q = {}; noMerge = true; save(); t.textContent = "Progress erased"; delete t.dataset.arm; if (view.v !== "sess") render(); }
     else { t.dataset.arm = 1; t.textContent = "Tap again to erase everything"; setTimeout(() => { if (t.dataset.arm) { delete t.dataset.arm; t.textContent = "Reset my progress"; } }, 4000); }
   }
 });
